@@ -310,6 +310,39 @@
     }
     .tts-group .m-btn { padding: 4px 8px; font-size: 12px; }
     .tts-group .m-btn.speaking { background: #059669; color: #ffffff; border-color: #059669; }
+    .engine-switch {
+      display: inline-flex;
+      border: 1px solid var(--mb);
+      border-radius: 7px;
+      overflow: hidden;
+      background: var(--ms);
+    }
+    .eng-btn {
+      appearance: none;
+      border: none;
+      background: transparent;
+      color: inherit;
+      font-size: 11.5px;
+      font-weight: 800;
+      padding: 4px 8px;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .eng-btn.active-device { background: #334155; color: #ffffff; }
+    .eng-btn.active-eleven { background: #7c3aed; color: #ffffff; }
+    .el-status-box {
+      margin-top: 8px;
+      padding: 7px 10px;
+      border-radius: 6px;
+      font-size: 12px;
+      font-weight: 600;
+      display: none;
+      line-height: 1.4;
+      word-break: break-word;
+    }
+    .el-status-box.ok { display: block; background: #ecfdf5; color: #065f46; border: 1px solid #a7f3d0; }
+    .el-status-box.err { display: block; background: #fef2f2; color: #991b1b; border: 1px solid #fecaca; }
+    .el-status-box.info { display: block; background: #eff6ff; color: #1e40af; border: 1px solid #bfdbfe; }
 
     .modal-body {
       max-width: 1020px;
@@ -3806,6 +3839,10 @@
 
       <div class="nav-group">
         <div class="tts-group" title="Read Aloud (Text-to-Speech)">
+          <div class="engine-switch" title="Choose Speech Engine: Device (Robotic/Offline) or ElevenLabs AI">
+            <button type="button" class="eng-btn active-device" id="engDeviceBtn">🤖 Device</button>
+            <button type="button" class="eng-btn" id="engElevenBtn">🎙️ ElevenLabs</button>
+          </div>
           <button type="button" class="m-btn" id="ttsPlayPauseBtn">🔊 Listen</button>
           <button type="button" class="m-btn" id="ttsStopBtn">⏹</button>
           <button type="button" class="m-btn" id="ttsAutoNextBtn" title="Auto-read next question continuously (Hands-Free / Background)">🔁 Auto-Next: OFF</button>
@@ -3815,9 +3852,10 @@
             <option value="1.25">1.25x</option>
             <option value="1.5">1.5x</option>
           </select>
-          <select id="ttsVoiceSelect" class="m-select" title="English Voice">
+          <select id="ttsVoiceSelect" class="m-select" title="Device Voice (Offline)">
             <option value="">Default Voice</option>
           </select>
+          <select id="ttsElevenQuickSelect" class="m-select" style="display:none;" title="ElevenLabs AI Voice"></select>
         </div>
       </div>
 
@@ -3912,6 +3950,7 @@
             <span id="streamStatusText" style="font-size:12px;color:#94a3b8;font-weight:600;">Ready</span>
           </div>
           <div class="stream-controls">
+            <button type="button" class="st-btn" id="stEngineToggleBtn" title="Switch between Device Voice and ElevenLabs AI">🤖 Device</button>
             <button type="button" class="st-btn primary" id="stPlayPauseBtn">▶ Play</button>
             <button type="button" class="st-btn" id="stReplayBtn">↺ Replay</button>
             <button type="button" class="st-btn voice-on" id="stVoiceToggleBtn">🔊 Voice ON</button>
@@ -4004,20 +4043,27 @@
 
       <div class="sync-sec">
         <strong>4. Natural AI Voice (ElevenLabs Flash v2.5 — No Card Needed)</strong>
-        <p style="margin-top:4px;">Paste your free <strong>ElevenLabs API key</strong> (10,000 credits/mo = 20,000 chars on Flash v2.5, no credit card) for realistic voice + lock-screen controls. Generated audio caches offline so replays use 0 credits. Leave blank to use free device voices.</p>
+        <p style="margin-top:4px;">Paste your free <strong>ElevenLabs API key</strong> below, then select <strong>🎙️ ElevenLabs</strong> in the reader bar (or switch back to <strong>🤖 Device</strong> anytime for free offline speech). Generated audio caches offline so replays use 0 credits.</p>
         <input type="password" class="sync-input" id="elevenKeyInput" placeholder="sk_... (ElevenLabs API Key)">
         <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:8px;">
           <select id="elevenVoiceSelect" class="sync-input" style="margin-bottom:0;flex:1;min-width:190px;">
-            <option value="eGSd0uV8dNQnZuEEX9lu">Adam — Clear, Firm (Male)</option>
-            <option value="dsigZNN9uZvzbZVKvb6a">Bella — Bright, Professional (Female)</option>
-            <option value="gOupLcAkjEnguROwi4oS">Darian — Warm Storyteller (Male)</option>
-            <option value="WQP7cQUF5aAS6Axh5yaa">Elara — Crisp Narrator (Female)</option>
-            <option value="6WwXjDDEMyNmFG95zycZ">Eldrin — British Baritone (Male)</option>
-            <option value="dvbL7qkNGZY1IqPGZAjM">Elowen — Modern Narrator (Female)</option>
+            <option value="EXAVITQu4vr4xnSDxMaL">Sarah — Soft, Clear (Female)</option>
+            <option value="21m00Tcm4TlvDq8ikWAM">Rachel — Calm, Natural (Female)</option>
+            <option value="pNInz6obpgDQGcFmaJgB">Adam — Deep, Clear (Male)</option>
+            <option value="JBFqnCBsd6RMkjVDRZzb">George — Warm, British (Male)</option>
+            <option value="nPczCjzI2devNBz1zQrb">Brian — Deep, Resonant (Male)</option>
+            <option value="Xb7hH8MSUJpSbSDYk0k2">Alice — Confident, British (Female)</option>
+            <option value="onwK4e9ZLuTAKqWW03F9">Daniel — Authoritative (Male)</option>
+            <option value="pFZP5JQG7iQjIQuC4Bku">Lily — Warm, Clear (Female)</option>
           </select>
           <button type="button" class="m-btn primary" id="saveElevenBtn">Save AI Voice</button>
         </div>
-        <input type="text" class="sync-input" id="elevenCustomVoiceInput" placeholder="Optional: Paste any custom ElevenLabs Voice ID (overrides dropdown)" style="margin-bottom:0;">
+        <input type="text" class="sync-input" id="elevenCustomVoiceInput" placeholder="Optional: Paste any custom ElevenLabs Voice ID (overrides dropdown)" style="margin-bottom:8px;">
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <button type="button" class="m-btn" id="testElevenBtn" style="border-color:#7c3aed;color:#7c3aed;">🔊 Test ElevenLabs Voice</button>
+          <button type="button" class="m-btn" id="fetchElevenVoicesBtn">🔄 Load My Account Voices</button>
+        </div>
+        <div class="el-status-box" id="elevenStatusBox"></div>
       </div>
     </div>
   </div>
@@ -4243,32 +4289,138 @@
     }
 
     /* ============================================================
-       READ-ALOUD TTS ENGINE (CLASSIC BAR + SHARED VOICE PREFS)
+       READ-ALOUD TTS ENGINE (SEPARATE DEVICE VS ELEVENLABS MODES)
        ============================================================ */
     let availableVoices = [];
-    let ttsPrefs = { speed: 1.0, voiceURI: "", autoNext: false, elevenKey: "", elevenVoice: "eGSd0uV8dNQnZuEEX9lu", elevenCustomVoice: "" };
+    const DEFAULT_ELEVEN_VOICES = [
+      { id: "EXAVITQu4vr4xnSDxMaL", name: "Sarah — Soft, Clear (Female)" },
+      { id: "21m00Tcm4TlvDq8ikWAM", name: "Rachel — Calm, Natural (Female)" },
+      { id: "pNInz6obpgDQGcFmaJgB", name: "Adam — Deep, Clear (Male)" },
+      { id: "JBFqnCBsd6RMkjVDRZzb", name: "George — Warm, British (Male)" },
+      { id: "nPczCjzI2devNBz1zQrb", name: "Brian — Deep, Resonant (Male)" },
+      { id: "Xb7hH8MSUJpSbSDYk0k2", name: "Alice — Confident, British (Female)" },
+      { id: "onwK4e9ZLuTAKqWW03F9", name: "Daniel — Authoritative (Male)" },
+      { id: "pFZP5JQG7iQjIQuC4Bku", name: "Lily — Warm, Clear (Female)" }
+    ];
+    const OLD_BROKEN_VOICE_IDS = new Set([
+      "eGSd0uV8dNQnZuEEX9lu", "dsigZNN9uZvzbZVKvb6a", "gOupLcAkjEnguROwi4oS",
+      "WQP7cQUF5aAS6Axh5yaa", "6WwXjDDEMyNmFG95zycZ", "dvbL7qkNGZY1IqPGZAjM"
+    ]);
+
+    let ttsPrefs = {
+      engine: "device", // "device" | "elevenlabs"
+      speed: 1.0,
+      voiceURI: "",
+      autoNext: false,
+      elevenKey: "",
+      elevenVoice: "EXAVITQu4vr4xnSDxMaL",
+      elevenCustomVoice: ""
+    };
     let classicTtsState = "idle"; // "idle" | "speaking" | "paused"
     const ttsAudioPlayer = document.getElementById("ttsAudioPlayer");
+    let activeBlobUrl = null;
+
+    // Tiny silent WAV to synchronously unlock HTML5 <audio> on iOS/iPadOS Safari during tap gesture
+    const SILENT_WAV_URI = "data:audio/wav;base64,UklGRigAAABXQVZFZm10IBIAAAABAAEARKwAAIhYAQACABAAAABkYXRhAgAAAAEA";
+    function unlockAudioForSafari() {
+      try {
+        ttsAudioPlayer.src = SILENT_WAV_URI;
+        const p = ttsAudioPlayer.play();
+        if (p && typeof p.then === "function") {
+          p.then(() => {
+            ttsAudioPlayer.pause();
+            ttsAudioPlayer.currentTime = 0;
+          }).catch(() => {});
+        }
+      } catch (e) {}
+    }
+
+    function setElevenStatus(kind, msg) {
+      const box = document.getElementById("elevenStatusBox");
+      if (!box) return;
+      box.className = "el-status-box " + kind;
+      box.textContent = msg;
+    }
+
+    function populateElevenVoiceDropdowns(voiceList) {
+      const list = (voiceList && voiceList.length) ? voiceList : DEFAULT_ELEVEN_VOICES;
+      const syncSel = document.getElementById("elevenVoiceSelect");
+      const quickSel = document.getElementById("ttsElevenQuickSelect");
+      const optsHtml = list.map(v => `<option value="${escapeHtml(v.id)}">${escapeHtml(v.name)}</option>`).join("");
+      syncSel.innerHTML = optsHtml;
+      quickSel.innerHTML = optsHtml;
+      if (list.some(v => v.id === ttsPrefs.elevenVoice)) {
+        syncSel.value = ttsPrefs.elevenVoice;
+        quickSel.value = ttsPrefs.elevenVoice;
+      } else {
+        ttsPrefs.elevenVoice = list[0].id;
+        syncSel.value = list[0].id;
+        quickSel.value = list[0].id;
+      }
+    }
+
+    function updateEngineUI() {
+      const isEl = (ttsPrefs.engine === "elevenlabs");
+      const devBtn = document.getElementById("engDeviceBtn");
+      const elBtn = document.getElementById("engElevenBtn");
+      const devSel = document.getElementById("ttsVoiceSelect");
+      const elSel = document.getElementById("ttsElevenQuickSelect");
+      const stEngBtn = document.getElementById("stEngineToggleBtn");
+
+      devBtn.classList.toggle("active-device", !isEl);
+      elBtn.classList.toggle("active-eleven", isEl);
+      devSel.style.display = isEl ? "none" : "inline-block";
+      elSel.style.display = isEl ? "inline-block" : "none";
+      if (stEngBtn) {
+        stEngBtn.textContent = isEl ? "🎙️ ElevenLabs" : "🤖 Device";
+        stEngBtn.style.borderColor = isEl ? "#a78bfa" : "#334155";
+        stEngBtn.style.color = isEl ? "#c4b5fd" : "#f1f5f9";
+      }
+    }
+
+    function setSpeechEngine(mode, notify) {
+      stopAllSpeechAndStreams();
+      ttsPrefs.engine = (mode === "elevenlabs") ? "elevenlabs" : "device";
+      saveTtsPrefs();
+      updateEngineUI();
+      if (notify) {
+        if (ttsPrefs.engine === "elevenlabs") {
+          if (!ttsPrefs.elevenKey) {
+            showToast("ElevenLabs selected — paste your API key in Sync → Section 4");
+          } else {
+            showToast("Speech Engine: 🎙️ ElevenLabs AI Voice");
+          }
+        } else {
+          showToast("Speech Engine: 🤖 Device Voice (Free / Offline)");
+        }
+      }
+    }
 
     function loadTtsPrefs() {
       try {
         const raw = localStorage.getItem(LS_TTS);
         if (raw) {
           const p = JSON.parse(raw);
+          if (p && (p.engine === "device" || p.engine === "elevenlabs")) ttsPrefs.engine = p.engine;
           if (p && p.speed) ttsPrefs.speed = parseFloat(p.speed) || 1.0;
           if (p && typeof p.voiceURI === "string") ttsPrefs.voiceURI = p.voiceURI;
           if (p && typeof p.autoNext === "boolean") ttsPrefs.autoNext = p.autoNext;
           if (p && typeof p.elevenKey === "string") ttsPrefs.elevenKey = p.elevenKey;
-          if (p && typeof p.elevenVoice === "string") ttsPrefs.elevenVoice = p.elevenVoice;
+          if (p && typeof p.elevenVoice === "string" && !OLD_BROKEN_VOICE_IDS.has(p.elevenVoice)) {
+            ttsPrefs.elevenVoice = p.elevenVoice;
+          }
           if (p && typeof p.elevenCustomVoice === "string") ttsPrefs.elevenCustomVoice = p.elevenCustomVoice;
+          // If user already had an ElevenLabs key saved from v6 and no engine pref yet, default to elevenlabs
+          if (p && !p.engine && p.elevenKey) ttsPrefs.engine = "elevenlabs";
         }
       } catch (e) {}
+      populateElevenVoiceDropdowns(DEFAULT_ELEVEN_VOICES);
       document.getElementById("ttsSpeedSelect").value = String(ttsPrefs.speed);
       document.getElementById("stSpeedSelect").value = String(ttsPrefs.speed);
       document.getElementById("elevenKeyInput").value = ttsPrefs.elevenKey || "";
-      document.getElementById("elevenVoiceSelect").value = ttsPrefs.elevenVoice || "eGSd0uV8dNQnZuEEX9lu";
       document.getElementById("elevenCustomVoiceInput").value = ttsPrefs.elevenCustomVoice || "";
       updateAutoNextBtn();
+      updateEngineUI();
     }
 
     function saveTtsPrefs() {
@@ -4281,6 +4433,21 @@
       btn.classList.toggle("speaking", ttsPrefs.autoNext);
     }
 
+    document.getElementById("engDeviceBtn").addEventListener("click", () => setSpeechEngine("device", true));
+    document.getElementById("engElevenBtn").addEventListener("click", () => setSpeechEngine("elevenlabs", true));
+    document.getElementById("stEngineToggleBtn").addEventListener("click", () => {
+      setSpeechEngine(ttsPrefs.engine === "elevenlabs" ? "device" : "elevenlabs", true);
+    });
+
+    document.getElementById("ttsElevenQuickSelect").addEventListener("change", (e) => {
+      ttsPrefs.elevenVoice = e.target.value;
+      ttsPrefs.elevenCustomVoice = "";
+      document.getElementById("elevenVoiceSelect").value = e.target.value;
+      document.getElementById("elevenCustomVoiceInput").value = "";
+      saveTtsPrefs();
+      showToast("ElevenLabs voice changed!");
+    });
+
     document.getElementById("ttsAutoNextBtn").addEventListener("click", () => {
       ttsPrefs.autoNext = !ttsPrefs.autoNext;
       saveTtsPrefs();
@@ -4292,8 +4459,80 @@
       ttsPrefs.elevenKey = document.getElementById("elevenKeyInput").value.trim();
       ttsPrefs.elevenVoice = document.getElementById("elevenVoiceSelect").value;
       ttsPrefs.elevenCustomVoice = document.getElementById("elevenCustomVoiceInput").value.trim();
+      document.getElementById("ttsElevenQuickSelect").value = ttsPrefs.elevenVoice;
+      if (ttsPrefs.elevenKey) {
+        ttsPrefs.engine = "elevenlabs";
+        setElevenStatus("ok", "Saved! Engine switched to 🎙️ ElevenLabs. Tap 'Test ElevenLabs Voice' below to verify.");
+      } else {
+        ttsPrefs.engine = "device";
+        setElevenStatus("info", "API key cleared. Switched to 🤖 Device Voice.");
+      }
       saveTtsPrefs();
-      showToast(ttsPrefs.elevenKey ? "ElevenLabs Flash v2.5 AI Voice enabled!" : "Switched back to free device voices");
+      updateEngineUI();
+      showToast(ttsPrefs.elevenKey ? "ElevenLabs saved & selected!" : "Switched to Device Voice");
+    });
+
+    document.getElementById("fetchElevenVoicesBtn").addEventListener("click", async () => {
+      const apiKey = document.getElementById("elevenKeyInput").value.trim() || ttsPrefs.elevenKey;
+      if (!apiKey) {
+        setElevenStatus("err", "Paste your ElevenLabs API key first.");
+        return;
+      }
+      setElevenStatus("info", "Loading voices from your ElevenLabs account...");
+      try {
+        const res = await fetch("https://api.elevenlabs.io/v1/voices", {
+          headers: { "xi-api-key": apiKey }
+        });
+        if (!res.ok) {
+          let detail = "HTTP " + res.status;
+          try {
+            const j = await res.json();
+            if (j && j.detail) detail += " — " + (typeof j.detail === "string" ? j.detail : (j.detail.message || JSON.stringify(j.detail)));
+          } catch (e) {}
+          setElevenStatus("err", "Could not load account voices (" + detail + "). Note: Restricted keys with only 'Text to Speech' permission can still speak using the dropdown voices or a pasted Voice ID.");
+          return;
+        }
+        const data = await res.json();
+        const voices = (data && Array.isArray(data.voices)) ? data.voices : [];
+        if (!voices.length) {
+          setElevenStatus("err", "No voices returned for this account.");
+          return;
+        }
+        const mapped = voices.map(v => ({
+          id: v.voice_id,
+          name: `${v.name}${v.labels && v.labels.accent ? " (" + v.labels.accent + ")" : ""}`
+        }));
+        populateElevenVoiceDropdowns(mapped);
+        saveTtsPrefs();
+        setElevenStatus("ok", `Loaded ${mapped.length} voices directly from your ElevenLabs account! Pick one and tap Test.`);
+      } catch (e) {
+        setElevenStatus("err", "Network error loading voices: " + (e.message || e));
+      }
+    });
+
+    document.getElementById("testElevenBtn").addEventListener("click", async () => {
+      unlockAudioForSafari();
+      const apiKey = document.getElementById("elevenKeyInput").value.trim();
+      const customId = document.getElementById("elevenCustomVoiceInput").value.trim();
+      const voiceId = customId || document.getElementById("elevenVoiceSelect").value;
+      if (!apiKey) {
+        setElevenStatus("err", "Please paste your sk_... ElevenLabs API key first.");
+        return;
+      }
+      ttsPrefs.elevenKey = apiKey;
+      ttsPrefs.elevenVoice = document.getElementById("elevenVoiceSelect").value;
+      ttsPrefs.elevenCustomVoice = customId;
+      ttsPrefs.engine = "elevenlabs";
+      saveTtsPrefs();
+      updateEngineUI();
+
+      setElevenStatus("info", "Testing ElevenLabs Flash v2.5 voice...");
+      const res = await speakWithElevenLabsTTS(
+        "ElevenLabs AI voice is now working on your Medicine study app.",
+        () => { setElevenStatus("ok", "✓ Success! ElevenLabs AI voice played cleanly."); },
+        (errMsg) => { setElevenStatus("err", "✗ ElevenLabs failed: " + errMsg); }
+      );
+      if (res) setElevenStatus("ok", "🔊 Playing ElevenLabs test audio...");
     });
 
     function simpleHash(str) {
@@ -4371,15 +4610,30 @@
       });
     }
 
+    function base64ToMp3BlobUrl(b64) {
+      const bin = atob(b64);
+      const len = bin.length;
+      const bytes = new Uint8Array(len);
+      for (let i = 0; i < len; i++) bytes[i] = bin.charCodeAt(i);
+      const blob = new Blob([bytes], { type: "audio/mpeg" });
+      if (activeBlobUrl) {
+        try { URL.revokeObjectURL(activeBlobUrl); } catch (e) {}
+      }
+      activeBlobUrl = URL.createObjectURL(blob);
+      return activeBlobUrl;
+    }
+
     async function speakWithElevenLabsTTS(text, onDone, onError) {
       const apiKey = ttsPrefs.elevenKey;
-      if (!apiKey) return false;
+      if (!apiKey) {
+        if (onError) onError("No ElevenLabs API key saved. Open Sync → Section 4.");
+        return false;
+      }
       try {
         const voiceId = (ttsPrefs.elevenCustomVoice && ttsPrefs.elevenCustomVoice.trim())
           ? ttsPrefs.elevenCustomVoice.trim()
-          : (ttsPrefs.elevenVoice || "eGSd0uV8dNQnZuEEX9lu");
-        const qid = currentIdx >= 0 ? HAQS[currentIdx].id : "q";
-        // Cache key excludes playback speed so changing 0.8x/1x/1.25x/1.5x reuses cached audio at 0 credits!
+          : (ttsPrefs.elevenVoice || "EXAVITQu4vr4xnSDxMaL");
+        const qid = currentIdx >= 0 ? HAQS[currentIdx].id : "test";
         const cacheKey = `el_${qid}_${voiceId}_${simpleHash(text)}`;
 
         let audioB64Chunks = await getCachedAudio(cacheKey);
@@ -4399,7 +4653,16 @@
                 voice_settings: { stability: 0.5, similarity_boost: 0.75 }
               })
             });
-            if (!res.ok) throw new Error("ElevenLabs HTTP " + res.status);
+            if (!res.ok) {
+              let detail = "HTTP " + res.status;
+              try {
+                const errJson = await res.json();
+                if (errJson && errJson.detail) {
+                  detail += ": " + (typeof errJson.detail === "string" ? errJson.detail : (errJson.detail.message || errJson.detail.status || JSON.stringify(errJson.detail)));
+                }
+              } catch (e) {}
+              throw new Error(detail);
+            }
             const blob = await res.blob();
             const b64 = await blobToBase64(blob);
             audioB64Chunks.push(b64);
@@ -4418,7 +4681,7 @@
             if (onDone) onDone();
             return;
           }
-          ttsAudioPlayer.src = "data:audio/mp3;base64," + cloudChunkQueue[cloudChunkIdx];
+          ttsAudioPlayer.src = base64ToMp3BlobUrl(cloudChunkQueue[cloudChunkIdx]);
           ttsAudioPlayer.playbackRate = ttsPrefs.speed || 1.0;
           ttsAudioPlayer.onended = () => {
             cloudChunkIdx++;
@@ -4426,11 +4689,11 @@
           };
           ttsAudioPlayer.onerror = () => {
             cloudPlaybackActive = false;
-            if (onError) onError();
+            if (onError) onError("Audio playback error in Safari");
           };
-          ttsAudioPlayer.play().catch(() => {
+          ttsAudioPlayer.play().catch((playErr) => {
             cloudPlaybackActive = false;
-            if (onError) onError();
+            if (onError) onError("Safari audio play blocked: " + (playErr && playErr.message ? playErr.message : "Tap Listen again"));
           });
         }
 
@@ -4438,7 +4701,7 @@
           const q = HAQS[currentIdx];
           navigator.mediaSession.metadata = new MediaMetadata({
             title: `Q${q.qNum}: ${q.text.slice(0, 60)}`,
-            artist: "MBBS Medicine HAQ",
+            artist: "MBBS Medicine HAQ (ElevenLabs)",
             album: q.chapter
           });
           navigator.mediaSession.setActionHandler("pause", () => { ttsAudioPlayer.pause(); classicTtsState = "paused"; updateClassicTtsBtn(); });
@@ -4450,9 +4713,9 @@
         return true;
       } catch (e) {
         cloudPlaybackActive = false;
-        console.warn("ElevenLabs TTS fallback to Web Speech:", e);
-        showToast("ElevenLabs error (check key/credits) — using device voice");
-        if (onError) onError();
+        const msg = (e && e.message) ? e.message : "Unknown ElevenLabs error";
+        console.warn("ElevenLabs TTS error:", msg);
+        if (onError) onError(msg);
         return false;
       }
     }
@@ -4557,6 +4820,7 @@
       if (currentIdx < 0) return;
       stopStreamEngine(false);
       if ("speechSynthesis" in window) window.speechSynthesis.cancel();
+      cloudPlaybackActive = false;
       try { ttsAudioPlayer.pause(); } catch (e) {}
 
       const q = HAQS[currentIdx];
@@ -4565,24 +4829,33 @@
       const aClean = stripMarkdownForSpeech(ansText);
       const fullSpeech = aClean ? (`Question ${q.qNum}. ${qClean}. Answer. ${aClean}`) : (`Question ${q.qNum}. ${qClean}. No answer notes added yet.`);
 
-      classicTtsState = "speaking";
-      updateClassicTtsBtn();
-
-      // Use ElevenLabs Flash v2.5 AI Voice if API key is configured
-      if (ttsPrefs.elevenKey) {
-        const ok = await speakWithElevenLabsTTS(
+      if (ttsPrefs.engine === "elevenlabs") {
+        if (!ttsPrefs.elevenKey) {
+          showToast("No ElevenLabs API key — open Sync → Section 4 or switch to 🤖 Device");
+          return;
+        }
+        classicTtsState = "speaking";
+        updateClassicTtsBtn();
+        showToast("🎙️ Generating ElevenLabs audio...");
+        await speakWithElevenLabsTTS(
           fullSpeech,
           () => {
             if (ttsPrefs.autoNext) advanceAutoListenNext();
             else { classicTtsState = "idle"; updateClassicTtsBtn(); }
           },
-          () => {
-            // Fallback to Web Speech if Cloud TTS fails
-            runWebSpeechClassic(fullSpeech);
+          (errMsg) => {
+            classicTtsState = "idle";
+            updateClassicTtsBtn();
+            setElevenStatus("err", errMsg);
+            showToast("ElevenLabs error: " + errMsg);
           }
         );
-        if (ok) return;
+        return;
       }
+
+      // Explicit Device Voice Mode (Free / Offline)
+      classicTtsState = "speaking";
+      updateClassicTtsBtn();
       runWebSpeechClassic(fullSpeech);
     }
 
@@ -4609,19 +4882,20 @@
     document.getElementById("ttsPlayPauseBtn").addEventListener("click", () => {
       if (currentIdx < 0) return;
       if (classicTtsState === "speaking") {
-        if (ttsPrefs.elevenKey && !ttsAudioPlayer.paused) ttsAudioPlayer.pause();
+        if (ttsPrefs.engine === "elevenlabs") ttsAudioPlayer.pause();
         else if ("speechSynthesis" in window) window.speechSynthesis.pause();
         classicTtsState = "paused";
         updateClassicTtsBtn();
         return;
       }
       if (classicTtsState === "paused") {
-        if (ttsPrefs.elevenKey && ttsAudioPlayer.src) ttsAudioPlayer.play();
+        if (ttsPrefs.engine === "elevenlabs") ttsAudioPlayer.play();
         else if ("speechSynthesis" in window) window.speechSynthesis.resume();
         classicTtsState = "speaking";
         updateClassicTtsBtn();
         return;
       }
+      if (ttsPrefs.engine === "elevenlabs") unlockAudioForSafari();
       startClassicReadAloud();
     });
 
@@ -4965,9 +5239,25 @@
       stTypingDone = false;
       stSpeechDone = true;
 
-      // Start synchronized voice for this block
-      const canSpeak = stVoiceEnabled && ("speechSynthesis" in window) && blk.speech && blk.speech.trim().length > 0;
-      if (canSpeak) {
+      // Start synchronized voice for this block (respects Device vs ElevenLabs engine)
+      const hasSpeechText = stVoiceEnabled && blk.speech && blk.speech.trim().length > 0;
+      if (hasSpeechText && ttsPrefs.engine === "elevenlabs") {
+        if (!ttsPrefs.elevenKey) {
+          showToast("No ElevenLabs API key — switch to 🤖 Device or add key in Sync");
+          stSpeechDone = true;
+        } else {
+          stSpeechDone = false;
+          speakWithElevenLabsTTS(
+            blk.speech,
+            () => { stSpeechDone = true; checkBlockAdvance(); },
+            (errMsg) => {
+              showToast("ElevenLabs error: " + errMsg);
+              stSpeechDone = true;
+              checkBlockAdvance();
+            }
+          );
+        }
+      } else if (hasSpeechText && ("speechSynthesis" in window)) {
         stSpeechDone = false;
         try {
           window.speechSynthesis.cancel();
@@ -5034,31 +5324,37 @@
 
     document.getElementById("stPlayPauseBtn").addEventListener("click", () => {
       if (stPlaying && !stPaused) {
-        // Pause
         stPaused = true;
         stPlaying = false;
         if (stTimerId) { clearTimeout(stTimerId); stTimerId = null; }
-        if ("speechSynthesis" in window) {
+        if (ttsPrefs.engine === "elevenlabs") {
+          try { ttsAudioPlayer.pause(); } catch (e) {}
+        } else if ("speechSynthesis" in window) {
           try { window.speechSynthesis.pause(); } catch (e) {}
         }
         setStreamUIState(false, "Paused");
       } else if (stPaused) {
-        // Resume
         stPaused = false;
         stPlaying = true;
-        if ("speechSynthesis" in window && stVoiceEnabled) {
-          try { window.speechSynthesis.resume(); } catch (e) {}
+        if (stVoiceEnabled) {
+          if (ttsPrefs.engine === "elevenlabs") {
+            try { ttsAudioPlayer.play(); } catch (e) {}
+          } else if ("speechSynthesis" in window) {
+            try { window.speechSynthesis.resume(); } catch (e) {}
+          }
         }
         setStreamUIState(true, "Streaming...");
         runNextStreamBlock();
       } else {
-        // Fresh start or restart if finished
+        if (ttsPrefs.engine === "elevenlabs") unlockAudioForSafari();
         if (stBlockIdx >= stBlocks.length) {
           document.getElementById("streamBlocksContainer").innerHTML = "";
           stBlockIdx = 0;
           stCharIdx = 0;
         }
         if ("speechSynthesis" in window) window.speechSynthesis.cancel();
+        cloudPlaybackActive = false;
+        try { ttsAudioPlayer.pause(); } catch (e) {}
         classicTtsState = "idle";
         updateClassicTtsBtn();
         stPlaying = true;
@@ -5071,7 +5367,10 @@
     });
 
     document.getElementById("stReplayBtn").addEventListener("click", () => {
+      if (ttsPrefs.engine === "elevenlabs") unlockAudioForSafari();
       stopStreamEngine(true);
+      cloudPlaybackActive = false;
+      try { ttsAudioPlayer.pause(); } catch (e) {}
       stPlaying = true;
       stPaused = false;
       stUserScrolledUp = false;
