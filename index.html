@@ -4757,8 +4757,10 @@
           audioItems = [];
           const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/${GEMINI_TTS_MODEL}:generateContent?key=${encodeURIComponent(apiKey)}`;
 
-          for (let i = 0; i < textChunks.length; i++) {
-            const promptText = "Speak clearly like a friendly medical tutor explaining for quick revision in natural Telugu and English mix. Keep a steady pace with short pauses between points:\n\n" + textChunks[i];
+          async function callGeminiTtsOnce(textToSpeak, withStylePrefix) {
+            const promptText = withStylePrefix
+              ? ("Read the following medical study note aloud clearly and naturally:\n" + textToSpeak)
+              : textToSpeak;
             const res = await fetch(endpoint, {
               method: "POST",
               headers: { "Content-Type": "application/json" },
@@ -4771,7 +4773,13 @@
                       prebuiltVoiceConfig: { voiceName: voiceName }
                     }
                   }
-                }
+                },
+                safetySettings: [
+                  { category: "HARM_CATEGORY_HARASSMENT", threshold: "BLOCK_NONE" },
+                  { category: "HARM_CATEGORY_HATE_SPEECH", threshold: "BLOCK_NONE" },
+                  { category: "HARM_CATEGORY_SEXUALLY_EXPLICIT", threshold: "BLOCK_NONE" },
+                  { category: "HARM_CATEGORY_DANGEROUS_CONTENT", threshold: "BLOCK_NONE" }
+                ]
               })
             });
             if (!res.ok) {
@@ -4784,11 +4792,26 @@
               } catch (e) {}
               throw new Error(detail);
             }
-            const data = await res.json();
-            const parts = (data && data.candidates && data.candidates[0] && data.candidates[0].content && data.candidates[0].content.parts) || [];
-            const audioPart = parts.find(p => p.inlineData && p.inlineData.data);
+            return await res.json();
+          }
+
+          for (let i = 0; i < textChunks.length; i++) {
+            let data = await callGeminiTtsOnce(textChunks[i], true);
+            let parts = (data && data.candidates && data.candidates[0] && data.candidates[0].content && data.candidates[0].content.parts) || [];
+            let audioPart = parts.find(p => p.inlineData && p.inlineData.data);
+
+            // Retry once with raw text only if style prefix caused OTHER / empty audio
             if (!audioPart) {
-              throw new Error("Gemini returned no audio data for this text.");
+              data = await callGeminiTtsOnce(textChunks[i], false);
+              parts = (data && data.candidates && data.candidates[0] && data.candidates[0].content && data.candidates[0].content.parts) || [];
+              audioPart = parts.find(p => p.inlineData && p.inlineData.data);
+            }
+
+            if (!audioPart) {
+              const reason = (data && data.candidates && data.candidates[0] && data.candidates[0].finishReason)
+                || (data && data.promptFeedback && data.promptFeedback.blockReason)
+                || "EMPTY";
+              throw new Error("No audio returned (Reason: " + reason + ")");
             }
             const rawMime = String(audioPart.inlineData.mimeType || "audio/L16;codec=pcm;rate=24000");
             const rawB64 = audioPart.inlineData.data;
