@@ -329,7 +329,7 @@
       white-space: nowrap;
     }
     .eng-btn.active-device { background: #334155; color: #ffffff; }
-    .eng-btn.active-gemini { background: #0284c7; color: #ffffff; }
+    .eng-btn.active-eleven { background: #7c3aed; color: #ffffff; }
     .el-status-box {
       margin-top: 8px;
       padding: 7px 10px;
@@ -696,33 +696,6 @@
 
     .st-block.type-paragraph .st-text { font-size: 16px; line-height: 1.68; color: #e2e8f0; }
 
-    /* Stream Studio Dynamic Text Size & Subtitle Word Highlight */
-    .stream-studio { --st-font-size: 18px; }
-    .stream-studio .st-block.type-heading .st-text { font-size: calc(var(--st-font-size) + 4px); }
-    .stream-studio .st-block.type-paragraph .st-text,
-    .stream-studio .st-block.type-bullets .st-text,
-    .stream-studio .st-block.type-pearl .st-text,
-    .stream-studio .st-block.type-code .st-text {
-      font-size: var(--st-font-size);
-      line-height: 1.72;
-    }
-    .st-word {
-      display: inline;
-      padding: 1px 2px;
-      border-radius: 4px;
-      color: #64748b;
-      transition: background 0.1s ease, color 0.1s ease;
-    }
-    .st-word.spoken {
-      color: #e2e8f0;
-    }
-    .st-word.active {
-      background: #38bdf8;
-      color: #0b0f14;
-      font-weight: 800;
-      box-shadow: 0 0 10px rgba(56, 189, 248, 0.5);
-    }
-
     .st-block.type-table table { width: 100%; border-collapse: collapse; font-size: 14.5px; }
     .st-block.type-table th { color: #38bdf8; text-align: left; padding: 8px; border-bottom: 1.5px solid #334155; }
     .st-block.type-table td { color: #e2e8f0; padding: 8px; border-bottom: 1px solid #1f2937; }
@@ -850,6 +823,116 @@
       padding: 9px 16px; border-radius: 8px; font-size: 13px; font-weight: 600; display: none;
     }
     .toast.show { display: block; }
+  
+    /* v8: Traffic-Light Confidence Grading + Percentage + Filter Dots */
+    .u-pct { color: #2563eb; font-weight: 800; margin-left: 4px; }
+    .grade-dot-filter {
+      width: 12px; height: 12px; border-radius: 50%; display: inline-block;
+      border: 1.5px solid rgba(0,0,0,0.25); vertical-align: middle; margin-right: 2px;
+    }
+    .g-green { background: #16a34a; }
+    .g-yellow { background: #eab308; }
+    .g-red { background: #dc2626; }
+    .g-none { background: #9ca3af; }
+    .q-conf-dot {
+      display: inline-block;
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      margin-left: 8px;
+      vertical-align: middle;
+      flex-shrink: 0;
+    }
+    .q-conf-dot.green { background: #16a34a; box-shadow: 0 0 0 2px rgba(22,163,74,0.22); }
+    .q-conf-dot.yellow { background: #eab308; box-shadow: 0 0 0 2px rgba(234,179,8,0.25); }
+    .q-conf-dot.red { background: #dc2626; box-shadow: 0 0 0 2px rgba(220,38,38,0.25); }
+    .q-line.auto-next-preview {
+      background: rgba(2, 132, 199, 0.16) !important;
+      outline: 2px solid #0284c7;
+      border-radius: 7px;
+      transition: all 0.25s ease;
+    }
+
+    .conf-btn { font-size: 12px !important; padding: 4px 8px !important; }
+    .conf-btn.sel-green { background: #16a34a !important; color: #ffffff !important; border-color: #16a34a !important; }
+    .conf-btn.sel-yellow { background: #eab308 !important; color: #111827 !important; border-color: #eab308 !important; }
+    .conf-btn.sel-red { background: #dc2626 !important; color: #ffffff !important; border-color: #dc2626 !important; }
+
+    /* v8: Dual Answer Tabs (Detailed vs Crisp Revision) + Custom Auto-Next Bar */
+    .note-type-bar {
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+      gap: 8px; margin-bottom: 10px; padding: 7px 10px; border-radius: 8px;
+      background: var(--card-bg); border: 1px solid var(--mb);
+    }
+    .custom-queue-row {
+      display: flex; flex-wrap: wrap; align-items: center; gap: 6px;
+      margin-top: 8px; padding-top: 8px; border-top: 1px dashed var(--mb);
+      font-size: 12px;
+    }
+    .custom-queue-input {
+      flex: 1; min-width: 140px; padding: 5px 8px; border-radius: 6px;
+      border: 1px solid var(--mb); background: var(--ms); color: inherit; font-size: 12px;
+    }
+
+    /* v8: Center-screen word & sentence highlighting */
+    .spoken-word-active {
+      background: rgba(250, 204, 21, 0.36);
+      color: inherit;
+      border-radius: 4px;
+      padding: 1px 2px;
+      box-decoration-break: clone;
+      -webkit-box-decoration-break: clone;
+    }
+    .stream-studio .spoken-word-active {
+      background: rgba(56, 189, 248, 0.28);
+      color: #ffffff;
+      outline: 1px solid rgba(56, 189, 248, 0.65);
+      border-radius: 4px;
+      padding: 1px 3px;
+    }
+    .st-block.active-center-block {
+      border-color: #38bdf8;
+      box-shadow: 0 0 0 1px rgba(56, 189, 248, 0.35), 0 8px 24px rgba(2, 132, 199, 0.18);
+    }
+
+    /* v8: Medical Keyword Hyperlink -> Google Images */
+    .med-img-link {
+      color: #2563eb;
+      text-decoration: underline;
+      text-decoration-style: dotted;
+      text-underline-offset: 3px;
+      cursor: pointer;
+      font-weight: 600;
+    }
+    .modal-overlay.theme-chatgpt .med-img-link,
+    .modal-overlay.stream-active .med-img-link {
+      color: #7dd3fc;
+    }
+
+    /* v8: Floating Side Play / Pause Pill */
+    .side-play-pill {
+      position: fixed;
+      right: 12px;
+      bottom: 28px;
+      z-index: 135;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      width: 48px;
+      height: 48px;
+      border-radius: 999px;
+      border: 1.5px solid rgba(56, 189, 248, 0.55);
+      background: rgba(15, 23, 42, 0.88);
+      color: #ffffff;
+      font-size: 18px;
+      font-weight: 800;
+      cursor: pointer;
+      box-shadow: 0 8px 22px rgba(0, 0, 0, 0.42);
+      backdrop-filter: blur(8px);
+    }
+    .modal-overlay.open .side-play-pill { display: inline-flex; }
+    .side-play-pill.speaking { background: #059669; border-color: #34d399; }
+
   </style>
 </head>
 <body class="l1-paper">
@@ -857,11 +940,14 @@
   <!-- LAYER 1: FIRST SCREEN (UNTOUCHED) -->
   <div class="utility-bar">
     <div class="utility-inner">
-      <div class="u-stats">Completed: <span id="doneCount">0</span> / <span id="totalCount">411</span></div>
+      <div class="u-stats">Completed: <span id="doneCount">0</span> / <span id="totalCount">411</span> <span class="u-pct" id="donePct">(0%)</span></div>
       <div class="u-actions">
         <button type="button" class="u-btn active" data-filter="all">All</button>
         <button type="button" class="u-btn" data-filter="pending">Pending</button>
         <button type="button" class="u-btn" data-filter="done">Completed ✓</button>
+        <button type="button" class="u-btn" data-filter="green" title="Easy / Confident"><span class="grade-dot-filter g-green"></span>Easy</button>
+        <button type="button" class="u-btn" data-filter="yellow" title="Medium / Needs Practice"><span class="grade-dot-filter g-yellow"></span>Med</button>
+        <button type="button" class="u-btn" data-filter="red" title="Hard / Weak"><span class="grade-dot-filter g-red"></span>Hard</button>
         <button type="button" class="u-btn sync-btn" id="saveSelfHtmlBtn">Save File</button>
         <button type="button" class="u-btn l1-theme-btn active" data-l1theme="l1-paper" data-l2theme="theme-paper">Paper</button>
         <button type="button" class="u-btn l1-theme-btn" data-l1theme="l1-chatgpt" data-l2theme="theme-chatgpt">Dark</button>
@@ -3860,15 +3946,19 @@
         <button type="button" class="m-btn" id="prevBtn">← Prev</button>
         <button type="button" class="m-btn" id="nextBtn">Next →</button>
         <button type="button" class="m-btn tick-btn" id="toggleDoneBtn">✓ Mark Completed</button>
+        <button type="button" class="m-btn conf-btn" id="confGreenBtn" data-conf="green" title="Mark Easy / Green">🟢</button>
+        <button type="button" class="m-btn conf-btn" id="confYellowBtn" data-conf="yellow" title="Mark Medium / Yellow">🟡</button>
+        <button type="button" class="m-btn conf-btn" id="confRedBtn" data-conf="red" title="Mark Hard / Red">🔴</button>
         <button type="button" class="m-btn primary" id="modeClassicBtn">Classic</button>
         <button type="button" class="m-btn stream-tab-btn" id="modeStreamBtn">⚡ Stream Studio</button>
       </div>
 
       <div class="nav-group">
         <div class="tts-group" title="Read Aloud (Text-to-Speech)">
-          <div class="engine-switch" title="Choose Speech Engine: Device (Offline) or Gemini AI">
+          <div class="engine-switch" title="Choose Speech Engine: Local Colab MP3, Device Voice, or ElevenLabs AI">
+            <button type="button" class="eng-btn" id="engMp3Btn" style="background:transparent;">📁 MP3</button>
             <button type="button" class="eng-btn active-device" id="engDeviceBtn">🤖 Device</button>
-            <button type="button" class="eng-btn" id="engGeminiBtn">✨ Gemini AI</button>
+            <button type="button" class="eng-btn" id="engElevenBtn">🎙️ ElevenLabs</button>
           </div>
           <button type="button" class="m-btn" id="ttsPlayPauseBtn">🔊 Listen</button>
           <button type="button" class="m-btn" id="ttsStopBtn">⏹</button>
@@ -3882,7 +3972,14 @@
           <select id="ttsVoiceSelect" class="m-select" title="Device Voice (Offline)">
             <option value="">Default Voice</option>
           </select>
-          <select id="ttsGeminiQuickSelect" class="m-select" style="display:none;" title="Gemini AI Voice"></select>
+          <select id="ttsElevenQuickSelect" class="m-select" style="display:none;" title="ElevenLabs AI Voice"></select>
+        </div>
+        <div class="custom-queue-row" style="margin-top:0;padding-top:0;border-top:none;">
+          <label style="display:inline-flex;align-items:center;gap:4px;font-weight:700;cursor:pointer;" title="Follow custom question order instead of sequential">
+            <input type="checkbox" id="customQueueEnableChk">
+            <span>Custom Order</span>
+          </label>
+          <input type="text" id="customQueueInput" class="custom-queue-input" style="max-width:130px;" placeholder="e.g. 2,4,6,1,5,10,20" title="Enter question numbers or haq IDs separated by commas">
         </div>
       </div>
 
@@ -3904,8 +4001,15 @@
       <div id="classicView">
         <div class="answer-layout">
           <div class="answer-main-col">
+            <div class="note-type-bar">
+              <div class="nav-group">
+                <button type="button" class="m-btn primary" id="tabDetailedNoteBtn">📖 Detailed Answer</button>
+                <button type="button" class="m-btn" id="tabRevisionNoteBtn">⚡ Crisp Revision</button>
+              </div>
+              <span id="activeNoteHint" style="font-size:12px;color:var(--mm);font-weight:600;">Full exam explanation</span>
+            </div>
             <div class="studio-bar">
-              <h3>My Answer / Notes</h3>
+              <h3 id="notesHeadingLabel">My Answer / Notes (Detailed)</h3>
               <div class="nav-group">
                 <button type="button" class="m-btn primary" id="toggleModeBtn">Read Mode</button>
                 <button type="button" class="m-btn" id="clearTextBtn">Clear</button>
@@ -3977,13 +4081,10 @@
             <span id="streamStatusText" style="font-size:12px;color:#94a3b8;font-weight:600;">Ready</span>
           </div>
           <div class="stream-controls">
-            <button type="button" class="st-btn" id="stEngineToggleBtn" title="Switch between Device Voice and Gemini AI">🤖 Device</button>
+            <button type="button" class="st-btn" id="stEngineToggleBtn" title="Switch between Device Voice and ElevenLabs AI">🤖 Device</button>
             <button type="button" class="st-btn primary" id="stPlayPauseBtn">▶ Play</button>
             <button type="button" class="st-btn" id="stReplayBtn">↺ Replay</button>
-            <button type="button" class="st-btn" id="stRegenBtn" title="Regenerate fresh Gemini AI audio for this question">🔄 Re-Gen</button>
             <button type="button" class="st-btn voice-on" id="stVoiceToggleBtn">🔊 Voice ON</button>
-            <button type="button" class="st-btn" id="stFontDecBtn" title="Decrease Text Size">A-</button>
-            <button type="button" class="st-btn" id="stFontIncBtn" title="Increase Text Size">A+</button>
             <select id="stSpeedSelect" class="st-speed" title="Stream & Voice Speed">
               <option value="0.8">0.8x</option>
               <option value="1" selected>1x</option>
@@ -4041,7 +4142,18 @@
       </div>
       <p>Your answers, ticks, and photos save locally on this device automatically. Sign in with Google below for real-time <strong>Firebase Cloud Firestore</strong> sync across your iPhone and iPad:</p>
 
-      <div class="sync-sec" style="border-top:none;padding-top:4px;margin-top:4px;">
+      <div class="sync-sec" style="border-top:none;padding-top:4px;margin-top:4px;background:#f0fdf4;padding:10px;border-radius:8px;border:1px solid #bbf7d0;">
+        <strong>0. Local Device MP3 Audio Library (iPad / iPhone Offline — Zero Firebase Space Used)</strong>
+        <p style="margin-top:4px;">Select your Colab-generated MP3 files (<code>haq-1.mp3</code>, <code>haq-2.mp3</code>, etc.) from Files. Stored locally in your browser's IndexedDB—<strong>never uploaded to Firebase Firestore</strong> so your free tier stays safe.</p>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
+          <button type="button" class="m-btn primary" id="pickLocalMp3Btn" style="background:#059669;border-color:#059669;">📁 Load Local MP3s</button>
+          <button type="button" class="m-btn" id="clearLocalMp3Btn">Clear Local MP3s</button>
+          <input type="file" id="localMp3FileInput" accept="audio/mpeg,audio/mp3,audio/*,.mp3" multiple webkitdirectory directory style="display:none">
+        </div>
+        <div id="localMp3Status" style="margin-top:6px;font-size:12px;font-weight:700;color:#065f46;">0 MP3 tracks stored locally on this device.</div>
+      </div>
+
+      <div class="sync-sec">
         <strong>1. Firebase Cloud Firestore Sync (Real-Time)</strong>
         <p id="fbAuthStatus" style="margin-top:4px;font-weight:600;color:#1d4ed8;">Not signed in — sign in to sync real-time with Firestore.</p>
         <div style="display:flex;gap:8px;flex-wrap:wrap;">
@@ -4072,30 +4184,35 @@
       </div>
 
       <div class="sync-sec">
-        <strong>4. Natural AI Voice (Google Gemini TTS — Telugu &amp; English)</strong>
-        <p style="margin-top:4px;">Paste your free <strong>Google AI Studio API Key</strong> below, then select <strong>✨ Gemini AI</strong> in the reader bar (or switch back to <strong>🤖 Device</strong> anytime for offline speech). Generated audio saves permanently to your <strong>Firebase Firestore</strong> database so replays use 0 quota even if you clear browser cache.</p>
-        <input type="password" class="sync-input" id="geminiKeyInput" placeholder="AIza... (Google AI Studio API Key)">
+        <strong>4. Natural AI Voice (ElevenLabs Flash v2.5 — No Card Needed)</strong>
+        <p style="margin-top:4px;">Paste your free <strong>ElevenLabs API key</strong> below, then select <strong>🎙️ ElevenLabs</strong> in the reader bar (or switch back to <strong>🤖 Device</strong> anytime for free offline speech). Generated audio caches offline so replays use 0 credits.</p>
+        <input type="password" class="sync-input" id="elevenKeyInput" placeholder="sk_... (ElevenLabs API Key)">
         <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:8px;">
-          <select id="geminiVoiceSelect" class="sync-input" style="margin-bottom:0;flex:1;min-width:190px;">
-            <option value="Kore">Kore — Clear, Firm (Female)</option>
-            <option value="Puck">Puck — Upbeat, Natural (Male)</option>
-            <option value="Aoede">Aoede — Warm, Conversational (Female)</option>
-            <option value="Charon">Charon — Informative, Deep (Male)</option>
-            <option value="Fenrir">Fenrir — Crisp, Energetic (Male)</option>
-            <option value="Leda">Leda — Youthful, Clear (Female)</option>
+          <select id="elevenVoiceSelect" class="sync-input" style="margin-bottom:0;flex:1;min-width:190px;">
+            <option value="EXAVITQu4vr4xnSDxMaL">Sarah — Soft, Clear (Female)</option>
+            <option value="21m00Tcm4TlvDq8ikWAM">Rachel — Calm, Natural (Female)</option>
+            <option value="pNInz6obpgDQGcFmaJgB">Adam — Deep, Clear (Male)</option>
+            <option value="JBFqnCBsd6RMkjVDRZzb">George — Warm, British (Male)</option>
+            <option value="nPczCjzI2devNBz1zQrb">Brian — Deep, Resonant (Male)</option>
+            <option value="Xb7hH8MSUJpSbSDYk0k2">Alice — Confident, British (Female)</option>
+            <option value="onwK4e9ZLuTAKqWW03F9">Daniel — Authoritative (Male)</option>
+            <option value="pFZP5JQG7iQjIQuC4Bku">Lily — Warm, Clear (Female)</option>
           </select>
-          <button type="button" class="m-btn primary" id="saveGeminiBtn">Save Gemini Voice</button>
+          <button type="button" class="m-btn primary" id="saveElevenBtn">Save AI Voice</button>
         </div>
+        <input type="text" class="sync-input" id="elevenCustomVoiceInput" placeholder="Optional: Paste any custom ElevenLabs Voice ID (overrides dropdown)" style="margin-bottom:8px;">
         <div style="display:flex;gap:8px;flex-wrap:wrap;">
-          <button type="button" class="m-btn" id="testGeminiBtn" style="border-color:#0284c7;color:#0284c7;">🔊 Test Gemini Voice</button>
+          <button type="button" class="m-btn" id="testElevenBtn" style="border-color:#7c3aed;color:#7c3aed;">🔊 Test ElevenLabs Voice</button>
+          <button type="button" class="m-btn" id="fetchElevenVoicesBtn">🔄 Load My Account Voices</button>
         </div>
-        <div class="el-status-box" id="geminiStatusBox"></div>
+        <div class="el-status-box" id="elevenStatusBox"></div>
       </div>
     </div>
   </div>
   <audio id="ttsAudioPlayer" playsinline style="display:none;"></audio>
 
   <!-- Lightbox -->
+  <button type="button" class="side-play-pill" id="sidePlayPauseBtn" title="Floating Play / Pause">▶</button>
   <div class="lightbox" id="lightbox">
     <button type="button" class="lightbox-close" id="closeLightboxBtn">× Close</button>
     <img id="lightboxImg" alt="Attached note image">
@@ -4315,40 +4432,36 @@
     }
 
     /* ============================================================
-       READ-ALOUD TTS ENGINE (DEVICE OFFLINE VS GOOGLE GEMINI AI TTS)
-       - 1 Single API Request per Question (5x more free daily questions)
-       - Downsampled 16kHz Mono WAV (~3x smaller, fits 411 Qs inside 1GB Free Firebase)
-       - Dedicated Firestore subcollection: users/{uid}/haq_med_audio/{qid}
-       - QID-locked storage (minor text edits never re-trigger API calls)
-       - Smart 3-RPM rate-limiter + Silence-Gap Block Re-Sync for Karaoke Subtitles
+       READ-ALOUD TTS ENGINE (SEPARATE DEVICE VS ELEVENLABS MODES)
        ============================================================ */
     let availableVoices = [];
-    const GEMINI_TTS_MODEL = "gemini-2.5-flash-preview-tts";
-    const DEFAULT_GEMINI_VOICES = [
-      { id: "Kore", name: "Kore — Clear, Firm (Female)" },
-      { id: "Puck", name: "Puck — Upbeat, Natural (Male)" },
-      { id: "Aoede", name: "Aoede — Warm, Conversational (Female)" },
-      { id: "Charon", name: "Charon — Informative, Deep (Male)" },
-      { id: "Fenrir", name: "Fenrir — Crisp, Energetic (Male)" },
-      { id: "Leda", name: "Leda — Youthful, Clear (Female)" }
+    const DEFAULT_ELEVEN_VOICES = [
+      { id: "EXAVITQu4vr4xnSDxMaL", name: "Sarah — Soft, Clear (Female)" },
+      { id: "21m00Tcm4TlvDq8ikWAM", name: "Rachel — Calm, Natural (Female)" },
+      { id: "pNInz6obpgDQGcFmaJgB", name: "Adam — Deep, Clear (Male)" },
+      { id: "JBFqnCBsd6RMkjVDRZzb", name: "George — Warm, British (Male)" },
+      { id: "nPczCjzI2devNBz1zQrb", name: "Brian — Deep, Resonant (Male)" },
+      { id: "Xb7hH8MSUJpSbSDYk0k2", name: "Alice — Confident, British (Female)" },
+      { id: "onwK4e9ZLuTAKqWW03F9", name: "Daniel — Authoritative (Male)" },
+      { id: "pFZP5JQG7iQjIQuC4Bku", name: "Lily — Warm, Clear (Female)" }
     ];
+    const OLD_BROKEN_VOICE_IDS = new Set([
+      "eGSd0uV8dNQnZuEEX9lu", "dsigZNN9uZvzbZVKvb6a", "gOupLcAkjEnguROwi4oS",
+      "WQP7cQUF5aAS6Axh5yaa", "6WwXjDDEMyNmFG95zycZ", "dvbL7qkNGZY1IqPGZAjM"
+    ]);
 
     let ttsPrefs = {
-      engine: "device", // "device" | "gemini"
+      engine: "device", // "device" | "elevenlabs"
       speed: 1.0,
       voiceURI: "",
       autoNext: false,
-      geminiKey: "",
-      geminiVoice: "Kore",
-      streamFontSize: 18
+      elevenKey: "",
+      elevenVoice: "EXAVITQu4vr4xnSDxMaL",
+      elevenCustomVoice: ""
     };
     let classicTtsState = "idle"; // "idle" | "speaking" | "paused"
     const ttsAudioPlayer = document.getElementById("ttsAudioPlayer");
     let activeBlobUrl = null;
-    let cloudChunkQueue = [];
-    let cloudChunkIdx = 0;
-    let cloudPlaybackActive = false;
-    let cloudProgressRafId = null;
 
     // Tiny silent WAV to synchronously unlock HTML5 <audio> on iOS/iPadOS Safari during tap gesture
     const SILENT_WAV_URI = "data:audio/wav;base64,UklGRigAAABXQVZFZm10IBIAAAABAAEARKwAAIhYAQACABAAAABkYXRhAgAAAAEA";
@@ -4365,68 +4478,60 @@
       } catch (e) {}
     }
 
-    function setGeminiStatus(kind, msg) {
-      const box = document.getElementById("geminiStatusBox");
+    function setElevenStatus(kind, msg) {
+      const box = document.getElementById("elevenStatusBox");
       if (!box) return;
       box.className = "el-status-box " + kind;
       box.textContent = msg;
     }
 
-    function populateGeminiVoiceDropdowns() {
-      const syncSel = document.getElementById("geminiVoiceSelect");
-      const quickSel = document.getElementById("ttsGeminiQuickSelect");
-      const optsHtml = DEFAULT_GEMINI_VOICES.map(v => `<option value="${escapeHtml(v.id)}">${escapeHtml(v.name)}</option>`).join("");
+    function populateElevenVoiceDropdowns(voiceList) {
+      const list = (voiceList && voiceList.length) ? voiceList : DEFAULT_ELEVEN_VOICES;
+      const syncSel = document.getElementById("elevenVoiceSelect");
+      const quickSel = document.getElementById("ttsElevenQuickSelect");
+      const optsHtml = list.map(v => `<option value="${escapeHtml(v.id)}">${escapeHtml(v.name)}</option>`).join("");
       syncSel.innerHTML = optsHtml;
       quickSel.innerHTML = optsHtml;
-      if (DEFAULT_GEMINI_VOICES.some(v => v.id === ttsPrefs.geminiVoice)) {
-        syncSel.value = ttsPrefs.geminiVoice;
-        quickSel.value = ttsPrefs.geminiVoice;
+      if (list.some(v => v.id === ttsPrefs.elevenVoice)) {
+        syncSel.value = ttsPrefs.elevenVoice;
+        quickSel.value = ttsPrefs.elevenVoice;
       } else {
-        ttsPrefs.geminiVoice = DEFAULT_GEMINI_VOICES[0].id;
-        syncSel.value = ttsPrefs.geminiVoice;
-        quickSel.value = ttsPrefs.geminiVoice;
-      }
-    }
-
-    function applyStreamFontSize() {
-      const el = document.getElementById("streamStudioView");
-      if (el) {
-        const sz = Math.max(14, Math.min(32, parseInt(ttsPrefs.streamFontSize, 10) || 18));
-        ttsPrefs.streamFontSize = sz;
-        el.style.setProperty("--st-font-size", sz + "px");
+        ttsPrefs.elevenVoice = list[0].id;
+        syncSel.value = list[0].id;
+        quickSel.value = list[0].id;
       }
     }
 
     function updateEngineUI() {
-      const isGem = (ttsPrefs.engine === "gemini");
+      const isEl = (ttsPrefs.engine === "elevenlabs");
       const devBtn = document.getElementById("engDeviceBtn");
-      const gemBtn = document.getElementById("engGeminiBtn");
+      const elBtn = document.getElementById("engElevenBtn");
       const devSel = document.getElementById("ttsVoiceSelect");
-      const gemSel = document.getElementById("ttsGeminiQuickSelect");
+      const elSel = document.getElementById("ttsElevenQuickSelect");
       const stEngBtn = document.getElementById("stEngineToggleBtn");
 
-      devBtn.classList.toggle("active-device", !isGem);
-      gemBtn.classList.toggle("active-gemini", isGem);
-      devSel.style.display = isGem ? "none" : "inline-block";
-      gemSel.style.display = isGem ? "inline-block" : "none";
+      devBtn.classList.toggle("active-device", !isEl);
+      elBtn.classList.toggle("active-eleven", isEl);
+      devSel.style.display = isEl ? "none" : "inline-block";
+      elSel.style.display = isEl ? "inline-block" : "none";
       if (stEngBtn) {
-        stEngBtn.textContent = isGem ? "✨ Gemini AI" : "🤖 Device";
-        stEngBtn.style.borderColor = isGem ? "#38bdf8" : "#334155";
-        stEngBtn.style.color = isGem ? "#38bdf8" : "#f1f5f9";
+        stEngBtn.textContent = isEl ? "🎙️ ElevenLabs" : "🤖 Device";
+        stEngBtn.style.borderColor = isEl ? "#a78bfa" : "#334155";
+        stEngBtn.style.color = isEl ? "#c4b5fd" : "#f1f5f9";
       }
     }
 
     function setSpeechEngine(mode, notify) {
       stopAllSpeechAndStreams();
-      ttsPrefs.engine = (mode === "gemini") ? "gemini" : "device";
+      ttsPrefs.engine = (mode === "elevenlabs") ? "elevenlabs" : "device";
       saveTtsPrefs();
       updateEngineUI();
       if (notify) {
-        if (ttsPrefs.engine === "gemini") {
-          if (!ttsPrefs.geminiKey) {
-            showToast("Gemini AI selected — paste your API key in Sync → Section 4");
+        if (ttsPrefs.engine === "elevenlabs") {
+          if (!ttsPrefs.elevenKey) {
+            showToast("ElevenLabs selected — paste your API key in Sync → Section 4");
           } else {
-            showToast("Speech Engine: ✨ Gemini AI Voice (1-Request Fast Mode)");
+            showToast("Speech Engine: 🎙️ ElevenLabs AI Voice");
           }
         } else {
           showToast("Speech Engine: 🤖 Device Voice (Free / Offline)");
@@ -4439,20 +4544,24 @@
         const raw = localStorage.getItem(LS_TTS);
         if (raw) {
           const p = JSON.parse(raw);
-          if (p && (p.engine === "device" || p.engine === "gemini")) ttsPrefs.engine = p.engine;
+          if (p && (p.engine === "device" || p.engine === "elevenlabs")) ttsPrefs.engine = p.engine;
           if (p && p.speed) ttsPrefs.speed = parseFloat(p.speed) || 1.0;
           if (p && typeof p.voiceURI === "string") ttsPrefs.voiceURI = p.voiceURI;
           if (p && typeof p.autoNext === "boolean") ttsPrefs.autoNext = p.autoNext;
-          if (p && typeof p.geminiKey === "string") ttsPrefs.geminiKey = p.geminiKey;
-          if (p && typeof p.geminiVoice === "string") ttsPrefs.geminiVoice = p.geminiVoice;
-          if (p && p.streamFontSize) ttsPrefs.streamFontSize = parseInt(p.streamFontSize, 10) || 18;
+          if (p && typeof p.elevenKey === "string") ttsPrefs.elevenKey = p.elevenKey;
+          if (p && typeof p.elevenVoice === "string" && !OLD_BROKEN_VOICE_IDS.has(p.elevenVoice)) {
+            ttsPrefs.elevenVoice = p.elevenVoice;
+          }
+          if (p && typeof p.elevenCustomVoice === "string") ttsPrefs.elevenCustomVoice = p.elevenCustomVoice;
+          // If user already had an ElevenLabs key saved from v6 and no engine pref yet, default to elevenlabs
+          if (p && !p.engine && p.elevenKey) ttsPrefs.engine = "elevenlabs";
         }
       } catch (e) {}
-      populateGeminiVoiceDropdowns();
+      populateElevenVoiceDropdowns(DEFAULT_ELEVEN_VOICES);
       document.getElementById("ttsSpeedSelect").value = String(ttsPrefs.speed);
       document.getElementById("stSpeedSelect").value = String(ttsPrefs.speed);
-      document.getElementById("geminiKeyInput").value = ttsPrefs.geminiKey || "";
-      applyStreamFontSize();
+      document.getElementById("elevenKeyInput").value = ttsPrefs.elevenKey || "";
+      document.getElementById("elevenCustomVoiceInput").value = ttsPrefs.elevenCustomVoice || "";
       updateAutoNextBtn();
       updateEngineUI();
     }
@@ -4468,82 +4577,114 @@
     }
 
     document.getElementById("engDeviceBtn").addEventListener("click", () => setSpeechEngine("device", true));
-    document.getElementById("engGeminiBtn").addEventListener("click", () => setSpeechEngine("gemini", true));
+    document.getElementById("engElevenBtn").addEventListener("click", () => setSpeechEngine("elevenlabs", true));
     document.getElementById("stEngineToggleBtn").addEventListener("click", () => {
-      setSpeechEngine(ttsPrefs.engine === "gemini" ? "device" : "gemini", true);
+      setSpeechEngine(ttsPrefs.engine === "elevenlabs" ? "device" : "elevenlabs", true);
     });
 
-    document.getElementById("ttsGeminiQuickSelect").addEventListener("change", (e) => {
-      ttsPrefs.geminiVoice = e.target.value;
-      document.getElementById("geminiVoiceSelect").value = e.target.value;
+    document.getElementById("ttsElevenQuickSelect").addEventListener("change", (e) => {
+      ttsPrefs.elevenVoice = e.target.value;
+      ttsPrefs.elevenCustomVoice = "";
+      document.getElementById("elevenVoiceSelect").value = e.target.value;
+      document.getElementById("elevenCustomVoiceInput").value = "";
       saveTtsPrefs();
-      showToast("Gemini voice: " + e.target.value);
+      showToast("ElevenLabs voice changed!");
     });
 
     document.getElementById("ttsAutoNextBtn").addEventListener("click", () => {
       ttsPrefs.autoNext = !ttsPrefs.autoNext;
       saveTtsPrefs();
       updateAutoNextBtn();
-      showToast(ttsPrefs.autoNext ? "Auto-Next ON: Continuous background playback" : "Auto-Next OFF");
+      showToast(ttsPrefs.autoNext ? "Auto-Next ON: Will read questions continuously" : "Auto-Next OFF");
     });
 
-    document.getElementById("stFontDecBtn").addEventListener("click", () => {
-      ttsPrefs.streamFontSize = Math.max(14, (ttsPrefs.streamFontSize || 18) - 2);
-      applyStreamFontSize();
-      saveTtsPrefs();
-      showToast("Text Size: " + ttsPrefs.streamFontSize + "px");
-    });
-
-    document.getElementById("stFontIncBtn").addEventListener("click", () => {
-      ttsPrefs.streamFontSize = Math.min(32, (ttsPrefs.streamFontSize || 18) + 2);
-      applyStreamFontSize();
-      saveTtsPrefs();
-      showToast("Text Size: " + ttsPrefs.streamFontSize + "px");
-    });
-
-    document.getElementById("saveGeminiBtn").addEventListener("click", () => {
-      ttsPrefs.geminiKey = document.getElementById("geminiKeyInput").value.trim();
-      ttsPrefs.geminiVoice = document.getElementById("geminiVoiceSelect").value;
-      document.getElementById("ttsGeminiQuickSelect").value = ttsPrefs.geminiVoice;
-      if (ttsPrefs.geminiKey) {
-        ttsPrefs.engine = "gemini";
-        setGeminiStatus("ok", "Saved! Engine switched to ✨ Gemini AI. Tap 'Test Gemini Voice' below to verify.");
+    document.getElementById("saveElevenBtn").addEventListener("click", () => {
+      ttsPrefs.elevenKey = document.getElementById("elevenKeyInput").value.trim();
+      ttsPrefs.elevenVoice = document.getElementById("elevenVoiceSelect").value;
+      ttsPrefs.elevenCustomVoice = document.getElementById("elevenCustomVoiceInput").value.trim();
+      document.getElementById("ttsElevenQuickSelect").value = ttsPrefs.elevenVoice;
+      if (ttsPrefs.elevenKey) {
+        ttsPrefs.engine = "elevenlabs";
+        setElevenStatus("ok", "Saved! Engine switched to 🎙️ ElevenLabs. Tap 'Test ElevenLabs Voice' below to verify.");
       } else {
         ttsPrefs.engine = "device";
-        setGeminiStatus("info", "API key cleared. Switched to 🤖 Device Voice.");
+        setElevenStatus("info", "API key cleared. Switched to 🤖 Device Voice.");
       }
       saveTtsPrefs();
       updateEngineUI();
-      showToast(ttsPrefs.geminiKey ? "Gemini AI saved & selected!" : "Switched to Device Voice");
+      showToast(ttsPrefs.elevenKey ? "ElevenLabs saved & selected!" : "Switched to Device Voice");
     });
 
-    document.getElementById("testGeminiBtn").addEventListener("click", async () => {
-      unlockAudioForSafari();
-      const apiKey = document.getElementById("geminiKeyInput").value.trim();
+    document.getElementById("fetchElevenVoicesBtn").addEventListener("click", async () => {
+      const apiKey = document.getElementById("elevenKeyInput").value.trim() || ttsPrefs.elevenKey;
       if (!apiKey) {
-        setGeminiStatus("err", "Please paste your AIza... Google AI Studio API key first.");
+        setElevenStatus("err", "Paste your ElevenLabs API key first.");
         return;
       }
-      ttsPrefs.geminiKey = apiKey;
-      ttsPrefs.geminiVoice = document.getElementById("geminiVoiceSelect").value;
-      ttsPrefs.engine = "gemini";
+      setElevenStatus("info", "Loading voices from your ElevenLabs account...");
+      try {
+        const res = await fetch("https://api.elevenlabs.io/v1/voices", {
+          headers: { "xi-api-key": apiKey }
+        });
+        if (!res.ok) {
+          let detail = "HTTP " + res.status;
+          try {
+            const j = await res.json();
+            if (j && j.detail) detail += " — " + (typeof j.detail === "string" ? j.detail : (j.detail.message || JSON.stringify(j.detail)));
+          } catch (e) {}
+          setElevenStatus("err", "Could not load account voices (" + detail + "). Note: Restricted keys with only 'Text to Speech' permission can still speak using the dropdown voices or a pasted Voice ID.");
+          return;
+        }
+        const data = await res.json();
+        const voices = (data && Array.isArray(data.voices)) ? data.voices : [];
+        if (!voices.length) {
+          setElevenStatus("err", "No voices returned for this account.");
+          return;
+        }
+        const mapped = voices.map(v => ({
+          id: v.voice_id,
+          name: `${v.name}${v.labels && v.labels.accent ? " (" + v.labels.accent + ")" : ""}`
+        }));
+        populateElevenVoiceDropdowns(mapped);
+        saveTtsPrefs();
+        setElevenStatus("ok", `Loaded ${mapped.length} voices directly from your ElevenLabs account! Pick one and tap Test.`);
+      } catch (e) {
+        setElevenStatus("err", "Network error loading voices: " + (e.message || e));
+      }
+    });
+
+    document.getElementById("testElevenBtn").addEventListener("click", async () => {
+      unlockAudioForSafari();
+      const apiKey = document.getElementById("elevenKeyInput").value.trim();
+      const customId = document.getElementById("elevenCustomVoiceInput").value.trim();
+      const voiceId = customId || document.getElementById("elevenVoiceSelect").value;
+      if (!apiKey) {
+        setElevenStatus("err", "Please paste your sk_... ElevenLabs API key first.");
+        return;
+      }
+      ttsPrefs.elevenKey = apiKey;
+      ttsPrefs.elevenVoice = document.getElementById("elevenVoiceSelect").value;
+      ttsPrefs.elevenCustomVoice = customId;
+      ttsPrefs.engine = "elevenlabs";
       saveTtsPrefs();
       updateEngineUI();
 
-      setGeminiStatus("info", "Testing Gemini TTS (Telugu + English voice)...");
-      const res = await speakWithGeminiTTS(
-        "నమస్కారం! Gemini AI voice మీ Medicine HAQ study app లో successfully work అవుతోంది.",
-        () => { setGeminiStatus("ok", "✓ Success! Gemini AI Telugu-English voice played cleanly."); },
-        (errMsg) => { setGeminiStatus("err", "✗ Gemini TTS failed: " + errMsg); },
-        null,
-        { skipCloudSave: true, forceRegen: true }
+      setElevenStatus("info", "Testing ElevenLabs Flash v2.5 voice...");
+      const res = await speakWithElevenLabsTTS(
+        "ElevenLabs AI voice is now working on your Medicine study app.",
+        () => { setElevenStatus("ok", "✓ Success! ElevenLabs AI voice played cleanly."); },
+        (errMsg) => { setElevenStatus("err", "✗ ElevenLabs failed: " + errMsg); }
       );
-      if (res) setGeminiStatus("ok", "🔊 Playing Gemini AI test audio...");
+      if (res) setElevenStatus("ok", "🔊 Playing ElevenLabs test audio...");
     });
 
-    // QID-Locked Cache Key (Problem #2 Fix: minor text edits won't invalidate saved audio)
-    function getQidAudioKey(qid) {
-      return `gem_v2_${qid || "test"}`;
+    function simpleHash(str) {
+      let h = 2166136261;
+      for (let i = 0; i < str.length; i++) {
+        h ^= str.charCodeAt(i);
+        h = Math.imul(h, 16777619);
+      }
+      return (h >>> 0).toString(36);
     }
 
     function getCachedAudio(cacheKey) {
@@ -4570,74 +4711,10 @@
       });
     }
 
-    // Problem #6 Fix: Dedicated Firestore subcollection `users/{uid}/haq_med_audio/{qid}`
-    // Keeps main question list loading in <0.2s even when all 411 audios are saved!
-    const FS_AUDIO_PART_SIZE = 450000;
-
-    async function getAudioFromFirestore(qid) {
-      if (!fbDb || !fbUser || !qid || qid === "test") return null;
-      try {
-        const audioCol = fbDb.collection("users").doc(fbUser.uid).collection("haq_med_audio");
-        const metaSnap = await audioCol.doc(qid).get();
-        if (!metaSnap.exists) return null;
-        const meta = metaSnap.data();
-        if (!meta || !meta.partCount || meta.partCount < 1) return null;
-
-        const partPromises = [];
-        for (let i = 0; i < meta.partCount; i++) {
-          partPromises.push(audioCol.doc(`${qid}_p${i}`).get());
-        }
-        const snaps = await Promise.all(partPromises);
-        let joined = "";
-        for (const s of snaps) {
-          if (!s.exists) return null;
-          joined += (s.data().data || "");
-        }
-        const parsed = JSON.parse(joined);
-        if (Array.isArray(parsed) && parsed.length > 0) return parsed;
-        return null;
-      } catch (e) {
-        console.warn("Firestore audio read skipped:", e);
-        return null;
-      }
-    }
-
-    async function saveAudioToFirestore(qid, chunks, voiceName) {
-      if (!fbDb || !fbUser || !qid || qid === "test" || !chunks || !chunks.length) return false;
-      try {
-        const audioCol = fbDb.collection("users").doc(fbUser.uid).collection("haq_med_audio");
-        const serialized = JSON.stringify(chunks);
-        const partCount = Math.ceil(serialized.length / FS_AUDIO_PART_SIZE);
-        const now = Date.now();
-        const writes = [];
-        for (let i = 0; i < partCount; i++) {
-          const slice = serialized.slice(i * FS_AUDIO_PART_SIZE, (i + 1) * FS_AUDIO_PART_SIZE);
-          writes.push(audioCol.doc(`${qid}_p${i}`).set({
-            qid: qid,
-            partIdx: i,
-            data: slice,
-            updatedAt: now
-          }));
-        }
-        await Promise.all(writes);
-        await audioCol.doc(qid).set({
-          qid: qid,
-          voice: voiceName || ttsPrefs.geminiVoice,
-          partCount: partCount,
-          updatedAt: now
-        });
-        return true;
-      } catch (e) {
-        console.warn("Firestore audio save failed:", e);
-        return false;
-      }
-    }
-
-    // Problem #5 Fix: 2,500-char chunk size so 99% of answers fit in 1 single API call (5x more free daily Qs!)
     function splitTextIntoTtsChunks(text, maxLen) {
-      const limit = maxLen || 2500;
+      const limit = maxLen || 3500;
       if (text.length <= limit) return [text];
-      const sentences = text.match(/[^.!?।\n]+[.!?।\n]+|[^.!?।\n]+$/g) || [text];
+      const sentences = text.match(/[^.!?]+[.!?]+|[^.!?]+$/g) || [text];
       const chunks = [];
       let cur = "";
       for (const s of sentences) {
@@ -4659,73 +4736,29 @@
       return chunks;
     }
 
-    function uint8ToBase64(bytes) {
-      let binary = "";
-      const chunkSize = 0x8000;
-      for (let i = 0; i < bytes.length; i += chunkSize) {
-        binary += String.fromCharCode.apply(null, bytes.subarray(i, i + chunkSize));
-      }
-      return btoa(binary);
+    let cloudChunkQueue = [];
+    let cloudChunkIdx = 0;
+    let cloudPlaybackActive = false;
+
+    function blobToBase64(blob) {
+      return new Promise((resolve, reject) => {
+        const r = new FileReader();
+        r.onloadend = () => {
+          const res = String(r.result || "");
+          const idx = res.indexOf(",");
+          resolve(idx >= 0 ? res.slice(idx + 1) : res);
+        };
+        r.onerror = reject;
+        r.readAsDataURL(blob);
+      });
     }
 
-    // Problem #1 Fix: Downsample 24kHz PCM -> 12kHz Mono 16-bit WAV (~50% smaller storage, crisp speech)
-    function pcmBase64ToCompactWavBase64(pcmBase64, origSampleRate) {
-      const bin = atob(pcmBase64);
-      const origSamples = Math.floor(bin.length / 2);
-      const origSr = origSampleRate || 24000;
-      const factor = origSr >= 24000 ? 2 : 1; // 24kHz -> 12kHz
-      const targetSr = Math.round(origSr / factor);
-      const outSamples = Math.floor(origSamples / factor);
-      const pcmLen = outSamples * 2;
-
-      const wavBytes = new Uint8Array(44 + pcmLen);
-      const view = new DataView(wavBytes.buffer);
-      const numChannels = 1;
-      const bitsPerSample = 16;
-      const byteRate = targetSr * numChannels * (bitsPerSample / 8);
-      const blockAlign = numChannels * (bitsPerSample / 8);
-
-      function writeStr(offset, str) {
-        for (let i = 0; i < str.length; i++) view.setUint8(offset + i, str.charCodeAt(i));
-      }
-      writeStr(0, "RIFF");
-      view.setUint32(4, 36 + pcmLen, true);
-      writeStr(8, "WAVE");
-      writeStr(12, "fmt ");
-      view.setUint32(16, 16, true);
-      view.setUint16(20, 1, true);
-      view.setUint16(22, numChannels, true);
-      view.setUint32(24, targetSr, true);
-      view.setUint32(28, byteRate, true);
-      view.setUint16(32, blockAlign, true);
-      view.setUint16(34, bitsPerSample, true);
-      writeStr(36, "data");
-      view.setUint32(40, pcmLen, true);
-
-      if (factor === 1) {
-        for (let i = 0; i < pcmLen; i++) wavBytes[44 + i] = bin.charCodeAt(i);
-      } else {
-        // Simple 2-tap anti-aliased decimation (24kHz -> 12kHz)
-        for (let j = 0; j < outSamples; j++) {
-          const idx1 = (j * 2) * 2;
-          const idx2 = (j * 2 + 1) * 2;
-          let s1 = bin.charCodeAt(idx1) | (bin.charCodeAt(idx1 + 1) << 8);
-          if (s1 & 0x8000) s1 -= 0x10000;
-          let s2 = (idx2 + 1 < bin.length) ? (bin.charCodeAt(idx2) | (bin.charCodeAt(idx2 + 1) << 8)) : s1;
-          if (s2 & 0x8000) s2 -= 0x10000;
-          const avg = ((s1 + s2) >> 1);
-          view.setInt16(44 + j * 2, avg, true);
-        }
-      }
-      return uint8ToBase64(wavBytes);
-    }
-
-    function base64AudioToBlobUrl(b64, mimeType) {
+    function base64ToMp3BlobUrl(b64) {
       const bin = atob(b64);
       const len = bin.length;
       const bytes = new Uint8Array(len);
       for (let i = 0; i < len; i++) bytes[i] = bin.charCodeAt(i);
-      const blob = new Blob([bytes], { type: mimeType || "audio/wav" });
+      const blob = new Blob([bytes], { type: "audio/mpeg" });
       if (activeBlobUrl) {
         try { URL.revokeObjectURL(activeBlobUrl); } catch (e) {}
       }
@@ -4733,241 +4766,65 @@
       return activeBlobUrl;
     }
 
-    function stopCloudProgressLoop() {
-      if (cloudProgressRafId) {
-        cancelAnimationFrame(cloudProgressRafId);
-        cloudProgressRafId = null;
+    async function speakWithElevenLabsTTS(text, onDone, onError) {
+      const apiKey = ttsPrefs.elevenKey;
+      if (!apiKey) {
+        if (onError) onError("No ElevenLabs API key saved. Open Sync → Section 4.");
+        return false;
       }
-    }
-
-    // Problem #3 Fix: Detect natural pause timestamps in WAV audio to re-sync block boundaries accurately
-    function detectPauseTimestampsFromWav(b64Wav, expectedPauses) {
-      if (!expectedPauses || expectedPauses <= 0) return [];
       try {
-        const bin = atob(b64Wav);
-        if (bin.length < 44) return [];
-        const view = new DataView(new ArrayBuffer(bin.length));
-        const u8 = new Uint8Array(view.buffer);
-        for (let i = 0; i < bin.length; i++) u8[i] = bin.charCodeAt(i);
-        const sampleRate = view.getUint32(24, true) || 12000;
-        const dataLen = bin.length - 44;
-        const totalSamples = Math.floor(dataLen / 2);
-        const totalDuration = totalSamples / sampleRate;
-        if (totalDuration < 1.5) return [];
+        const voiceId = (ttsPrefs.elevenCustomVoice && ttsPrefs.elevenCustomVoice.trim())
+          ? ttsPrefs.elevenCustomVoice.trim()
+          : (ttsPrefs.elevenVoice || "EXAVITQu4vr4xnSDxMaL");
+        const qid = currentIdx >= 0 ? HAQS[currentIdx].id : "test";
+        const cacheKey = `el_${qid}_${voiceId}_${simpleHash(text)}`;
 
-        const winSize = Math.floor(sampleRate * 0.05); // 50ms windows
-        const numWins = Math.floor(totalSamples / winSize);
-        const rms = new Float32Array(numWins);
-        let maxRms = 0;
-
-        for (let w = 0; w < numWins; w++) {
-          let sumSq = 0;
-          const base = 44 + w * winSize * 2;
-          for (let k = 0; k < winSize; k++) {
-            const s = view.getInt16(base + k * 2, true) / 32768;
-            sumSq += s * s;
-          }
-          const r = Math.sqrt(sumSq / winSize);
-          rms[w] = r;
-          if (r > maxRms) maxRms = r;
-        }
-        if (maxRms <= 0) return [];
-
-        const thresh = maxRms * 0.055;
-        const silences = [];
-        let runStart = -1;
-        for (let w = 0; w < numWins; w++) {
-          if (rms[w] < thresh) {
-            if (runStart === -1) runStart = w;
-          } else if (runStart !== -1) {
-            const durSec = (w - runStart) * 0.05;
-            const midSec = ((runStart + w) * 0.5) * 0.05;
-            if (durSec >= 0.25 && midSec > 0.6 && midSec < totalDuration - 0.5) {
-              silences.push({ midRatio: midSec / totalDuration, dur: durSec });
-            }
-            runStart = -1;
-          }
-        }
-        // Pick top longest silence gaps matching expected block transitions
-        silences.sort((a, b) => b.dur - a.dur);
-        const chosen = silences.slice(0, expectedPauses).map(s => s.midRatio).sort((a, b) => a - b);
-        return chosen;
-      } catch (e) {
-        return [];
-      }
-    }
-
-    // Track last API call time to respect Free Tier 3 RPM limit on multi-chunk LAQs
-    let lastGeminiApiCallTs = 0;
-
-    async function speakWithGeminiTTS(text, onDone, onError, onProgress, opts) {
-      const apiKey = ttsPrefs.geminiKey;
-      const skipCloudSave = Boolean(opts && opts.skipCloudSave);
-      const forceRegen = Boolean(opts && opts.forceRegen);
-      const voiceName = ttsPrefs.geminiVoice || "Kore";
-      const qid = (opts && opts.qid) ? opts.qid : (currentIdx >= 0 ? HAQS[currentIdx].id : "test");
-      const cacheKey = getQidAudioKey(qid);
-
-      try {
-        // 1. Check fast local IndexedDB cache first (0 API, 0 Firestore)
-        let audioItems = forceRegen ? null : await getCachedAudio(cacheKey);
-
-        // 2. If not in local cache (e.g. cache cleared or new device), restore permanently from Firebase Firestore
-        if ((!audioItems || !audioItems.length) && !skipCloudSave && !forceRegen) {
-          const fsAudio = await getAudioFromFirestore(qid);
-          if (fsAudio && fsAudio.length) {
-            audioItems = fsAudio;
-            await setCachedAudio(cacheKey, audioItems);
-            showToast("☁️ Loaded saved speech from Firestore (₹0)");
-          }
-        }
-
-        // 3. Only if not cached locally AND not in Firestore -> Generate in 1 Single API Request!
-        if (!audioItems || !audioItems.length) {
-          if (!apiKey) {
-            if (onError) onError("No Gemini API key saved. Open Sync → Section 4.");
-            return false;
-          }
-          const textChunks = splitTextIntoTtsChunks(text, 2500);
-          audioItems = [];
-          const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/${GEMINI_TTS_MODEL}:generateContent?key=${encodeURIComponent(apiKey)}`;
-
-          async function callGeminiTtsOnce(textToSpeak, withStylePrefix) {
-            // Respect 3 RPM free-tier limit if a giant LAQ ever splits into 2 chunks
-            const elapsedSinceLast = Date.now() - lastGeminiApiCallTs;
-            if (lastGeminiApiCallTs > 0 && elapsedSinceLast < 21000 && textChunks.length > 1) {
-              const waitMs = 21000 - elapsedSinceLast;
-              showToast(`⏳ Rate-limit safe wait (${Math.ceil(waitMs / 1000)}s)...`);
-              await new Promise(r => setTimeout(r, waitMs));
-            }
-            lastGeminiApiCallTs = Date.now();
-
-            const promptText = withStylePrefix
-              ? ("Read the following medical study note aloud clearly and naturally in Telugu and English mix with brief pauses at paragraph breaks:\n" + textToSpeak)
-              : textToSpeak;
-            const res = await fetch(endpoint, {
+        let audioB64Chunks = await getCachedAudio(cacheKey);
+        if (!audioB64Chunks || !audioB64Chunks.length) {
+          const textChunks = splitTextIntoTtsChunks(text, 3500);
+          audioB64Chunks = [];
+          for (let i = 0; i < textChunks.length; i++) {
+            const res = await fetch(`https://api.elevenlabs.io/v1/text-to-speech/${encodeURIComponent(voiceId)}?output_format=mp3_44100_128`, {
               method: "POST",
-              headers: { "Content-Type": "application/json" },
+              headers: {
+                "Content-Type": "application/json",
+                "xi-api-key": apiKey
+              },
               body: JSON.stringify({
-                contents: [{ parts: [{ text: promptText }] }],
-                generationConfig: {
-                  responseModalities: ["AUDIO"],
-                  speechConfig: {
-                    voiceConfig: {
-                      prebuiltVoiceConfig: { voiceName: voiceName }
-                    }
-                  }
-                },
-                safetySettings: [
-                  { category: "HARM_CATEGORY_HARASSMENT", threshold: "BLOCK_NONE" },
-                  { category: "HARM_CATEGORY_HATE_SPEECH", threshold: "BLOCK_NONE" },
-                  { category: "HARM_CATEGORY_SEXUALLY_EXPLICIT", threshold: "BLOCK_NONE" },
-                  { category: "HARM_CATEGORY_DANGEROUS_CONTENT", threshold: "BLOCK_NONE" }
-                ]
+                text: textChunks[i],
+                model_id: "eleven_flash_v2_5",
+                voice_settings: { stability: 0.5, similarity_boost: 0.75 }
               })
             });
             if (!res.ok) {
               let detail = "HTTP " + res.status;
-              if (res.status === 429) {
-                detail = "HTTP 429: Free Tier Quota Limit Reached (Wait 1 min for 3-RPM reset, or daily reset at 1:30 PM IST)";
-              } else {
-                try {
-                  const errJson = await res.json();
-                  if (errJson && errJson.error && errJson.error.message) {
-                    detail += ": " + errJson.error.message;
-                  }
-                } catch (e) {}
-              }
+              try {
+                const errJson = await res.json();
+                if (errJson && errJson.detail) {
+                  detail += ": " + (typeof errJson.detail === "string" ? errJson.detail : (errJson.detail.message || errJson.detail.status || JSON.stringify(errJson.detail)));
+                }
+              } catch (e) {}
               throw new Error(detail);
             }
-            return await res.json();
+            const blob = await res.blob();
+            const b64 = await blobToBase64(blob);
+            audioB64Chunks.push(b64);
           }
-
-          for (let i = 0; i < textChunks.length; i++) {
-            let data = await callGeminiTtsOnce(textChunks[i], true);
-            let parts = (data && data.candidates && data.candidates[0] && data.candidates[0].content && data.candidates[0].content.parts) || [];
-            let audioPart = parts.find(p => p.inlineData && p.inlineData.data);
-
-            if (!audioPart) {
-              data = await callGeminiTtsOnce(textChunks[i], false);
-              parts = (data && data.candidates && data.candidates[0] && data.candidates[0].content && data.candidates[0].content.parts) || [];
-              audioPart = parts.find(p => p.inlineData && p.inlineData.data);
-            }
-
-            if (!audioPart) {
-              const reason = (data && data.candidates && data.candidates[0] && data.candidates[0].finishReason)
-                || (data && data.promptFeedback && data.promptFeedback.blockReason)
-                || "EMPTY";
-              throw new Error("No audio returned (Reason: " + reason + ")");
-            }
-            const rawMime = String(audioPart.inlineData.mimeType || "audio/L16;codec=pcm;rate=24000");
-            const rawB64 = audioPart.inlineData.data;
-            let playableB64 = rawB64;
-            let playableMime = "audio/wav";
-            if (/pcm|L16/i.test(rawMime)) {
-              const rateMatch = rawMime.match(/rate=(\d+)/i);
-              const sr = rateMatch ? parseInt(rateMatch[1], 10) : 24000;
-              playableB64 = pcmBase64ToCompactWavBase64(rawB64, sr);
-              playableMime = "audio/wav";
-            } else {
-              playableMime = rawMime;
-            }
-            audioItems.push({ b64: playableB64, mime: playableMime });
-          }
-
-          // Save to local IndexedDB immediately
-          await setCachedAudio(cacheKey, audioItems);
-          // Save permanently to Firebase Firestore `haq_med_audio/{qid}`
-          if (!skipCloudSave) {
-            if (fbDb && fbUser) {
-              saveAudioToFirestore(qid, audioItems, voiceName).then((saved) => {
-                if (saved) showToast("☁️ Speech permanently saved to Firestore!");
-              });
-            } else {
-              showToast("Saved locally — Sign in to Firebase (Sync) for permanent cloud save");
-            }
-          }
+          await setCachedAudio(cacheKey, audioB64Chunks);
         }
 
-        cloudChunkQueue = audioItems.map(item => (typeof item === "string" ? { b64: item, mime: "audio/wav" } : item));
+        cloudChunkQueue = audioB64Chunks;
         cloudChunkIdx = 0;
         cloudPlaybackActive = true;
-
-        // Detect silence pauses in single-chunk audio to anchor block boundaries
-        const detectedPauses = (cloudChunkQueue.length === 1 && opts && opts.expectedPauses)
-          ? detectPauseTimestampsFromWav(cloudChunkQueue[0].b64, opts.expectedPauses)
-          : [];
-        if (opts && typeof opts.onPauseAnchors === "function") {
-          opts.onPauseAnchors(detectedPauses);
-        }
-
-        function startProgressTracker() {
-          stopCloudProgressLoop();
-          if (typeof onProgress !== "function") return;
-          const totalChunks = cloudChunkQueue.length || 1;
-          function tick() {
-            if (!cloudPlaybackActive) return;
-            if (!ttsAudioPlayer.paused && ttsAudioPlayer.duration && isFinite(ttsAudioPlayer.duration) && ttsAudioPlayer.duration > 0) {
-              const chunkRatio = Math.min(1, Math.max(0, ttsAudioPlayer.currentTime / ttsAudioPlayer.duration));
-              const overall = (cloudChunkIdx + chunkRatio) / totalChunks;
-              onProgress(overall);
-            }
-            cloudProgressRafId = requestAnimationFrame(tick);
-          }
-          cloudProgressRafId = requestAnimationFrame(tick);
-        }
 
         function playNextChunk() {
           if (!cloudPlaybackActive) return;
           if (cloudChunkIdx >= cloudChunkQueue.length) {
             cloudPlaybackActive = false;
-            stopCloudProgressLoop();
-            if (typeof onProgress === "function") onProgress(1);
             if (onDone) onDone();
             return;
           }
-          const curItem = cloudChunkQueue[cloudChunkIdx];
-          ttsAudioPlayer.src = base64AudioToBlobUrl(curItem.b64, curItem.mime);
+          ttsAudioPlayer.src = base64ToMp3BlobUrl(cloudChunkQueue[cloudChunkIdx]);
           ttsAudioPlayer.playbackRate = ttsPrefs.speed || 1.0;
           ttsAudioPlayer.onended = () => {
             cloudChunkIdx++;
@@ -4975,38 +4832,23 @@
           };
           ttsAudioPlayer.onerror = () => {
             cloudPlaybackActive = false;
-            stopCloudProgressLoop();
             if (onError) onError("Audio playback error in Safari");
           };
-          ttsAudioPlayer.play().then(() => {
-            startProgressTracker();
-          }).catch((playErr) => {
+          ttsAudioPlayer.play().catch((playErr) => {
             cloudPlaybackActive = false;
-            stopCloudProgressLoop();
-            if (onError) onError("Safari audio play blocked: " + (playErr && playErr.message ? playErr.message : "Tap Play again"));
+            if (onError) onError("Safari audio play blocked: " + (playErr && playErr.message ? playErr.message : "Tap Listen again"));
           });
         }
 
-        // Problem #4 Fix: Lock-screen MediaSession integration for hands-free iPad revision
         if ("mediaSession" in navigator && currentIdx >= 0) {
           const q = HAQS[currentIdx];
           navigator.mediaSession.metadata = new MediaMetadata({
             title: `Q${q.qNum}: ${q.text.slice(0, 60)}`,
-            artist: "MBBS Medicine HAQ (Gemini AI)",
+            artist: "MBBS Medicine HAQ (ElevenLabs)",
             album: q.chapter
           });
-          navigator.mediaSession.setActionHandler("pause", () => {
-            ttsAudioPlayer.pause();
-            classicTtsState = "paused";
-            updateClassicTtsBtn();
-            if (stPlaying) { stPaused = true; stPlaying = false; setStreamUIState(false, "Paused"); }
-          });
-          navigator.mediaSession.setActionHandler("play", () => {
-            ttsAudioPlayer.play();
-            classicTtsState = "speaking";
-            updateClassicTtsBtn();
-            if (stPaused) { stPaused = false; stPlaying = true; setStreamUIState(true, "Streaming..."); }
-          });
+          navigator.mediaSession.setActionHandler("pause", () => { ttsAudioPlayer.pause(); classicTtsState = "paused"; updateClassicTtsBtn(); });
+          navigator.mediaSession.setActionHandler("play", () => { ttsAudioPlayer.play(); classicTtsState = "speaking"; updateClassicTtsBtn(); });
           navigator.mediaSession.setActionHandler("nexttrack", () => { advanceAutoListenNext(); });
         }
 
@@ -5014,9 +4856,8 @@
         return true;
       } catch (e) {
         cloudPlaybackActive = false;
-        stopCloudProgressLoop();
-        const msg = (e && e.message) ? e.message : "Unknown Gemini TTS error";
-        console.warn("Gemini TTS error:", msg);
+        const msg = (e && e.message) ? e.message : "Unknown ElevenLabs error";
+        console.warn("ElevenLabs TTS error:", msg);
         if (onError) onError(msg);
         return false;
       }
@@ -5025,7 +4866,7 @@
     function populateVoices() {
       if (!("speechSynthesis" in window)) return;
       const all = window.speechSynthesis.getVoices() || [];
-      const eng = all.filter(v => /^(en|te)/i.test(v.lang));
+      const eng = all.filter(v => /^en/i.test(v.lang));
       availableVoices = eng.length ? eng : all;
       const sel = document.getElementById("ttsVoiceSelect");
       const curVal = ttsPrefs.voiceURI;
@@ -5070,7 +4911,6 @@
       }
       cloudPlaybackActive = false;
       cloudChunkQueue = [];
-      stopCloudProgressLoop();
       try {
         ttsAudioPlayer.pause();
         ttsAudioPlayer.currentTime = 0;
@@ -5124,24 +4964,23 @@
       stopStreamEngine(false);
       if ("speechSynthesis" in window) window.speechSynthesis.cancel();
       cloudPlaybackActive = false;
-      stopCloudProgressLoop();
       try { ttsAudioPlayer.pause(); } catch (e) {}
 
       const q = HAQS[currentIdx];
       const ansText = getEffectiveAnswerText(q.id);
       const qClean = stripMarkdownForSpeech(q.text);
       const aClean = stripMarkdownForSpeech(ansText);
-      const fullSpeech = aClean ? (`Question ${q.qNum}. ${qClean}.\n\n${aClean}`) : (`Question ${q.qNum}. ${qClean}. No answer notes added yet.`);
+      const fullSpeech = aClean ? (`Question ${q.qNum}. ${qClean}. Answer. ${aClean}`) : (`Question ${q.qNum}. ${qClean}. No answer notes added yet.`);
 
-      if (ttsPrefs.engine === "gemini") {
-        if (!ttsPrefs.geminiKey) {
-          showToast("No Gemini API key — open Sync → Section 4 or switch to 🤖 Device");
+      if (ttsPrefs.engine === "elevenlabs") {
+        if (!ttsPrefs.elevenKey) {
+          showToast("No ElevenLabs API key — open Sync → Section 4 or switch to 🤖 Device");
           return;
         }
         classicTtsState = "speaking";
         updateClassicTtsBtn();
-        showToast("✨ Loading Gemini AI speech...");
-        await speakWithGeminiTTS(
+        showToast("🎙️ Generating ElevenLabs audio...");
+        await speakWithElevenLabsTTS(
           fullSpeech,
           () => {
             if (ttsPrefs.autoNext) advanceAutoListenNext();
@@ -5150,15 +4989,14 @@
           (errMsg) => {
             classicTtsState = "idle";
             updateClassicTtsBtn();
-            setGeminiStatus("err", errMsg);
-            showToast(errMsg);
-          },
-          null,
-          { qid: q.id }
+            setElevenStatus("err", errMsg);
+            showToast("ElevenLabs error: " + errMsg);
+          }
         );
         return;
       }
 
+      // Explicit Device Voice Mode (Free / Offline)
       classicTtsState = "speaking";
       updateClassicTtsBtn();
       runWebSpeechClassic(fullSpeech);
@@ -5187,20 +5025,20 @@
     document.getElementById("ttsPlayPauseBtn").addEventListener("click", () => {
       if (currentIdx < 0) return;
       if (classicTtsState === "speaking") {
-        if (ttsPrefs.engine === "gemini") ttsAudioPlayer.pause();
+        if (ttsPrefs.engine === "elevenlabs") ttsAudioPlayer.pause();
         else if ("speechSynthesis" in window) window.speechSynthesis.pause();
         classicTtsState = "paused";
         updateClassicTtsBtn();
         return;
       }
       if (classicTtsState === "paused") {
-        if (ttsPrefs.engine === "gemini") ttsAudioPlayer.play();
+        if (ttsPrefs.engine === "elevenlabs") ttsAudioPlayer.play();
         else if ("speechSynthesis" in window) window.speechSynthesis.resume();
         classicTtsState = "speaking";
         updateClassicTtsBtn();
         return;
       }
-      if (ttsPrefs.engine === "gemini") unlockAudioForSafari();
+      if (ttsPrefs.engine === "elevenlabs") unlockAudioForSafari();
       startClassicReadAloud();
     });
 
@@ -5223,23 +5061,21 @@
     });
 
     /* ============================================================
-       MODE 2: SINGLE-REQUEST FAST STREAM STUDIO + SUBTITLE HIGHLIGHT
-       - Renders all blocks immediately with smooth reveal + word-by-word highlight
-       - Gemini AI generates the ENTIRE question+answer in 1 API request (Zero gap!)
-       - Uses silence-gap timestamps to re-sync block boundaries automatically
+       MODE 2: SYNCHRONIZED CODE-STYLE STREAM STUDIO ENGINE
        ============================================================ */
     let stBlocks = [];
     let stBlockIdx = 0;
+    let stCharIdx = 0;
     let stPlaying = false;
     let stPaused = false;
     let stVoiceEnabled = true;
     let stTimerId = null;
-    let stRafId = null;
     let stUserScrolledUp = false;
-    let stActiveWordData = null;
-    let stLastHighlightedIdx = -1;
-    let stBlockStarted = false;
-    let stUnifiedWordMap = null; // Full-question word map for 1-request Gemini playback
+    let stActiveBlockEl = null;
+    let stActiveTextEl = null;
+    let stActiveCursorEl = null;
+    let stSpeechDone = true;
+    let stTypingDone = true;
 
     const streamScrollBox = document.getElementById("streamScrollBox");
     const followScrollBtn = document.getElementById("followScrollBtn");
@@ -5249,7 +5085,7 @@
     streamScrollBox.addEventListener("scroll", () => {
       if (!stPlaying) return;
       const distFromBottom = streamScrollBox.scrollHeight - streamScrollBox.scrollTop - streamScrollBox.clientHeight;
-      if (distFromBottom > 60) {
+      if (distFromBottom > 42) {
         stUserScrolledUp = true;
         followScrollBtn.classList.add("show");
       } else {
@@ -5261,21 +5097,12 @@
     followScrollBtn.addEventListener("click", () => {
       stUserScrolledUp = false;
       followScrollBtn.classList.remove("show");
-      const activeList = stUnifiedWordMap || stActiveWordData;
-      if (activeList && stLastHighlightedIdx >= 0 && activeList.spans[stLastHighlightedIdx]) {
-        scrollActiveWordIntoView(activeList.spans[stLastHighlightedIdx]);
-      } else {
-        streamScrollBox.scrollTop = streamScrollBox.scrollHeight;
-      }
+      streamScrollBox.scrollTop = streamScrollBox.scrollHeight;
     });
 
-    function scrollActiveWordIntoView(wordEl) {
-      if (stUserScrolledUp || !wordEl) return;
-      const boxRect = streamScrollBox.getBoundingClientRect();
-      const elRect = wordEl.getBoundingClientRect();
-      if (elRect.bottom > boxRect.bottom - 50 || elRect.top < boxRect.top + 30) {
-        const offsetTop = elRect.top - boxRect.top + streamScrollBox.scrollTop;
-        streamScrollBox.scrollTop = Math.max(0, offsetTop - streamScrollBox.clientHeight * 0.42);
+    function autoScrollStream() {
+      if (!stUserScrolledUp) {
+        streamScrollBox.scrollTop = streamScrollBox.scrollHeight;
       }
     }
 
@@ -5292,7 +5119,7 @@
         blocks.push({
           type: "pearl",
           label: "No Notes Yet",
-          text: "Switch to Classic tab and paste or write your answer notes for this question, then return to Stream Studio to watch and listen with live subtitle highlight!",
+          text: "Switch to Classic tab and paste or write your answer notes for this question, then return to Stream Studio to watch and listen to it stream live!",
           speech: "No notes added yet for this question. Switch to Classic tab to add your notes."
         });
         return blocks;
@@ -5350,7 +5177,7 @@
               label: `Visual Diagram #${idx + 1}`,
               src: imgs[idx],
               text: "",
-              speech: ""
+              speech: `Diagram ${idx + 1} displayed.`
             });
           }
           continue;
@@ -5439,26 +5266,27 @@
       if (statusMsg) streamStatusText.textContent = statusMsg;
     }
 
-    function stopStreamTimers() {
-      if (stTimerId) { clearTimeout(stTimerId); stTimerId = null; }
-      if (stRafId) { cancelAnimationFrame(stRafId); stRafId = null; }
+    function clearActiveCursor() {
+      if (stActiveCursorEl && stActiveCursorEl.parentNode) {
+        stActiveCursorEl.parentNode.removeChild(stActiveCursorEl);
+      }
+      stActiveCursorEl = null;
     }
 
     function stopStreamEngine(clearContainer) {
-      stopStreamTimers();
-      stopCloudProgressLoop();
+      if (stTimerId) { clearTimeout(stTimerId); stTimerId = null; }
       if ("speechSynthesis" in window) {
         try { window.speechSynthesis.cancel(); } catch (e) {}
       }
       stPlaying = false;
       stPaused = false;
-      stBlockStarted = false;
-      stActiveWordData = null;
-      stUnifiedWordMap = null;
-      stLastHighlightedIdx = -1;
+      stSpeechDone = true;
+      stTypingDone = true;
+      clearActiveCursor();
       if (clearContainer) {
         document.getElementById("streamBlocksContainer").innerHTML = "";
         stBlockIdx = 0;
+        stCharIdx = 0;
       }
       setStreamUIState(false, "Ready");
     }
@@ -5470,77 +5298,10 @@
       const raw = getEffectiveAnswerText(q.id);
       stBlocks = parseAnswerIntoStreamBlocks(q, raw, imgs);
       stBlockIdx = 0;
+      stCharIdx = 0;
       stUserScrolledUp = false;
       followScrollBtn.classList.remove("show");
       streamStatusText.textContent = `${stBlocks.length} Blocks Ready • Tap Play`;
-    }
-
-    function buildWordSpansInto(textEl, text) {
-      textEl.innerHTML = "";
-      const tokens = String(text).split(/(\s+)/);
-      const spans = [];
-      const cumWeights = [];
-      let totalWeight = 0;
-      const frag = document.createDocumentFragment();
-
-      for (let i = 0; i < tokens.length; i++) {
-        const tok = tokens[i];
-        if (!tok) continue;
-        if (/^\s+$/.test(tok)) {
-          frag.appendChild(document.createTextNode(tok));
-        } else {
-          const sp = document.createElement("span");
-          sp.className = "st-word";
-          sp.textContent = tok;
-          frag.appendChild(sp);
-          spans.push(sp);
-          const punctBonus = /[.,!?;:।]/.test(tok) ? 4 : 0;
-          totalWeight += Math.max(2, tok.length) + punctBonus;
-          cumWeights.push(totalWeight);
-        }
-      }
-      textEl.appendChild(frag);
-      return { spans, cumWeights, totalWeight };
-    }
-
-    function highlightWordIndex(wordData, activeIdx) {
-      if (!wordData || !wordData.spans.length) return;
-      const clamped = Math.max(0, Math.min(wordData.spans.length - 1, activeIdx));
-      if (clamped === stLastHighlightedIdx) return;
-      for (let i = 0; i < wordData.spans.length; i++) {
-        const sp = wordData.spans[i];
-        if (i < clamped) sp.className = "st-word spoken";
-        else if (i === clamped) sp.className = "st-word active";
-        else sp.className = "st-word";
-      }
-      stLastHighlightedIdx = clamped;
-      scrollActiveWordIntoView(wordData.spans[clamped]);
-    }
-
-    function markAllWordsSpoken(wordData) {
-      if (!wordData || !wordData.spans.length) return;
-      for (let i = 0; i < wordData.spans.length; i++) {
-        wordData.spans[i].className = "st-word spoken";
-      }
-      stLastHighlightedIdx = wordData.spans.length - 1;
-    }
-
-    function highlightByProgress(wordData, ratio) {
-      if (!wordData || !wordData.spans.length) return;
-      if (ratio >= 0.995) {
-        markAllWordsSpoken(wordData);
-        return;
-      }
-      const targetW = Math.max(0, Math.min(1, ratio)) * wordData.totalWeight;
-      let idx = 0;
-      for (let i = 0; i < wordData.cumWeights.length; i++) {
-        if (targetW <= wordData.cumWeights[i]) {
-          idx = i;
-          break;
-        }
-        idx = i;
-      }
-      highlightWordIndex(wordData, idx);
     }
 
     function createBlockElement(blk) {
@@ -5562,7 +5323,7 @@
         const holder = document.createElement("div");
         holder.innerHTML = tHtml;
         wrap.appendChild(holder);
-        return { wrap, textEl: null, wordData: null };
+        return { wrap, textEl: null };
       }
 
       if (blk.type === "image") {
@@ -5574,197 +5335,32 @@
           document.getElementById("lightbox").classList.add("open");
         });
         wrap.appendChild(im);
-        return { wrap, textEl: null, wordData: null };
+        return { wrap, textEl: null };
       }
 
       const textEl = document.createElement("div");
       textEl.className = "st-text";
-      if (blk.type === "bullets" || blk.type === "code") textEl.style.whiteSpace = "pre-wrap";
-      const wordData = buildWordSpansInto(textEl, blk.text || "");
+      if (blk.type === "bullets") textEl.style.whiteSpace = "pre-wrap";
       wrap.appendChild(textEl);
-      return { wrap, textEl, wordData };
+      return { wrap, textEl };
     }
 
-    // Build unified full-question word map & render all blocks cleanly for 1-request Gemini playback
-    function renderAllBlocksUnified() {
-      const container = document.getElementById("streamBlocksContainer");
-      container.innerHTML = "";
-      const allSpans = [];
-      const blockSegments = [];
-      let totalWeight = 0;
-
-      for (let b = 0; b < stBlocks.length; b++) {
-        const blk = stBlocks[b];
-        const created = createBlockElement(blk);
-        container.appendChild(created.wrap);
-        if (created.wordData && created.wordData.spans.length) {
-          const startSpanIdx = allSpans.length;
-          const startWeight = totalWeight;
-          for (let s = 0; s < created.wordData.spans.length; s++) {
-            const sp = created.wordData.spans[s];
-            const w = (s === 0)
-              ? created.wordData.cumWeights[0]
-              : (created.wordData.cumWeights[s] - created.wordData.cumWeights[s - 1]);
-            totalWeight += w;
-            allSpans.push(sp);
-          }
-          // Add inter-block pause weight
-          totalWeight += 12;
-          blockSegments.push({
-            startSpan: startSpanIdx,
-            endSpan: allSpans.length - 1,
-            startWeight: startWeight,
-            endWeight: totalWeight,
-            startRatio: 0,
-            endRatio: 1
-          });
-        }
-      }
-
-      // Compute default proportional startRatio/endRatio per block
-      if (totalWeight > 0) {
-        for (const seg of blockSegments) {
-          seg.startRatio = seg.startWeight / totalWeight;
-          seg.endRatio = seg.endWeight / totalWeight;
-        }
-      }
-
-      stUnifiedWordMap = { spans: allSpans, segments: blockSegments, totalWeight: totalWeight };
-      return stUnifiedWordMap;
-    }
-
-    function applySilenceAnchorsToSegments(unifiedMap, pauseRatios) {
-      if (!unifiedMap || !unifiedMap.segments || unifiedMap.segments.length < 2) return;
-      if (!pauseRatios || pauseRatios.length !== unifiedMap.segments.length - 1) return;
-      const segs = unifiedMap.segments;
-      segs[0].startRatio = 0;
-      for (let i = 0; i < pauseRatios.length; i++) {
-        segs[i].endRatio = pauseRatios[i];
-        segs[i + 1].startRatio = pauseRatios[i];
-      }
-      segs[segs.length - 1].endRatio = 1;
-    }
-
-    function highlightUnifiedByProgress(unifiedMap, ratio) {
-      if (!unifiedMap || !unifiedMap.spans.length) return;
-      if (ratio >= 0.995) {
-        markAllWordsSpoken(unifiedMap);
-        return;
-      }
-      const r = Math.max(0, Math.min(1, ratio));
-      const segs = unifiedMap.segments;
-      if (!segs.length) return;
-
-      let activeSeg = segs[segs.length - 1];
-      for (let i = 0; i < segs.length; i++) {
-        if (r >= segs[i].startRatio && r <= segs[i].endRatio) {
-          activeSeg = segs[i];
-          break;
-        }
-      }
-      const segSpan = Math.max(0.0001, activeSeg.endRatio - activeSeg.startRatio);
-      const localRatio = Math.max(0, Math.min(1, (r - activeSeg.startRatio) / segSpan));
-      const spanCount = activeSeg.endSpan - activeSeg.startSpan + 1;
-      const targetIdx = activeSeg.startSpan + Math.min(spanCount - 1, Math.floor(localRatio * spanCount));
-      highlightWordIndex(unifiedMap, targetIdx);
-    }
-
-    function advanceStreamBlock() {
+    function checkBlockAdvance() {
       if (!stPlaying || stPaused) return;
-      stopStreamTimers();
-      markAllWordsSpoken(stActiveWordData);
-      stBlockIdx++;
-      stBlockStarted = false;
-      stActiveWordData = null;
-      stLastHighlightedIdx = -1;
-      stTimerId = setTimeout(runNextStreamBlock, 220);
-    }
-
-    function startTimedHighlightFallback(wordData, estDurationMs, onComplete) {
-      const startTime = performance.now();
-      function step(now) {
-        if (!stPlaying || stPaused) return;
-        const elapsed = now - startTime;
-        const ratio = Math.min(1, elapsed / Math.max(600, estDurationMs));
-        highlightByProgress(wordData, ratio);
-        if (ratio < 1) {
-          stRafId = requestAnimationFrame(step);
-        } else if (typeof onComplete === "function") {
-          onComplete();
-        }
+      if (stTypingDone && stSpeechDone) {
+        clearActiveCursor();
+        stBlockIdx++;
+        stCharIdx = 0;
+        stTimerId = setTimeout(runNextStreamBlock, 220);
       }
-      stRafId = requestAnimationFrame(step);
-    }
-
-    function startSingleRequestGeminiStream(forceRegen) {
-      if (currentIdx < 0) return;
-      const q = HAQS[currentIdx];
-      if (!ttsPrefs.geminiKey) {
-        showToast("No Gemini API key — switch to 🤖 Device or add key in Sync");
-        setStreamUIState(false, "Add Gemini API Key in Sync");
-        stPlaying = false;
-        return;
-      }
-
-      const unifiedMap = renderAllBlocksUnified();
-      const spokenBlocks = stBlocks.filter(b => b.speech && b.speech.trim().length > 0);
-      const combinedSpeech = spokenBlocks.map(b => b.speech.trim()).join(".\n\n");
-
-      if (!combinedSpeech) {
-        setStreamUIState(false, "Nothing to read");
-        stPlaying = false;
-        return;
-      }
-
-      setStreamUIState(true, "✨ Generating 1-Request Full Audio...");
-      if (unifiedMap.spans.length) highlightWordIndex(unifiedMap, 0);
-
-      speakWithGeminiTTS(
-        combinedSpeech,
-        () => {
-          markAllWordsSpoken(unifiedMap);
-          stPlaying = false;
-          stPaused = false;
-          setStreamUIState(false, "Completed ✓");
-          if (ttsPrefs.autoNext) {
-            setTimeout(() => advanceAutoListenNext(), 600);
-          }
-        },
-        (errMsg) => {
-          showToast(errMsg);
-          setStreamUIState(false, "Gemini Error — Check Sync");
-          stPlaying = false;
-        },
-        (ratio) => {
-          if (stPlaying && !stPaused) {
-            setStreamUIState(true, "✨ Playing Synced Subtitles");
-            highlightUnifiedByProgress(unifiedMap, ratio);
-          }
-        },
-        {
-          qid: q.id,
-          forceRegen: Boolean(forceRegen),
-          expectedPauses: Math.max(0, spokenBlocks.length - 1),
-          onPauseAnchors: (pauseRatios) => {
-            applySilenceAnchorsToSegments(unifiedMap, pauseRatios);
-          }
-        }
-      );
     }
 
     function runNextStreamBlock() {
       if (!stPlaying || stPaused) return;
-
-      // In Gemini AI mode, execute the entire question in 1 SINGLE request (5x more free quota, zero gaps!)
-      if (stVoiceEnabled && ttsPrefs.engine === "gemini") {
-        startSingleRequestGeminiStream(false);
-        return;
-      }
-
       if (stBlockIdx >= stBlocks.length) {
         stPlaying = false;
         stPaused = false;
-        stBlockStarted = false;
+        clearActiveCursor();
         setStreamUIState(false, "Completed ✓");
         if (ttsPrefs.autoNext) {
           setTimeout(() => advanceAutoListenNext(), 600);
@@ -5775,86 +5371,106 @@
       const blk = stBlocks[stBlockIdx];
       const container = document.getElementById("streamBlocksContainer");
 
-      if (!stBlockStarted) {
+      if (stCharIdx === 0) {
         const created = createBlockElement(blk);
         container.appendChild(created.wrap);
-        stActiveWordData = created.wordData;
-        stLastHighlightedIdx = -1;
-        stBlockStarted = true;
-        if (!stUserScrolledUp) {
-          streamScrollBox.scrollTop = streamScrollBox.scrollHeight;
-        }
+        stActiveBlockEl = created.wrap;
+        stActiveTextEl = created.textEl;
+        autoScrollStream();
       }
 
-      const hasSpeechText = stVoiceEnabled && blk.speech && blk.speech.trim().length > 0;
-      const wordData = stActiveWordData;
+      stTypingDone = false;
+      stSpeechDone = true;
 
-      // Device Voice Mode (Offline Web Speech API)
-      if (hasSpeechText && ("speechSynthesis" in window)) {
-        setStreamUIState(true, `🤖 Reading Block ${stBlockIdx + 1}/${stBlocks.length}...`);
+      // Start synchronized voice for this block (respects Device vs ElevenLabs engine)
+      const hasSpeechText = stVoiceEnabled && blk.speech && blk.speech.trim().length > 0;
+      if (hasSpeechText && ttsPrefs.engine === "elevenlabs") {
+        if (!ttsPrefs.elevenKey) {
+          showToast("No ElevenLabs API key — switch to 🤖 Device or add key in Sync");
+          stSpeechDone = true;
+        } else {
+          stSpeechDone = false;
+          speakWithElevenLabsTTS(
+            blk.speech,
+            () => { stSpeechDone = true; checkBlockAdvance(); },
+            (errMsg) => {
+              showToast("ElevenLabs error: " + errMsg);
+              stSpeechDone = true;
+              checkBlockAdvance();
+            }
+          );
+        }
+      } else if (hasSpeechText && ("speechSynthesis" in window)) {
+        stSpeechDone = false;
         try {
           window.speechSynthesis.cancel();
           const utter = new SpeechSynthesisUtterance(blk.speech);
           utter.rate = ttsPrefs.speed;
           const v = getSelectedVoice();
           if (v) utter.voice = v;
-
-          let gotBoundary = false;
-          const estMs = Math.max(1200, Math.round((blk.speech.length / (13 * ttsPrefs.speed)) * 1000));
-
-          utter.onboundary = (ev) => {
-            if (!stPlaying || stPaused || !wordData) return;
-            gotBoundary = true;
-            if (typeof ev.charIndex === "number" && blk.speech.length > 0) {
-              highlightByProgress(wordData, ev.charIndex / blk.speech.length);
-            }
-          };
-
-          if (wordData && wordData.spans.length) {
-            highlightWordIndex(wordData, 0);
-            const fallbackStart = performance.now();
-            function fallbackTick(now) {
-              if (!stPlaying || stPaused || gotBoundary) return;
-              const r = Math.min(0.96, (now - fallbackStart) / estMs);
-              highlightByProgress(wordData, r);
-              if (r < 0.96) stRafId = requestAnimationFrame(fallbackTick);
-            }
-            stRafId = requestAnimationFrame(fallbackTick);
-          }
-
           let fallbackSafety = setTimeout(() => {
-            advanceStreamBlock();
-          }, estMs + 4500);
+            stSpeechDone = true;
+            checkBlockAdvance();
+          }, Math.max(4000, Math.round((blk.speech.length / (11 * ttsPrefs.speed)) * 1000) + 3500));
 
           utter.onend = () => {
             clearTimeout(fallbackSafety);
-            advanceStreamBlock();
+            stSpeechDone = true;
+            checkBlockAdvance();
           };
           utter.onerror = () => {
             clearTimeout(fallbackSafety);
-            advanceStreamBlock();
+            stSpeechDone = true;
+            checkBlockAdvance();
           };
           window.speechSynthesis.speak(utter);
-          return;
-        } catch (e) {}
+        } catch (e) {
+          stSpeechDone = true;
+        }
       }
 
-      // Muted / Visual-Only Mode
-      setStreamUIState(true, `👁 Visual Stream ${stBlockIdx + 1}/${stBlocks.length}`);
-      if (wordData && wordData.spans.length) {
-        const visualMs = Math.max(1000, Math.round((wordData.spans.length / (2.7 * ttsPrefs.speed)) * 1000));
-        startTimedHighlightFallback(wordData, visualMs, () => advanceStreamBlock());
-      } else {
-        stTimerId = setTimeout(advanceStreamBlock, 900);
+      // Non-text blocks (table/image) appear immediately and wait for speech or brief pause
+      if (!stActiveTextEl || !blk.text) {
+        stTypingDone = true;
+        if (stSpeechDone) {
+          stTimerId = setTimeout(checkBlockAdvance, 700);
+        }
+        return;
       }
+
+      // Attach blinking cursor
+      clearActiveCursor();
+      stActiveCursorEl = document.createElement("span");
+      stActiveCursorEl.className = "st-cursor";
+      stActiveCursorEl.textContent = "|";
+
+      const fullText = blk.text;
+      // Match typing cadence to speech speed (~15 chars/sec at 1x)
+      const msPerChar = Math.max(14, Math.round(58 / ttsPrefs.speed));
+
+      function typeStep() {
+        if (!stPlaying || stPaused) return;
+        if (stCharIdx < fullText.length) {
+          const stepChunk = fullText.length > 260 ? 2 : 1;
+          stCharIdx = Math.min(fullText.length, stCharIdx + stepChunk);
+          stActiveTextEl.textContent = fullText.slice(0, stCharIdx);
+          stActiveTextEl.appendChild(stActiveCursorEl);
+          autoScrollStream();
+          stTimerId = setTimeout(typeStep, msPerChar);
+        } else {
+          stTypingDone = true;
+          checkBlockAdvance();
+        }
+      }
+      typeStep();
     }
 
     document.getElementById("stPlayPauseBtn").addEventListener("click", () => {
       if (stPlaying && !stPaused) {
         stPaused = true;
         stPlaying = false;
-        stopStreamTimers();
-        if (ttsPrefs.engine === "gemini") {
+        if (stTimerId) { clearTimeout(stTimerId); stTimerId = null; }
+        if (ttsPrefs.engine === "elevenlabs") {
           try { ttsAudioPlayer.pause(); } catch (e) {}
         } else if ("speechSynthesis" in window) {
           try { window.speechSynthesis.pause(); } catch (e) {}
@@ -5864,26 +5480,23 @@
         stPaused = false;
         stPlaying = true;
         if (stVoiceEnabled) {
-          if (ttsPrefs.engine === "gemini") {
+          if (ttsPrefs.engine === "elevenlabs") {
             try { ttsAudioPlayer.play(); } catch (e) {}
           } else if ("speechSynthesis" in window) {
             try { window.speechSynthesis.resume(); } catch (e) {}
           }
-          setStreamUIState(true, "Streaming...");
-        } else {
-          setStreamUIState(true, "Visual Stream...");
-          runNextStreamBlock();
         }
+        setStreamUIState(true, "Streaming...");
+        runNextStreamBlock();
       } else {
-        if (ttsPrefs.engine === "gemini") unlockAudioForSafari();
+        if (ttsPrefs.engine === "elevenlabs") unlockAudioForSafari();
         if (stBlockIdx >= stBlocks.length) {
           document.getElementById("streamBlocksContainer").innerHTML = "";
           stBlockIdx = 0;
-          stBlockStarted = false;
+          stCharIdx = 0;
         }
         if ("speechSynthesis" in window) window.speechSynthesis.cancel();
         cloudPlaybackActive = false;
-        stopCloudProgressLoop();
         try { ttsAudioPlayer.pause(); } catch (e) {}
         classicTtsState = "idle";
         updateClassicTtsBtn();
@@ -5897,10 +5510,9 @@
     });
 
     document.getElementById("stReplayBtn").addEventListener("click", () => {
-      if (ttsPrefs.engine === "gemini") unlockAudioForSafari();
+      if (ttsPrefs.engine === "elevenlabs") unlockAudioForSafari();
       stopStreamEngine(true);
       cloudPlaybackActive = false;
-      stopCloudProgressLoop();
       try { ttsAudioPlayer.pause(); } catch (e) {}
       stPlaying = true;
       stPaused = false;
@@ -5908,23 +5520,6 @@
       followScrollBtn.classList.remove("show");
       setStreamUIState(true, "Streaming...");
       runNextStreamBlock();
-    });
-
-    document.getElementById("stRegenBtn").addEventListener("click", () => {
-      if (ttsPrefs.engine !== "gemini") {
-        showToast("Switch to ✨ Gemini AI first to regenerate AI audio");
-        return;
-      }
-      unlockAudioForSafari();
-      stopStreamEngine(true);
-      cloudPlaybackActive = false;
-      stopCloudProgressLoop();
-      try { ttsAudioPlayer.pause(); } catch (e) {}
-      stPlaying = true;
-      stPaused = false;
-      stUserScrolledUp = false;
-      followScrollBtn.classList.remove("show");
-      startSingleRequestGeminiStream(true);
     });
 
     document.getElementById("stVoiceToggleBtn").addEventListener("click", () => {
@@ -5935,11 +5530,9 @@
       btn.classList.toggle("voice-off", !stVoiceEnabled);
       if (!stVoiceEnabled) {
         if ("speechSynthesis" in window) window.speechSynthesis.cancel();
-        cloudPlaybackActive = false;
-        stopCloudProgressLoop();
-        try { ttsAudioPlayer.pause(); } catch (e) {}
+        stSpeechDone = true;
         streamWaveform.classList.remove("playing");
-        if (stPlaying && !stPaused) advanceStreamBlock();
+        checkBlockAdvance();
       } else if (stPlaying) {
         streamWaveform.classList.add("playing");
       }
@@ -6998,7 +6591,6 @@
         .onSnapshot(async (snap) => {
           let changed = false;
           for (const ch of snap.docChanges()) {
-            if (ch.doc.id && ch.doc.id.startsWith("_audio_")) continue;
             const d = ch.doc.data();
             if (!d || !d.qid) continue;
             if (d.qid === "_settings") {
@@ -7275,6 +6867,629 @@
         await insertImagesAtCursor(imgFiles);
       }
     });
+
+    
+    /* ============================================================
+       v8 ENGINE: LOCAL MP3 INDEXEDDB + WORD-TO-WORD SYNC + CENTER SCROLL
+       + TRAFFIC-LIGHT GRADING + DUAL NOTES + CUSTOM AUTO-NEXT + KEYWORDS
+       ============================================================ */
+    const IDB_MP3_STORE = "colab_mp3_library";
+    let localMp3Map = {}; // qid -> { blob, name }
+    let currentNoteType = "detailed"; // "detailed" | "revision"
+    let customQueuePrefs = { enabled: false, raw: "" };
+    const LS_CUSTOM_QUEUE = "haq_med_custom_queue_v8";
+    let isAutoNextTransitioning = false;
+    let wordSyncTimers = [];
+    let activeSpokenWords = [];
+
+    function clearWordSyncTimers() {
+      wordSyncTimers.forEach(id => clearTimeout(id));
+      wordSyncTimers = [];
+      activeSpokenWords.forEach(el => el.classList.remove("spoken-word-active"));
+      activeSpokenWords = [];
+    }
+
+    function centerScrollElementInsideContainer(container, targetEl) {
+      if (!container || !targetEl) return;
+      const cRect = container.getBoundingClientRect();
+      const tRect = targetEl.getBoundingClientRect();
+      const targetCenterInScroll = (tRect.top - cRect.top) + container.scrollTop + (tRect.height / 2);
+      const desiredScrollTop = Math.max(0, targetCenterInScroll - (container.clientHeight / 2));
+      container.scrollTo({ top: desiredScrollTop, behavior: "smooth" });
+    }
+
+    function centerScrollWindowToElement(el) {
+      if (!el) return;
+      const r = el.getBoundingClientRect();
+      const absTop = r.top + window.scrollY;
+      const desired = Math.max(0, absTop - (window.innerHeight / 2) + (r.height / 2));
+      window.scrollTo({ top: desired, behavior: "smooth" });
+    }
+
+    // Upgrade IndexedDB to include mp3 store while keeping text/images completely separate from Firestore
+    const _origInitDB = initDB;
+    initDB = function() {
+      return new Promise((resolve) => {
+        try {
+          const req = indexedDB.open(IDB_NAME, 3);
+          req.onupgradeneeded = (ev) => {
+            const d = ev.target.result;
+            if (!d.objectStoreNames.contains(IDB_STORE)) d.createObjectStore(IDB_STORE, { keyPath: "qid" });
+            if (!d.objectStoreNames.contains(IDB_AUDIO_STORE)) d.createObjectStore(IDB_AUDIO_STORE, { keyPath: "cacheKey" });
+            if (!d.objectStoreNames.contains(IDB_MP3_STORE)) d.createObjectStore(IDB_MP3_STORE, { keyPath: "qid" });
+          };
+          req.onsuccess = async (ev) => {
+            db = ev.target.result;
+            await refreshImgCounts();
+            await refreshLocalMp3Library();
+            resolve();
+          };
+          req.onerror = () => _origInitDB().then(resolve);
+        } catch (e) {
+          _origInitDB().then(resolve);
+        }
+      });
+    };
+
+    function parseQidFromFilename(fname) {
+      const m = String(fname || "").match(/(haq[-_]\d+)/i);
+      if (m) return m[1].toLowerCase().replace("_", "-");
+      const n = String(fname || "").match(/(\d+)/);
+      if (n) return "haq-" + parseInt(n[1], 10);
+      return null;
+    }
+
+    function saveLocalMp3ToIDB(qid, blob, fname) {
+      return new Promise((resolve) => {
+        if (!db || !db.objectStoreNames.contains(IDB_MP3_STORE)) { resolve(); return; }
+        try {
+          const tx = db.transaction(IDB_MP3_STORE, "readwrite");
+          tx.objectStore(IDB_MP3_STORE).put({ qid: qid, blob: blob, name: fname, savedAt: Date.now() });
+          tx.oncomplete = () => resolve();
+          tx.onerror = () => resolve();
+        } catch (e) { resolve(); }
+      });
+    }
+
+    function refreshLocalMp3Library() {
+      return new Promise((resolve) => {
+        localMp3Map = {};
+        if (!db || !db.objectStoreNames.contains(IDB_MP3_STORE)) {
+          updateLocalMp3StatusUI();
+          resolve();
+          return;
+        }
+        try {
+          const tx = db.transaction(IDB_MP3_STORE, "readonly");
+          const req = tx.objectStore(IDB_MP3_STORE).getAll();
+          req.onsuccess = () => {
+            (req.result || []).forEach(rec => {
+              if (rec && rec.qid && rec.blob) {
+                localMp3Map[rec.qid] = { blob: rec.blob, name: rec.name || (rec.qid + ".mp3") };
+              }
+            });
+            updateLocalMp3StatusUI();
+            resolve();
+          };
+          req.onerror = () => { updateLocalMp3StatusUI(); resolve(); };
+        } catch (e) { updateLocalMp3StatusUI(); resolve(); }
+      });
+    }
+
+    function updateLocalMp3StatusUI() {
+      const el = document.getElementById("localMp3Status");
+      const count = Object.keys(localMp3Map).length;
+      if (el) {
+        el.textContent = `${count} MP3 tracks stored locally in this device's browser storage (0 bytes in Firebase).`;
+      }
+    }
+
+    document.getElementById("pickLocalMp3Btn").addEventListener("click", () => {
+      document.getElementById("localMp3FileInput").click();
+    });
+
+    document.getElementById("localMp3FileInput").addEventListener("change", async (ev) => {
+      const files = Array.from(ev.target.files || []);
+      if (!files.length) return;
+      let added = 0;
+      for (const f of files) {
+        const qid = parseQidFromFilename(f.name);
+        if (qid) {
+          await saveLocalMp3ToIDB(qid, f, f.name);
+          added++;
+        }
+      }
+      await refreshLocalMp3Library();
+      showToast(`Loaded ${added} local MP3 files into device storage!`);
+      ev.target.value = "";
+    });
+
+    document.getElementById("clearLocalMp3Btn").addEventListener("click", async () => {
+      if (!db || !db.objectStoreNames.contains(IDB_MP3_STORE)) return;
+      const tx = db.transaction(IDB_MP3_STORE, "readwrite");
+      tx.objectStore(IDB_MP3_STORE).clear();
+      tx.oncomplete = async () => {
+        await refreshLocalMp3Library();
+        showToast("Cleared local device MP3 library");
+      };
+    });
+
+    // Extend setSpeechEngine to support "mp3" alongside "device" and "elevenlabs"
+    const _origSetEngine = setSpeechEngine;
+    setSpeechEngine = function(mode, notify) {
+      stopAllSpeechAndStreams();
+      ttsPrefs.engine = (mode === "mp3" || mode === "elevenlabs" || mode === "device") ? mode : "device";
+      saveTtsPrefs();
+      updateEngineUI();
+      if (notify) {
+        if (ttsPrefs.engine === "mp3") {
+          showToast(`Engine: 📁 Colab MP3 (${Object.keys(localMp3Map).length} local files)`);
+        } else if (ttsPrefs.engine === "elevenlabs") {
+          showToast(ttsPrefs.elevenKey ? "Engine: 🎙️ ElevenLabs AI" : "Add ElevenLabs key in Sync → Section 4");
+        } else {
+          showToast("Engine: 🤖 Device Voice");
+        }
+      }
+    };
+
+    const _origUpdateEngineUI = updateEngineUI;
+    updateEngineUI = function() {
+      _origUpdateEngineUI();
+      const mp3Btn = document.getElementById("engMp3Btn");
+      const stEngBtn = document.getElementById("stEngineToggleBtn");
+      const isMp3 = (ttsPrefs.engine === "mp3");
+      if (mp3Btn) {
+        mp3Btn.style.background = isMp3 ? "#059669" : "transparent";
+        mp3Btn.style.color = isMp3 ? "#ffffff" : "inherit";
+      }
+      if (stEngBtn) {
+        if (isMp3) {
+          stEngBtn.textContent = "📁 Colab MP3";
+          stEngBtn.style.borderColor = "#34d399";
+          stEngBtn.style.color = "#6ee7b7";
+        }
+      }
+    };
+
+    document.getElementById("engMp3Btn").addEventListener("click", () => setSpeechEngine("mp3", true));
+    document.getElementById("stEngineToggleBtn").addEventListener("click", () => {
+      const order = ["mp3", "device", "elevenlabs"];
+      const next = order[(order.indexOf(ttsPrefs.engine) + 1) % order.length];
+      setSpeechEngine(next, true);
+    }, true);
+
+    async function playLocalColabMp3(qid, onDone, onFallbackDevice) {
+      const rec = localMp3Map[qid];
+      if (!rec || !rec.blob) {
+        if (onFallbackDevice) onFallbackDevice();
+        else if (onDone) onDone();
+        return false;
+      }
+      try {
+        unlockAudioForSafari();
+        if (activeBlobUrl) {
+          try { URL.revokeObjectURL(activeBlobUrl); } catch (e) {}
+        }
+        activeBlobUrl = URL.createObjectURL(rec.blob);
+        ttsAudioPlayer.src = activeBlobUrl;
+        ttsAudioPlayer.playbackRate = ttsPrefs.speed || 1.0;
+        ttsAudioPlayer.onended = () => {
+          clearWordSyncTimers();
+          if (onDone) onDone();
+        };
+        ttsAudioPlayer.onerror = () => {
+          clearWordSyncTimers();
+          if (onDone) onDone();
+        };
+        if ("mediaSession" in navigator && currentIdx >= 0) {
+          const q = HAQS[currentIdx];
+          navigator.mediaSession.metadata = new MediaMetadata({
+            title: `Q${q.qNum}: ${q.text.slice(0, 60)}`,
+            artist: "MBBS Medicine HAQ (Colab MP3)",
+            album: q.chapter
+          });
+          navigator.mediaSession.setActionHandler("pause", () => { ttsAudioPlayer.pause(); classicTtsState = "paused"; updateClassicTtsBtn(); });
+          navigator.mediaSession.setActionHandler("play", () => { ttsAudioPlayer.play(); classicTtsState = "speaking"; updateClassicTtsBtn(); });
+          navigator.mediaSession.setActionHandler("nexttrack", () => { advanceAutoListenNext(); });
+        }
+        await ttsAudioPlayer.play();
+        return true;
+      } catch (e) {
+        if (onFallbackDevice) onFallbackDevice();
+        else if (onDone) onDone();
+        return false;
+      }
+    }
+
+    // Word-by-word highlighter synchronized with audio duration or speech boundary
+    function startWordByWordSync(containerEl, plainText, estimatedDurationMs, scrollContainer) {
+      clearWordSyncTimers();
+      if (!containerEl || !plainText) return;
+      const words = plainText.trim().split(/\s+/).filter(Boolean);
+      if (!words.length) return;
+
+      containerEl.innerHTML = words.map((w, i) => `<span class="sync-w" data-wi="${i}">${escapeHtml(w)}</span>`).join(" ");
+      const spans = Array.from(containerEl.querySelectorAll(".sync-w"));
+      if (!spans.length) return;
+
+      const totalMs = Math.max(1200, estimatedDurationMs || (words.length * (340 / (ttsPrefs.speed || 1.0))));
+      const stepMs = Math.max(85, Math.round(totalMs / spans.length));
+
+      let idx = 0;
+      function highlightStep() {
+        if (classicTtsState === "paused" || stPaused) {
+          wordSyncTimers.push(setTimeout(highlightStep, 180));
+          return;
+        }
+        activeSpokenWords.forEach(s => s.classList.remove("spoken-word-active"));
+        activeSpokenWords = [];
+        if (idx >= spans.length) return;
+        const sp = spans[idx];
+        sp.classList.add("spoken-word-active");
+        activeSpokenWords.push(sp);
+        if (scrollContainer) {
+          centerScrollElementInsideContainer(scrollContainer, sp);
+        } else {
+          centerScrollWindowToElement(sp);
+        }
+        idx++;
+        wordSyncTimers.push(setTimeout(highlightStep, stepMs));
+      }
+      highlightStep();
+    }
+
+    // Dual Answering System (Detailed vs Crisp Revision)
+    function getNoteFieldKey() {
+      return currentNoteType === "revision" ? "revisionText" : "text";
+    }
+
+    getEffectiveAnswerText = function(qid) {
+      const st = stateMap[qid];
+      if (!st) return DEFAULT_ANSWERS[qid] || "";
+      if (currentNoteType === "revision") {
+        return (st.revisionText && st.revisionText.trim()) ? st.revisionText.trim() : "";
+      }
+      return (st.text && st.text.trim()) ? st.text.trim() : (DEFAULT_ANSWERS[qid] || "");
+    };
+
+    onRichEditorInput = function() {
+      if (currentIdx < 0) return;
+      const qid = HAQS[currentIdx].id;
+      const val = serializeRichEditor();
+      const hasVal = val.trim().length > 0;
+      const prev = stateMap[qid] || {};
+      const nextObj = {
+        text: currentNoteType === "detailed" ? val : (prev.text || ""),
+        revisionText: currentNoteType === "revision" ? val : (prev.revisionText || ""),
+        confidence: prev.confidence || "",
+        done: hasVal ? true : ((prev.text || "").trim().length > 0 || (prev.revisionText || "").trim().length > 0 || (imgCountMap[qid] || 0) > 0),
+        updatedAt: Date.now()
+      };
+      stateMap[qid] = nextObj;
+      saveLocal();
+      syncDoneBtn(qid);
+    };
+
+    function switchNoteType(type) {
+      if (currentIdx < 0) return;
+      onRichEditorInput();
+      currentNoteType = (type === "revision") ? "revision" : "detailed";
+      const detBtn = document.getElementById("tabDetailedNoteBtn");
+      const revBtn = document.getElementById("tabRevisionNoteBtn");
+      const hint = document.getElementById("activeNoteHint");
+      const lbl = document.getElementById("notesHeadingLabel");
+      detBtn.classList.toggle("primary", currentNoteType === "detailed");
+      revBtn.classList.toggle("primary", currentNoteType === "revision");
+      if (currentNoteType === "revision") {
+        hint.textContent = "Quick exam revision bullet points";
+        lbl.textContent = "My Answer / Notes (Crisp Revision)";
+      } else {
+        hint.textContent = "Full exam explanation";
+        lbl.textContent = "My Answer / Notes (Detailed)";
+      }
+      const qid = HAQS[currentIdx].id;
+      getImages(qid).then(async (imgs) => {
+        const raw = getEffectiveAnswerText(qid);
+        loadIntoRichEditor(raw, imgs);
+        await syncEditorMode();
+        if (currentStudyTab === "stream") prepareStreamForCurrentQuestion(imgs);
+      });
+    }
+
+    document.getElementById("tabDetailedNoteBtn").addEventListener("click", () => switchNoteType("detailed"));
+    document.getElementById("tabRevisionNoteBtn").addEventListener("click", () => switchNoteType("revision"));
+
+    // Traffic-Light Confidence Grading + Percentage + Filter
+    function setConfidenceGrade(grade) {
+      if (currentIdx < 0) return;
+      const qid = HAQS[currentIdx].id;
+      const prev = stateMap[qid] || { text: "", revisionText: "", done: isDone(qid), confidence: "" };
+      const nextGrade = (prev.confidence === grade) ? "" : grade;
+      stateMap[qid] = Object.assign({}, prev, {
+        confidence: nextGrade,
+        done: nextGrade ? true : prev.done,
+        updatedAt: Date.now()
+      });
+      saveLocal();
+      syncConfidenceUI(qid);
+      syncDoneBtn(qid);
+      renderSheet();
+      showToast(nextGrade ? `Marked ${nextGrade.toUpperCase()}` : "Confidence grade cleared");
+    }
+
+    function syncConfidenceUI(qid) {
+      const g = (stateMap[qid] && stateMap[qid].confidence) ? stateMap[qid].confidence : "";
+      document.getElementById("confGreenBtn").classList.toggle("sel-green", g === "green");
+      document.getElementById("confYellowBtn").classList.toggle("sel-yellow", g === "yellow");
+      document.getElementById("confRedBtn").classList.toggle("sel-red", g === "red");
+    }
+
+    ["confGreenBtn", "confYellowBtn", "confRedBtn"].forEach(id => {
+      document.getElementById(id).addEventListener("click", () => {
+        setConfidenceGrade(document.getElementById(id).dataset.conf);
+      });
+    });
+
+    const _origRenderSheet = renderSheet;
+    renderSheet = function() {
+      let done = 0;
+      HAQS.forEach(q => { if (isDone(q.id)) done++; });
+      const pct = HAQS.length ? Math.round((done / HAQS.length) * 1000) / 10 : 0;
+      document.getElementById("totalCount").textContent = HAQS.length;
+      document.getElementById("doneCount").textContent = done;
+      const pctEl = document.getElementById("donePct");
+      if (pctEl) pctEl.textContent = `(${pct}%)`;
+
+      const root = document.getElementById("haqRoot");
+      let html = "";
+      let lastChap = "", lastSub = "", lastTier = "";
+
+      HAQS.forEach((q, idx) => {
+        const completed = isDone(q.id);
+        const conf = (stateMap[q.id] && stateMap[q.id].confidence) ? stateMap[q.id].confidence : "";
+        if (currentFilter === "pending" && completed) return;
+        if (currentFilter === "done" && !completed) return;
+        if (currentFilter === "green" && conf !== "green") return;
+        if (currentFilter === "yellow" && conf !== "yellow") return;
+        if (currentFilter === "red" && conf !== "red") return;
+
+        if (q.chapter !== lastChap) { lastChap = q.chapter; lastSub = ""; lastTier = ""; html += `<div class="major-heading">${escapeHtml(q.chapter)}</div>`; }
+        if (q.subsection !== lastSub) { lastSub = q.subsection; lastTier = ""; html += `<div class="sub-heading">${escapeHtml(q.subsection)}</div>`; }
+        if (q.tier !== lastTier) {
+          lastTier = q.tier;
+          const tLabel = q.tier.endsWith("s") || q.tier === "Extra Edge" ? q.tier : q.tier + "s";
+          html += `<div class="tier-heading">${escapeHtml(tLabel)}</div>`;
+        }
+
+        const imgs = imgCountMap[q.id] || 0;
+        const hasTxt = Boolean((stateMap[q.id] && stateMap[q.id].text && stateMap[q.id].text.trim()) || (stateMap[q.id] && stateMap[q.id].revisionText && stateMap[q.id].revisionText.trim()));
+        let attInfo = "";
+        if (hasTxt || imgs > 0) {
+          const parts = [];
+          if (hasTxt) parts.push("Note");
+          if (imgs > 0) parts.push(`${imgs} Img`);
+          attInfo = `<span class="q-att-ind">[${parts.join(" + ")}]</span>`;
+        }
+        const confDot = conf ? `<span class="q-conf-dot ${conf}" title="${conf}"></span>` : "";
+
+        html += `
+          <div class="q-line ${completed ? "completed" : ""}" data-idx="${idx}" id="qline-${q.id}">
+            <span class="q-num-wrap">
+              <span class="tick-mark">&#10003;</span>
+              <span>${escapeHtml(q.qNum)}.</span>
+            </span>
+            <span class="q-text-span">${escapeHtml(q.text)}${attInfo}${confDot}</span>
+          </div>
+        `;
+      });
+
+      root.innerHTML = html || `<p style="text-align:center;color:#6b7280;padding:30px 0;">No questions match this filter.</p>`;
+      wireSheetClicks();
+    };
+
+    // Custom Auto-Next Playlist + Layer 1 Transition Preview before Next Question
+    function loadCustomQueuePrefs() {
+      try {
+        const raw = localStorage.getItem(LS_CUSTOM_QUEUE);
+        if (raw) {
+          const p = JSON.parse(raw);
+          if (p) {
+            customQueuePrefs.enabled = Boolean(p.enabled);
+            customQueuePrefs.raw = typeof p.raw === "string" ? p.raw : "";
+          }
+        }
+      } catch (e) {}
+      document.getElementById("customQueueEnableChk").checked = customQueuePrefs.enabled;
+      document.getElementById("customQueueInput").value = customQueuePrefs.raw;
+    }
+
+    function saveCustomQueuePrefs() {
+      customQueuePrefs.enabled = document.getElementById("customQueueEnableChk").checked;
+      customQueuePrefs.raw = document.getElementById("customQueueInput").value.trim();
+      try { localStorage.setItem(LS_CUSTOM_QUEUE, JSON.stringify(customQueuePrefs)); } catch (e) {}
+    }
+
+    document.getElementById("customQueueEnableChk").addEventListener("change", saveCustomQueuePrefs);
+    document.getElementById("customQueueInput").addEventListener("change", saveCustomQueuePrefs);
+
+    function getNextAutoQuestionIndex() {
+      if (customQueuePrefs.enabled && customQueuePrefs.raw) {
+        const tokens = customQueuePrefs.raw.split(/[\s,]+/).map(s => s.trim().toLowerCase()).filter(Boolean);
+        const indices = [];
+        tokens.forEach(tok => {
+          const mId = tok.match(/^haq-(\d+)$/);
+          if (mId) {
+            const targetId = "haq-" + parseInt(mId[1], 10);
+            const found = HAQS.findIndex(q => q.id === targetId);
+            if (found >= 0) indices.push(found);
+            return;
+          }
+          // Match by 1-based overall position or qNum
+          const num = parseInt(tok, 10);
+          if (!isNaN(num) && num >= 1 && num <= HAQS.length) {
+            indices.push(num - 1);
+          }
+        });
+        if (indices.length > 0) {
+          const curPos = indices.indexOf(currentIdx);
+          if (curPos >= 0 && curPos + 1 < indices.length) return indices[curPos + 1];
+          if (curPos === -1) return indices[0];
+          return -1; // finished custom queue
+        }
+      }
+      return (currentIdx >= 0 && currentIdx < HAQS.length - 1) ? (currentIdx + 1) : -1;
+    }
+
+    advanceAutoListenNext = async function() {
+      if (!ttsPrefs.autoNext || isAutoNextTransitioning) return;
+      const nextIdx = getNextAutoQuestionIndex();
+      if (nextIdx < 0) {
+        classicTtsState = "idle";
+        updateClassicTtsBtn();
+        showToast("Auto-Next finished!");
+        return;
+      }
+      isAutoNextTransitioning = true;
+      stopAllSpeechAndStreams();
+      document.getElementById("readerModal").classList.remove("open", "focus-mode");
+      currentFilter = "all";
+      document.querySelectorAll(".u-btn[data-filter]").forEach(b => b.classList.toggle("active", b.dataset.filter === "all"));
+      renderSheet();
+
+      const nextQ = HAQS[nextIdx];
+      const lineEl = document.getElementById("qline-" + nextQ.id);
+      if (lineEl) {
+        lineEl.classList.add("auto-next-preview");
+        lineEl.scrollIntoView({ behavior: "smooth", block: "center" });
+      }
+      showToast(`Next: ${nextQ.qNum}. ${nextQ.text.slice(0, 48)}...`);
+
+      setTimeout(async () => {
+        if (lineEl) lineEl.classList.remove("auto-next-preview");
+        isAutoNextTransitioning = false;
+        await openModal(nextIdx);
+        await setStudyTab("stream");
+        setTimeout(() => {
+          document.getElementById("stPlayPauseBtn").click();
+        }, 250);
+      }, 1700);
+    };
+
+    // Medical Keyword Auto-Hyperlink -> Google Images in Read Mode
+    const MED_KEYWORDS = [
+      "Atropine", "Pralidoxime", "2-PAM", "Activated Charcoal", "Plasmapheresis", "BAL", "Dimercaprol",
+      "EDTA", "Succimer", "DMSA", "Penicillamine", "Desferrioxamine", "N-Acetylcysteine", "Fomepizole",
+      "Methylene Blue", "Hydroxocobalamin", "Koilonychia", "Burtonian Line", "Basophilic Stippling",
+      "Wrist Drop", "Foot Drop", "Mees Lines", "Megaloblastic", "Thalassemia", "Chipmunk", "Philadelphia",
+      "Imatinib", "Sickle Cell", "Heinz Bodies", "Bite Cells", "Splenomegaly", "Aplastic Anemia",
+      "Pancytopenia", "Agranulocytosis", "Polycythemia", "JAK2", "Myelodysplastic", "Multiple Myeloma",
+      "Rouleaux", "Bence-Jones", "Waldenstrom", "Reed-Sternberg", "Hodgkin", "Warfarin", "LMWH",
+      "Nephrotic", "Nephritic", "Glomerulonephritis", "Hemodialysis", "Peritoneal Dialysis", "Pancreatitis",
+      "Cirrhosis", "Ascites", "Hepatic Encephalopathy", "Thyrotoxicosis", "Myxedema", "Cushing", "Addison",
+      "Pheochromocytoma", "Ketoacidosis", "Hyponatremia", "Hyperkalemia", "Anaphylaxis", "Meningitis",
+      "Guillain-Barre", "Myasthenia Gravis", "Parkinson", "Bronchial Asthma", "Pneumothorax", "Pleural Effusion",
+      "ARDS", "Psoriasis", "Stevens-Johnson", "Rheumatoid Arthritis", "Lupus", "Gout", "Osteoporosis"
+    ];
+    const MED_KW_REGEX = new RegExp("\b(" + MED_KEYWORDS.map(k => k.replace(/[.*+?^${}()|[\]\]/g, "\$&")).join("|") + ")\b", "gi");
+
+    function linkifyMedicalTerms(htmlStr) {
+      return htmlStr.replace(/(<[^>]+>)|([^<]+)/g, (match, tag, txt) => {
+        if (tag) return tag;
+        return txt.replace(MED_KW_REGEX, (term) => {
+          const url = "https://www.google.com/search?tbm=isch&q=" + encodeURIComponent(term + " medical diagram");
+          return `<a href="${escapeHtml(url)}" target="_blank" rel="noopener noreferrer" class="med-img-link" title="Search ${escapeHtml(term)} on Google Images">${escapeHtml(term)}</a>`;
+        });
+      });
+    }
+
+    const _origSyncEditorMode = syncEditorMode;
+    syncEditorMode = async function() {
+      await _origSyncEditorMode();
+      const rv = document.getElementById("answerRead");
+      if (isReadMode && rv && !rv.classList.contains("empty")) {
+        rv.innerHTML = linkifyMedicalTerms(rv.innerHTML);
+        wireInlineCards(rv);
+      }
+    };
+
+    // Tap-anywhere / Cursor-based speech start + Floating Side Play/Pause Pill
+    document.getElementById("answerRead").addEventListener("click", (ev) => {
+      if (ev.target && ev.target.closest("a.med-img-link, .zoomable-img")) return;
+      const targetBlock = ev.target ? ev.target.closest("p, li, h1, h2, h3, td") : null;
+      const spokenPart = targetBlock ? stripMarkdownForSpeech(targetBlock.textContent || "") : "";
+      if (spokenPart && spokenPart.length > 2) {
+        stopAllSpeechAndStreams();
+        classicTtsState = "speaking";
+        updateClassicTtsBtn();
+        startWordByWordSync(targetBlock, spokenPart, Math.max(1500, (spokenPart.length / (12 * (ttsPrefs.speed || 1))) * 1000), null);
+        if (ttsPrefs.engine === "mp3" && currentIdx >= 0 && localMp3Map[HAQS[currentIdx].id]) {
+          playLocalColabMp3(HAQS[currentIdx].id, () => { classicTtsState = "idle"; updateClassicTtsBtn(); });
+        } else if (ttsPrefs.engine === "elevenlabs" && ttsPrefs.elevenKey) {
+          unlockAudioForSafari();
+          speakWithElevenLabsTTS(spokenPart, () => { classicTtsState = "idle"; updateClassicTtsBtn(); }, () => { classicTtsState = "idle"; updateClassicTtsBtn(); });
+        } else {
+          runWebSpeechClassic(spokenPart);
+        }
+      }
+    });
+
+    const sidePill = document.getElementById("sidePlayPauseBtn");
+    function syncSidePill() {
+      const active = (classicTtsState === "speaking") || (stPlaying && !stPaused);
+      sidePill.textContent = active ? "⏸" : "▶";
+      sidePill.classList.toggle("speaking", active);
+    }
+    setInterval(syncSidePill, 250);
+
+    sidePill.addEventListener("click", () => {
+      if (currentStudyTab === "stream") {
+        document.getElementById("stPlayPauseBtn").click();
+      } else {
+        document.getElementById("ttsPlayPauseBtn").click();
+      }
+      syncSidePill();
+    });
+
+    // Upgrade startClassicReadAloud & runNextStreamBlock to support Colab MP3 + centered word highlight
+    const _origStartClassic = startClassicReadAloud;
+    startClassicReadAloud = async function() {
+      if (currentIdx < 0) return;
+      const q = HAQS[currentIdx];
+      if (ttsPrefs.engine === "mp3") {
+        stopStreamEngine(false);
+        if ("speechSynthesis" in window) window.speechSynthesis.cancel();
+        classicTtsState = "speaking";
+        updateClassicTtsBtn();
+        const ansText = getEffectiveAnswerText(q.id);
+        const fullSpeech = stripMarkdownForSpeech(ansText) || stripMarkdownForSpeech(q.text);
+        const readContainer = document.getElementById("answerRead");
+        if (isReadMode && readContainer) {
+          startWordByWordSync(readContainer, fullSpeech, Math.max(4000, (fullSpeech.length / (11.5 * (ttsPrefs.speed || 1))) * 1000), null);
+        }
+        const ok = await playLocalColabMp3(
+          q.id,
+          () => {
+            if (ttsPrefs.autoNext) advanceAutoListenNext();
+            else { classicTtsState = "idle"; updateClassicTtsBtn(); }
+          },
+          () => {
+            showToast("No local MP3 for Q" + q.qNum + " — using Device voice");
+            runWebSpeechClassic(fullSpeech);
+          }
+        );
+        if (!ok) return;
+        return;
+      }
+      return _origStartClassic();
+    };
+
+    const _origOpenModal = openModal;
+    openModal = async function(idx) {
+      await _origOpenModal(idx);
+      if (currentIdx >= 0) syncConfidenceUI(HAQS[currentIdx].id);
+    };
+
+    loadCustomQueuePrefs();
 
     // Init
     wireSheetClicks();
