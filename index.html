@@ -895,20 +895,6 @@
       box-shadow: 0 0 0 1px rgba(56, 189, 248, 0.35), 0 8px 24px rgba(2, 132, 199, 0.18);
     }
 
-    /* v8: Medical Keyword Hyperlink -> Google Images */
-    .med-img-link {
-      color: #2563eb;
-      text-decoration: underline;
-      text-decoration-style: dotted;
-      text-underline-offset: 3px;
-      cursor: pointer;
-      font-weight: 600;
-    }
-    .modal-overlay.theme-chatgpt .med-img-link,
-    .modal-overlay.stream-active .med-img-link {
-      color: #7dd3fc;
-    }
-
     /* v8: Floating Side Play / Pause Pill */
     .side-play-pill {
       position: fixed;
@@ -6871,7 +6857,7 @@
     
     /* ============================================================
        v8 ENGINE: LOCAL MP3 INDEXEDDB + WORD-TO-WORD SYNC + CENTER SCROLL
-       + TRAFFIC-LIGHT GRADING + DUAL NOTES + CUSTOM AUTO-NEXT + KEYWORDS
+       + TRAFFIC-LIGHT GRADING + DUAL NOTES + CUSTOM AUTO-NEXT 
        ============================================================ */
     const IDB_MP3_STORE = "colab_mp3_library";
     let localMp3Map = {}; // qid -> { blob, name }
@@ -7375,46 +7361,9 @@
       }, 1700);
     };
 
-    // Medical Keyword Auto-Hyperlink -> Google Images in Read Mode
-    const MED_KEYWORDS = [
-      "Atropine", "Pralidoxime", "2-PAM", "Activated Charcoal", "Plasmapheresis", "BAL", "Dimercaprol",
-      "EDTA", "Succimer", "DMSA", "Penicillamine", "Desferrioxamine", "N-Acetylcysteine", "Fomepizole",
-      "Methylene Blue", "Hydroxocobalamin", "Koilonychia", "Burtonian Line", "Basophilic Stippling",
-      "Wrist Drop", "Foot Drop", "Mees Lines", "Megaloblastic", "Thalassemia", "Chipmunk", "Philadelphia",
-      "Imatinib", "Sickle Cell", "Heinz Bodies", "Bite Cells", "Splenomegaly", "Aplastic Anemia",
-      "Pancytopenia", "Agranulocytosis", "Polycythemia", "JAK2", "Myelodysplastic", "Multiple Myeloma",
-      "Rouleaux", "Bence-Jones", "Waldenstrom", "Reed-Sternberg", "Hodgkin", "Warfarin", "LMWH",
-      "Nephrotic", "Nephritic", "Glomerulonephritis", "Hemodialysis", "Peritoneal Dialysis", "Pancreatitis",
-      "Cirrhosis", "Ascites", "Hepatic Encephalopathy", "Thyrotoxicosis", "Myxedema", "Cushing", "Addison",
-      "Pheochromocytoma", "Ketoacidosis", "Hyponatremia", "Hyperkalemia", "Anaphylaxis", "Meningitis",
-      "Guillain-Barre", "Myasthenia Gravis", "Parkinson", "Bronchial Asthma", "Pneumothorax", "Pleural Effusion",
-      "ARDS", "Psoriasis", "Stevens-Johnson", "Rheumatoid Arthritis", "Lupus", "Gout", "Osteoporosis"
-    ];
-    const MED_KW_REGEX = new RegExp("\b(" + MED_KEYWORDS.map(k => k.replace(/[.*+?^${}()|[\]\]/g, "\$&")).join("|") + ")\b", "gi");
-
-    function linkifyMedicalTerms(htmlStr) {
-      return htmlStr.replace(/(<[^>]+>)|([^<]+)/g, (match, tag, txt) => {
-        if (tag) return tag;
-        return txt.replace(MED_KW_REGEX, (term) => {
-          const url = "https://www.google.com/search?tbm=isch&q=" + encodeURIComponent(term + " medical diagram");
-          return `<a href="${escapeHtml(url)}" target="_blank" rel="noopener noreferrer" class="med-img-link" title="Search ${escapeHtml(term)} on Google Images">${escapeHtml(term)}</a>`;
-        });
-      });
-    }
-
-    const _origSyncEditorMode = syncEditorMode;
-    syncEditorMode = async function() {
-      await _origSyncEditorMode();
-      const rv = document.getElementById("answerRead");
-      if (isReadMode && rv && !rv.classList.contains("empty")) {
-        rv.innerHTML = linkifyMedicalTerms(rv.innerHTML);
-        wireInlineCards(rv);
-      }
-    };
-
     // Tap-anywhere / Cursor-based speech start + Floating Side Play/Pause Pill
     document.getElementById("answerRead").addEventListener("click", (ev) => {
-      if (ev.target && ev.target.closest("a.med-img-link, .zoomable-img")) return;
+      if (ev.target && ev.target.closest(".zoomable-img")) return;
       const targetBlock = ev.target ? ev.target.closest("p, li, h1, h2, h3, td") : null;
       const spokenPart = targetBlock ? stripMarkdownForSpeech(targetBlock.textContent || "") : "";
       if (spokenPart && spokenPart.length > 2) {
