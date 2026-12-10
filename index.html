@@ -521,48 +521,207 @@
     }
 
     /* ============================================================
-       MODE 2: SYNCHRONIZED CODE-STYLE STREAMING + VOICE-OVER ENGINE
+       MODE 2: SYNCHRONIZED HACKER STREAM + APPLE LYRICS STUDIO (v12)
        ============================================================ */
     .stream-studio {
       display: none;
-      background: #0b0f14;
-      color: #e2e8f0;
-      border: 1px solid #1f2937;
+      background: #030806;
+      color: #00ff66;
+      border: 1px solid #133824;
       border-radius: 14px;
       overflow: hidden;
-      box-shadow: 0 14px 40px rgba(0, 0, 0, 0.45);
+      box-shadow: 0 14px 40px rgba(0, 0, 0, 0.55);
       position: relative;
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
     }
     .stream-studio.active { display: flex; flex-direction: column; }
+
+    /* Theme 1: Hacker Matrix (Thick Neon Green Terminal + Block Cursor) */
+    .stream-studio.st-theme-hacker {
+      background: radial-gradient(circle at 50% 45%, #06150e 0%, #020604 100%);
+      color: #00ff66;
+      border-color: #14532d;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    }
+    .stream-studio.st-theme-hacker .st-block {
+      background: rgba(5, 20, 13, 0.86);
+      border-color: #14532d;
+      border-left: 4px solid #00ff66;
+    }
+    .stream-studio.st-theme-hacker .st-block-label { color: #34d399; }
+    .stream-studio.st-theme-hacker .st-text,
+    .stream-studio.st-theme-hacker .st-block.type-heading .st-text,
+    .stream-studio.st-theme-hacker .st-block.type-bullets li,
+    .stream-studio.st-theme-hacker .st-block.type-pearl .st-text,
+    .stream-studio.st-theme-hacker .st-block.type-paragraph .st-text {
+      font-weight: 800;
+      letter-spacing: 0.2px;
+      color: #10b981;
+    }
+    .stream-studio.st-theme-hacker .st-word.typed-done {
+      color: #22c55e;
+      opacity: 0.92;
+    }
+    .stream-studio.st-theme-hacker .st-word.typed-upcoming {
+      color: #064e3b;
+      opacity: 0.34;
+    }
+    .stream-studio.st-theme-hacker .st-word.spoken-word-active {
+      background: rgba(0, 255, 102, 0.22);
+      color: #a7f3d0;
+      text-shadow: 0 0 12px rgba(0, 255, 102, 0.95);
+      outline: 1px solid rgba(0, 255, 102, 0.7);
+      border-radius: 4px;
+      padding: 1px 4px;
+    }
+    .stream-studio.st-theme-hacker .st-block.active-center-block {
+      border-color: #00ff66;
+      box-shadow: 0 0 24px rgba(0, 255, 102, 0.22);
+    }
+
+    /* Theme 2: Cyber IDE (Thick Cyan/Blue Coding Terminal) */
+    .stream-studio.st-theme-cyber {
+      background: #0b0f14;
+      color: #e2e8f0;
+      border-color: #1e293b;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    }
+    .stream-studio.st-theme-cyber .st-block {
+      background: #121821;
+      border-color: #1f2937;
+      border-left: 4px solid #38bdf8;
+    }
+    .stream-studio.st-theme-cyber .st-text,
+    .stream-studio.st-theme-cyber .st-block.type-heading .st-text,
+    .stream-studio.st-theme-cyber .st-block.type-paragraph .st-text {
+      font-weight: 800;
+      color: #93c5fd;
+    }
+    .stream-studio.st-theme-cyber .st-word.typed-done { color: #e0f2fe; opacity: 0.94; }
+    .stream-studio.st-theme-cyber .st-word.typed-upcoming { color: #334155; opacity: 0.38; }
+    .stream-studio.st-theme-cyber .st-word.spoken-word-active {
+      background: rgba(56, 189, 248, 0.28);
+      color: #ffffff;
+      text-shadow: 0 0 10px rgba(56, 189, 248, 0.9);
+      outline: 1px solid rgba(56, 189, 248, 0.7);
+      border-radius: 4px;
+      padding: 1px 4px;
+    }
+
+    /* Theme 3: Apple Music Lyrics (Large Thick Bold Karaoke Flow) */
+    .stream-studio.st-theme-apple {
+      background: radial-gradient(circle at 50% 45%, #192236 0%, #07090f 100%);
+      color: #f8fafc;
+      border-color: #27324a;
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", Roboto, sans-serif;
+    }
+    .stream-studio.st-theme-apple .st-block {
+      background: transparent;
+      border: none;
+      border-left: none;
+      padding: 12px 14px;
+      margin-bottom: 18px;
+      opacity: 0.32;
+      filter: blur(0.45px);
+      transform: scale(0.97);
+      transition: opacity 0.28s ease, filter 0.28s ease, transform 0.28s ease;
+    }
+    .stream-studio.st-theme-apple .st-block.active-center-block {
+      opacity: 1;
+      filter: none;
+      transform: scale(1.02);
+      background: rgba(255, 255, 255, 0.05);
+      border-radius: 16px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+    }
+    .stream-studio.st-theme-apple .st-block-label {
+      color: #94a3b8;
+      opacity: 0.75;
+    }
+    .stream-studio.st-theme-apple .st-text,
+    .stream-studio.st-theme-apple .st-block.type-heading .st-text,
+    .stream-studio.st-theme-apple .st-block.type-paragraph .st-text,
+    .stream-studio.st-theme-apple .st-block.type-pearl .st-text {
+      font-size: 21px;
+      font-weight: 800;
+      line-height: 1.48;
+      color: rgba(255, 255, 255, 0.62);
+    }
+    .stream-studio.st-theme-apple .st-word.typed-done { color: rgba(255, 255, 255, 0.92); }
+    .stream-studio.st-theme-apple .st-word.typed-upcoming { color: rgba(255, 255, 255, 0.45); opacity: 1; }
+    .stream-studio.st-theme-apple .st-word.spoken-word-active {
+      background: transparent;
+      outline: none;
+      color: #ffffff;
+      text-shadow: 0 0 18px rgba(255, 255, 255, 0.95), 0 0 6px rgba(96, 165, 250, 0.8);
+      transform: scale(1.06);
+      display: inline-block;
+      padding: 0 2px;
+    }
+
+    /* Theme 4: Amber CRT Mainframe (Thick Phosphor Amber Terminal) */
+    .stream-studio.st-theme-amber {
+      background: radial-gradient(circle at 50% 45%, #171006 0%, #070502 100%);
+      color: #ffb000;
+      border-color: #78350f;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    }
+    .stream-studio.st-theme-amber .st-block {
+      background: rgba(24, 15, 5, 0.88);
+      border-color: #78350f;
+      border-left: 4px solid #ffb000;
+    }
+    .stream-studio.st-theme-amber .st-block-label { color: #fbbf24; }
+    .stream-studio.st-theme-amber .st-text,
+    .stream-studio.st-theme-amber .st-block.type-heading .st-text,
+    .stream-studio.st-theme-amber .st-block.type-paragraph .st-text {
+      font-weight: 800;
+      color: #f59e0b;
+    }
+    .stream-studio.st-theme-amber .st-word.typed-done { color: #fbbf24; opacity: 0.95; }
+    .stream-studio.st-theme-amber .st-word.typed-upcoming { color: #78350f; opacity: 0.36; }
+    .stream-studio.st-theme-amber .st-word.spoken-word-active {
+      background: rgba(255, 176, 0, 0.24);
+      color: #fef3c7;
+      text-shadow: 0 0 12px rgba(255, 176, 0, 0.95);
+      outline: 1px solid rgba(255, 176, 0, 0.75);
+      border-radius: 4px;
+      padding: 1px 4px;
+    }
+    .stream-studio.st-theme-amber .st-block.active-center-block {
+      border-color: #ffb000;
+      box-shadow: 0 0 22px rgba(255, 176, 0, 0.22);
+    }
 
     .stream-header {
       position: sticky;
       top: 0;
       z-index: 12;
-      background: rgba(18, 24, 33, 0.96);
+      background: rgba(10, 15, 20, 0.96);
       backdrop-filter: blur(10px);
       border-bottom: 1px solid #1f2937;
-      padding: 12px 16px;
+      padding: 10px 14px;
       display: flex;
       flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
-      gap: 10px;
+      gap: 8px;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
     }
     .stream-brand {
       display: flex;
       align-items: center;
-      gap: 10px;
+      gap: 8px;
+      flex-wrap: wrap;
     }
     .stream-badge {
       font-size: 11px;
       font-weight: 800;
       letter-spacing: 0.6px;
       text-transform: uppercase;
-      color: #38bdf8;
-      background: rgba(56, 189, 248, 0.12);
-      border: 1px solid rgba(56, 189, 248, 0.3);
+      color: #00ff66;
+      background: rgba(0, 255, 102, 0.12);
+      border: 1px solid rgba(0, 255, 102, 0.35);
       padding: 3px 8px;
       border-radius: 999px;
     }
@@ -583,13 +742,13 @@
       width: 3px;
       height: 5px;
       border-radius: 2px;
-      background: #38bdf8;
+      background: #00ff66;
       transition: height 0.15s ease;
     }
     .waveform span:nth-child(2) { background: #34d399; }
-    .waveform span:nth-child(3) { background: #a78bfa; }
+    .waveform span:nth-child(3) { background: #38bdf8; }
     .waveform span:nth-child(4) { background: #34d399; }
-    .waveform span:nth-child(5) { background: #38bdf8; }
+    .waveform span:nth-child(5) { background: #00ff66; }
     .waveform.playing span { animation: eqPulse 0.75s ease-in-out infinite; }
     .waveform.playing span:nth-child(1) { animation-delay: 0.00s; }
     .waveform.playing span:nth-child(2) { animation-delay: 0.15s; }
@@ -605,23 +764,23 @@
       display: flex;
       flex-wrap: wrap;
       align-items: center;
-      gap: 7px;
+      gap: 6px;
     }
     .st-btn {
       appearance: none;
       border: 1px solid #334155;
       background: #121821;
       color: #f1f5f9;
-      font-size: 12.5px;
+      font-size: 12px;
       font-weight: 700;
-      padding: 6px 11px;
+      padding: 5px 10px;
       border-radius: 8px;
       cursor: pointer;
       transition: all 0.15s ease;
     }
     .st-btn:hover { border-color: #38bdf8; color: #38bdf8; }
-    .st-btn.primary { background: #0284c7; border-color: #38bdf8; color: #ffffff; }
-    .st-btn.primary:hover { background: #0369a1; color: #ffffff; }
+    .st-btn.primary { background: #059669; border-color: #10b981; color: #ffffff; }
+    .st-btn.primary:hover { background: #047857; color: #ffffff; }
     .st-btn.voice-on { border-color: #34d399; color: #34d399; background: rgba(52, 211, 153, 0.1); }
     .st-btn.voice-off { border-color: #64748b; color: #94a3b8; }
     .st-speed {
@@ -629,22 +788,24 @@
       color: #38bdf8;
       border: 1px solid #334155;
       border-radius: 8px;
-      padding: 6px 8px;
-      font-size: 12.5px;
+      padding: 5px 7px;
+      font-size: 12px;
       font-weight: 700;
       cursor: pointer;
     }
 
+    /* Dead-Center Teleprompter Viewport: 38vh top/bottom padding keeps active sentence locked in center */
     .stream-scroll-box {
-      height: 64vh;
-      min-height: 360px;
+      height: 66vh;
+      min-height: 380px;
       overflow-y: auto;
-      padding: 20px 22px 64px 22px;
+      padding: 34vh 22px 46vh 22px;
       scroll-behavior: smooth;
       position: relative;
     }
     .modal-overlay.focus-mode .stream-scroll-box {
-      height: calc(100vh - 140px);
+      height: calc(100vh - 125px);
+      padding: 38vh 26px 48vh 26px;
     }
 
     .st-block {
@@ -652,9 +813,12 @@
       border: 1px solid #1f2937;
       border-radius: 12px;
       padding: 15px 18px;
-      margin-bottom: 14px;
+      margin-bottom: 16px;
+      cursor: pointer;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
       animation: stFadeIn 0.22s ease;
     }
+    .st-block:hover { border-color: #38bdf8; }
     @keyframes stFadeIn {
       from { opacity: 0; transform: translateY(6px); }
       to { opacity: 1; transform: translateY(0); }
@@ -668,33 +832,32 @@
       display: inline-block;
     }
     .st-block.type-heading {
-      border-left: 3px solid #38bdf8;
+      border-left: 4px solid #38bdf8;
       background: linear-gradient(135deg, #121821 0%, #0f1c29 100%);
     }
     .st-block.type-heading .st-block-label { color: #38bdf8; }
-    .st-block.type-heading .st-text { font-size: 19px; font-weight: 800; color: #f8fafc; line-height: 1.38; }
+    .st-block.type-heading .st-text { font-size: 19px; font-weight: 800; color: #f8fafc; line-height: 1.42; }
 
-    .st-block.type-bullets { border-left: 3px solid #34d399; }
+    .st-block.type-bullets { border-left: 4px solid #34d399; }
     .st-block.type-bullets .st-block-label { color: #34d399; }
-    .st-block.type-bullets ul { margin: 0; padding-left: 20px; }
-    .st-block.type-bullets li { margin-bottom: 7px; font-size: 15.5px; line-height: 1.6; color: #e2e8f0; }
+    .st-block.type-bullets .st-text { font-size: 17px; font-weight: 800; line-height: 1.65; }
 
     .st-block.type-pearl {
-      border-left: 3px solid #a78bfa;
+      border-left: 4px solid #a78bfa;
       background: linear-gradient(135deg, #151426 0%, #121821 100%);
     }
     .st-block.type-pearl .st-block-label { color: #a78bfa; }
-    .st-block.type-pearl .st-text { font-size: 15.5px; line-height: 1.6; color: #ede9fe; font-weight: 600; }
+    .st-block.type-pearl .st-text { font-size: 17px; line-height: 1.65; color: #ede9fe; font-weight: 800; }
 
     .st-block.type-code {
-      border-left: 3px solid #38bdf8;
+      border-left: 4px solid #38bdf8;
       background: #090d12;
       font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
     }
     .st-block.type-code .st-block-label { color: #38bdf8; }
-    .st-block.type-code .st-text { font-size: 14.5px; line-height: 1.6; color: #7dd3fc; white-space: pre-wrap; }
+    .st-block.type-code .st-text { font-size: 16px; font-weight: 800; line-height: 1.65; color: #7dd3fc; white-space: pre-wrap; }
 
-    .st-block.type-paragraph .st-text { font-size: 16px; line-height: 1.68; color: #e2e8f0; }
+    .st-block.type-paragraph .st-text { font-size: 17.5px; font-weight: 800; line-height: 1.68; color: #e2e8f0; }
 
     .st-block.type-table table { width: 100%; border-collapse: collapse; font-size: 14.5px; }
     .st-block.type-table th { color: #38bdf8; text-align: left; padding: 8px; border-bottom: 1.5px solid #334155; }
@@ -705,13 +868,29 @@
       background: #ffffff; border-radius: 8px; display: block; cursor: zoom-in;
     }
 
+    .st-word {
+      cursor: pointer;
+      transition: color 0.12s ease, opacity 0.12s ease;
+    }
+    .st-word:hover {
+      text-decoration: underline;
+    }
+
+    /* Thick Glowing Hacker Block Cursor */
     .st-cursor {
       display: inline-block;
-      color: #38bdf8;
-      font-weight: 900;
-      margin-left: 2px;
-      text-shadow: 0 0 10px rgba(56, 189, 248, 0.9);
-      animation: blinkCursor 0.75s steps(1) infinite;
+      width: 10px;
+      height: 1.15em;
+      vertical-align: -0.18em;
+      background: currentColor;
+      color: inherit;
+      margin-left: 3px;
+      border-radius: 2px;
+      box-shadow: 0 0 12px currentColor;
+      animation: blinkCursor 0.65s steps(1) infinite;
+    }
+    .stream-studio.st-theme-apple .st-cursor {
+      display: none;
     }
     @keyframes blinkCursor {
       0%, 50% { opacity: 1; }
@@ -727,15 +906,15 @@
       display: none;
       align-items: center;
       gap: 6px;
-      background: rgba(56, 189, 248, 0.95);
-      color: #0b0f14;
+      background: rgba(0, 255, 102, 0.95);
+      color: #030806;
       border: none;
       border-radius: 999px;
       padding: 8px 16px;
       font-size: 12.5px;
       font-weight: 800;
       cursor: pointer;
-      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.55);
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.65);
     }
     .follow-scroll-pill.show { display: inline-flex; }
 
@@ -4091,17 +4270,24 @@
         </div>
       </div>
 
-      <!-- FORM 2: SYNCHRONIZED CODE-STYLE STREAM STUDIO + VOICE-OVER -->
-      <div class="stream-studio" id="streamStudioView">
+      <!-- FORM 2: SYNCHRONIZED HACKER STREAM + APPLE LYRICS STUDIO -->
+      <div class="stream-studio st-theme-hacker" id="streamStudioView">
         <div class="stream-header">
           <div class="stream-brand">
-            <span class="stream-badge">⚡ AI Stream Studio</span>
+            <span class="stream-badge">⚡ Stream Studio</span>
             <div class="waveform" id="streamWaveform" title="Audio Waveform">
               <span></span><span></span><span></span><span></span><span></span>
             </div>
-            <span id="streamStatusText" style="font-size:12px;color:#94a3b8;font-weight:600;">Ready</span>
+            <span id="streamStatusText" style="font-size:11.5px;color:#94a3b8;font-weight:700;">Tap any line to play from there</span>
           </div>
           <div class="stream-controls">
+            <select id="stThemeSelect" class="st-speed" title="Stream Visual & Motion Style">
+              <option value="st-theme-hacker" selected>💻 Hacker Matrix</option>
+              <option value="st-theme-cyber">⚡ Cyber IDE</option>
+              <option value="st-theme-apple">🎵 Apple Lyrics</option>
+              <option value="st-theme-amber">🔥 Amber CRT</option>
+            </select>
+            <button type="button" class="st-btn" id="stAudioScopeBtn" title="Choose whether your MP3 audio starts from Answer Only or Question + Answer">🗣️ Audio: Answer Only</button>
             <button type="button" class="st-btn" id="stEngineToggleBtn" title="Switch between Colab MP3, Device Voice, and ElevenLabs AI">🤖 Device</button>
             <span id="stMp3SourcePill" class="mp3-source-pill" title="Active Colab MP3 Folder & Track"></span>
             <button type="button" class="st-btn primary" id="stPlayPauseBtn">▶ Play</button>
@@ -6941,13 +7127,18 @@
 
     
     /* ============================================================
-       v11 ENGINE: STREAM STUDIO COLAB MP3 + WORD-TO-WORD SYNC + FOLDER TRACKER
-       + STRICT NO-ROBOTIC-FALLBACK + SINGLE/BULK ADD, REPLACE & DELETE
+       v12 ENGINE: HACKER MOVING-CURSOR STREAM + APPLE MUSIC LYRICS
+       + TAP-ANY-LINE SEEK + ANSWER-ONLY / Q+A SYNC + BULK TOOLS
        ============================================================ */
     const IDB_MP3_STORE = "colab_mp3_library";
     const LS_MP3_META = "haq_med_mp3_meta_v11";
+    const LS_STREAM_PREFS = "haq_med_stream_prefs_v12";
     let localMp3Map = {}; // qid -> { blob, name, folderName, savedAt }
     let mp3SourceMeta = { folderLabel: "None loaded yet", updatedAt: 0 };
+    let streamPrefs = {
+      theme: "st-theme-hacker", // "st-theme-hacker" | "st-theme-cyber" | "st-theme-apple" | "st-theme-amber"
+      includeQuestionInAudio: false // false = Answer Only (matches Colab answer MP3s), true = Question + Answer
+    };
     let currentNoteType = "detailed"; // "detailed" | "revision"
     let customQueuePrefs = { enabled: false, raw: "" };
     const LS_CUSTOM_QUEUE = "haq_med_custom_queue_v8";
@@ -6956,7 +7147,70 @@
     let activeSpokenWords = [];
     let streamMp3RafId = null;
     let streamMp3WordSpans = [];
+    let streamMp3CumulativeWeights = [];
+    let streamMp3TotalWeight = 0;
     let streamMp3ModeActive = false;
+    let streamHackerCursorEl = null;
+
+    function loadStreamPrefs() {
+      try {
+        const raw = localStorage.getItem(LS_STREAM_PREFS);
+        if (raw) {
+          const p = JSON.parse(raw);
+          if (p && typeof p.theme === "string") streamPrefs.theme = p.theme;
+          if (p && typeof p.includeQuestionInAudio === "boolean") streamPrefs.includeQuestionInAudio = p.includeQuestionInAudio;
+        }
+      } catch (e) {}
+      applyStreamThemeUI();
+      updateAudioScopeBtnUI();
+    }
+
+    function saveStreamPrefs() {
+      try { localStorage.setItem(LS_STREAM_PREFS, JSON.stringify(streamPrefs)); } catch (e) {}
+    }
+
+    function applyStreamThemeUI() {
+      const studio = document.getElementById("streamStudioView");
+      const sel = document.getElementById("stThemeSelect");
+      if (!studio) return;
+      studio.classList.remove("st-theme-hacker", "st-theme-cyber", "st-theme-apple", "st-theme-amber");
+      studio.classList.add(streamPrefs.theme || "st-theme-hacker");
+      if (sel) sel.value = streamPrefs.theme || "st-theme-hacker";
+    }
+
+    function updateAudioScopeBtnUI() {
+      const btn = document.getElementById("stAudioScopeBtn");
+      if (!btn) return;
+      if (streamPrefs.includeQuestionInAudio) {
+        btn.textContent = "🗣️ Audio: Q + Answer";
+        btn.style.borderColor = "#38bdf8";
+        btn.style.color = "#38bdf8";
+      } else {
+        btn.textContent = "🗣️ Audio: Answer Only";
+        btn.style.borderColor = "#10b981";
+        btn.style.color = "#34d399";
+      }
+    }
+
+    document.getElementById("stThemeSelect").addEventListener("change", (e) => {
+      streamPrefs.theme = e.target.value;
+      saveStreamPrefs();
+      applyStreamThemeUI();
+      showToast("Stream Style: " + e.target.options[e.target.selectedIndex].text);
+    });
+
+    document.getElementById("stAudioScopeBtn").addEventListener("click", async () => {
+      streamPrefs.includeQuestionInAudio = !streamPrefs.includeQuestionInAudio;
+      saveStreamPrefs();
+      updateAudioScopeBtnUI();
+      if (currentIdx >= 0 && currentStudyTab === "stream") {
+        const imgs = await getImages(HAQS[currentIdx].id);
+        prepareStreamForCurrentQuestion(imgs);
+      }
+      showToast(streamPrefs.includeQuestionInAudio
+        ? "Audio Sync: Starts from Question + Answer"
+        : "Audio Sync: Starts directly from Answer text");
+    });
 
     function clearWordSyncTimers() {
       wordSyncTimers.forEach(id => clearTimeout(id));
@@ -6966,6 +7220,9 @@
         streamMp3RafId = null;
       }
       streamMp3ModeActive = false;
+      if (streamHackerCursorEl && streamHackerCursorEl.parentNode) {
+        streamHackerCursorEl.parentNode.removeChild(streamHackerCursorEl);
+      }
       activeSpokenWords.forEach(el => el.classList.remove("spoken-word-active"));
       activeSpokenWords = [];
       document.querySelectorAll(".st-block.active-center-block").forEach(b => b.classList.remove("active-center-block"));
@@ -6986,6 +7243,15 @@
       const absTop = r.top + window.scrollY;
       const desired = Math.max(0, absTop - (window.innerHeight / 2) + (r.height / 2));
       window.scrollTo({ top: desired, behavior: "smooth" });
+    }
+
+    function computeWordSpeechWeight(word) {
+      const clean = String(word || "").trim();
+      if (!clean) return 1;
+      let w = Math.max(2.2, clean.length * 0.95);
+      if (/[.!?]$/.test(clean)) w += 6.5;
+      else if (/[,:;]$/.test(clean)) w += 3.2;
+      return w;
     }
 
     // Hook stopAllSpeechAndStreams so word sync & MP3 RAF always clean up
@@ -7247,8 +7513,8 @@
       setSpeechEngine(next, true);
     }, true);
 
-    // STRICT Local MP3 player: NEVER falls back to robotic speechSynthesis if MP3 is missing
-    async function playLocalColabMp3(qid, onDone, onMissing, onLoadedMeta) {
+    // STRICT Local MP3 player with optional seekRatio (0.0 to 1.0) for Apple Music Lyrics tap-to-jump
+    async function playLocalColabMp3(qid, onDone, onMissing, seekRatio) {
       const rec = localMp3Map[qid];
       if (!rec || !rec.blob) {
         if (onMissing) onMissing();
@@ -7262,9 +7528,11 @@
         activeBlobUrl = URL.createObjectURL(rec.blob);
         ttsAudioPlayer.src = activeBlobUrl;
         ttsAudioPlayer.playbackRate = ttsPrefs.speed || 1.0;
+
+        const targetRatio = (typeof seekRatio === "number" && seekRatio > 0 && seekRatio < 0.995) ? seekRatio : 0;
         ttsAudioPlayer.onloadedmetadata = () => {
-          if (onLoadedMeta && isFinite(ttsAudioPlayer.duration) && ttsAudioPlayer.duration > 0) {
-            onLoadedMeta(ttsAudioPlayer.duration * 1000);
+          if (targetRatio > 0 && isFinite(ttsAudioPlayer.duration) && ttsAudioPlayer.duration > 0) {
+            try { ttsAudioPlayer.currentTime = targetRatio * ttsAudioPlayer.duration; } catch (e) {}
           }
         };
         ttsAudioPlayer.onended = () => {
@@ -7295,6 +7563,9 @@
           navigator.mediaSession.setActionHandler("nexttrack", () => { advanceAutoListenNext(); });
         }
         await ttsAudioPlayer.play();
+        if (targetRatio > 0 && isFinite(ttsAudioPlayer.duration) && ttsAudioPlayer.duration > 0) {
+          try { ttsAudioPlayer.currentTime = targetRatio * ttsAudioPlayer.duration; } catch (e) {}
+        }
         return true;
       } catch (e) {
         if (onMissing) onMissing();
@@ -7364,35 +7635,139 @@
     }
 
     // ============================================================
-    // STREAM STUDIO COLAB MP3 + REAL-TIME WORD SYNC & CENTER SCROLL
+    // STREAM STUDIO: HACKER TYPEWRITER CURSOR + APPLE LYRICS + TAP-TO-SEEK
     // ============================================================
-    function renderAllStreamBlocksForMp3Sync() {
+    function buildStreamInteractiveLyricsView(autoCenterFirst) {
       const container = document.getElementById("streamBlocksContainer");
       container.innerHTML = "";
       streamMp3WordSpans = [];
+      streamMp3CumulativeWeights = [];
+      streamMp3TotalWeight = 0;
+
+      if (!streamHackerCursorEl) {
+        streamHackerCursorEl = document.createElement("span");
+        streamHackerCursorEl.className = "st-cursor";
+        streamHackerCursorEl.setAttribute("aria-hidden", "true");
+      }
+
       let wordCounter = 0;
+      const nl = String.fromCharCode(10);
 
       stBlocks.forEach((blk, bIdx) => {
         const created = createBlockElement(blk);
         created.wrap.dataset.bidx = String(bIdx);
+        // Mark whether this block is part of the spoken audio timeline
+        const isQuestionHeader = (bIdx === 0 && blk.label === "High-Yield Question");
+        const includedInTimeline = streamPrefs.includeQuestionInAudio ? true : !isQuestionHeader;
+        created.wrap.dataset.inAudio = includedInTimeline ? "1" : "0";
         container.appendChild(created.wrap);
 
+        const blockStartWordIdx = wordCounter;
+
         if (created.textEl && blk.text) {
-          const lines = blk.text.split(String.fromCharCode(10));
+          const lines = blk.text.split(nl);
           const htmlLines = lines.map(line => {
             const tokens = line.split(/(\s+)/);
             return tokens.map(tok => {
               if (!tok) return "";
               if (/^\s+$/.test(tok)) return tok;
-              const wi = wordCounter++;
-              return `<span class="st-word" data-wi="${wi}">${escapeHtml(tok)}</span>`;
+              if (includedInTimeline) {
+                const wi = wordCounter++;
+                const wWeight = computeWordSpeechWeight(tok);
+                streamMp3CumulativeWeights.push(streamMp3TotalWeight);
+                streamMp3TotalWeight += wWeight;
+                return `<span class="st-word typed-upcoming" data-wi="${wi}" data-bidx="${bIdx}">${escapeHtml(tok)}</span>`;
+              } else {
+                return `<span class="st-word typed-done" data-bidx="${bIdx}">${escapeHtml(tok)}</span>`;
+              }
             }).join("");
           });
-          created.textEl.innerHTML = htmlLines.join(String.fromCharCode(10));
+          created.textEl.innerHTML = htmlLines.join(nl);
         }
+
+        // Apple Music Lyrics Touch/Click on any block or word -> Seek & Play from that exact spot!
+        created.wrap.addEventListener("click", async (ev) => {
+          if (ev.target && ev.target.closest("img")) return;
+          ev.stopPropagation();
+          const clickedWord = ev.target ? ev.target.closest(".st-word[data-wi]") : null;
+          const targetWi = clickedWord ? parseInt(clickedWord.dataset.wi, 10) : blockStartWordIdx;
+          await jumpAndPlayStreamFromSpot(bIdx, targetWi);
+        });
       });
 
-      streamMp3WordSpans = Array.from(container.querySelectorAll(".st-word"));
+      streamMp3WordSpans = Array.from(container.querySelectorAll(".st-word[data-wi]"));
+      if (autoCenterFirst && streamMp3WordSpans.length > 0) {
+        centerScrollElementInsideContainer(streamScrollBox, streamMp3WordSpans[0]);
+      }
+    }
+
+    // Override prepareStreamForCurrentQuestion so Stream Studio always renders interactive hacker/lyrics blocks immediately!
+    prepareStreamForCurrentQuestion = function(imgs) {
+      stopStreamEngine(false);
+      if (currentIdx < 0) return;
+      const q = HAQS[currentIdx];
+      const raw = getEffectiveAnswerText(q.id);
+      stBlocks = parseAnswerIntoStreamBlocks(q, raw, imgs);
+      stBlockIdx = 0;
+      stCharIdx = 0;
+      stUserScrolledUp = false;
+      followScrollBtn.classList.remove("show");
+      buildStreamInteractiveLyricsView(true);
+      const syncLabel = streamPrefs.includeQuestionInAudio ? "Q + Answer" : "Answer Only";
+      streamStatusText.textContent = `${stBlocks.length} Blocks (${syncLabel}) • Tap any line or Play`;
+    };
+
+    function highlightStreamWordAtIndex(wi, shouldCenterScroll) {
+      if (!streamMp3WordSpans.length) return;
+      const clamped = Math.max(0, Math.min(streamMp3WordSpans.length - 1, wi));
+      const sp = streamMp3WordSpans[clamped];
+      if (!sp) return;
+
+      for (let i = 0; i < streamMp3WordSpans.length; i++) {
+        const el = streamMp3WordSpans[i];
+        if (i < clamped) {
+          el.classList.add("typed-done");
+          el.classList.remove("typed-upcoming", "spoken-word-active");
+        } else if (i === clamped) {
+          el.classList.add("typed-done", "spoken-word-active");
+          el.classList.remove("typed-upcoming");
+        } else {
+          el.classList.add("typed-upcoming");
+          el.classList.remove("typed-done", "spoken-word-active");
+        }
+      }
+
+      activeSpokenWords = [sp];
+      // Move thick glowing hacker cursor right next to the currently spoken word!
+      if (streamHackerCursorEl && sp.parentNode) {
+        sp.insertAdjacentElement("afterend", streamHackerCursorEl);
+      }
+
+      const parentBlk = sp.closest(".st-block");
+      if (parentBlk && !parentBlk.classList.contains("active-center-block")) {
+        document.querySelectorAll(".st-block.active-center-block").forEach(b => b.classList.remove("active-center-block"));
+        parentBlk.classList.add("active-center-block");
+      }
+
+      if (shouldCenterScroll && !stUserScrolledUp) {
+        centerScrollElementInsideContainer(streamScrollBox, sp);
+      }
+    }
+
+    function findWordIndexForAudioRatio(ratio) {
+      if (!streamMp3CumulativeWeights.length || streamMp3TotalWeight <= 0) return 0;
+      const targetWeight = Math.min(streamMp3TotalWeight - 0.0001, Math.max(0, ratio * streamMp3TotalWeight));
+      let lo = 0, hi = streamMp3CumulativeWeights.length - 1, ans = 0;
+      while (lo <= hi) {
+        const mid = (lo + hi) >> 1;
+        if (streamMp3CumulativeWeights[mid] <= targetWeight) {
+          ans = mid;
+          lo = mid + 1;
+        } else {
+          hi = mid - 1;
+        }
+      }
+      return ans;
     }
 
     function startStreamMp3WordLoop() {
@@ -7406,24 +7781,10 @@
           const cur = ttsAudioPlayer.currentTime;
           if (isFinite(dur) && dur > 0) {
             const ratio = Math.min(0.9999, Math.max(0, cur / dur));
-            const wi = Math.floor(ratio * streamMp3WordSpans.length);
-            if (wi !== lastHighlighted && streamMp3WordSpans[wi]) {
-              if (lastHighlighted >= 0 && streamMp3WordSpans[lastHighlighted]) {
-                streamMp3WordSpans[lastHighlighted].classList.remove("spoken-word-active");
-              }
-              const sp = streamMp3WordSpans[wi];
-              sp.classList.add("spoken-word-active");
-              activeSpokenWords = [sp];
+            const wi = findWordIndexForAudioRatio(ratio);
+            if (wi !== lastHighlighted) {
               lastHighlighted = wi;
-
-              const parentBlk = sp.closest(".st-block");
-              if (parentBlk && !parentBlk.classList.contains("active-center-block")) {
-                document.querySelectorAll(".st-block.active-center-block").forEach(b => b.classList.remove("active-center-block"));
-                parentBlk.classList.add("active-center-block");
-              }
-              if (!stUserScrolledUp) {
-                centerScrollElementInsideContainer(streamScrollBox, sp);
-              }
+              highlightStreamWordAtIndex(wi, true);
             }
           }
         }
@@ -7432,7 +7793,7 @@
       streamMp3RafId = requestAnimationFrame(tick);
     }
 
-    async function startStreamStudioColabMp3(isReplay) {
+    async function startStreamStudioColabMp3(isReplay, seekRatio, startWi) {
       if (currentIdx < 0) return;
       const q = HAQS[currentIdx];
       const rec = localMp3Map[q.id];
@@ -7452,8 +7813,8 @@
       classicTtsState = "idle";
       updateClassicTtsBtn();
 
-      if (isReplay || !streamMp3ModeActive || !streamMp3WordSpans.length) {
-        renderAllStreamBlocksForMp3Sync();
+      if (isReplay || !streamMp3WordSpans.length) {
+        buildStreamInteractiveLyricsView(false);
       }
 
       stPlaying = true;
@@ -7463,6 +7824,12 @@
       followScrollBtn.classList.remove("show");
       ttsAudioPlayer.muted = !stVoiceEnabled;
       setStreamUIState(true, `Streaming MP3 (${rec.folderName}/${rec.name})...`);
+
+      if (typeof startWi === "number" && startWi >= 0) {
+        highlightStreamWordAtIndex(startWi, true);
+      } else {
+        highlightStreamWordAtIndex(0, true);
+      }
 
       const ok = await playLocalColabMp3(
         q.id,
@@ -7481,7 +7848,8 @@
           stPaused = false;
           setStreamUIState(false, `⚠️ Missing ${q.id}.mp3`);
           showToast(`Could not play ${q.id}.mp3`);
-        }
+        },
+        seekRatio || 0
       );
 
       if (ok) {
@@ -7489,7 +7857,55 @@
       }
     }
 
-    // Override Stream Studio Play/Pause, Replay, and Mute buttons so Colab MP3 works seamlessly in Stream Studio
+    // Apple Music Lyrics Touch-to-Jump handler for Stream Studio
+    async function jumpAndPlayStreamFromSpot(bIdx, targetWi) {
+      if (currentIdx < 0) return;
+      stUserScrolledUp = false;
+      followScrollBtn.classList.remove("show");
+
+      if (ttsPrefs.engine === "mp3") {
+        const ratio = (streamMp3TotalWeight > 0 && targetWi >= 0 && targetWi < streamMp3CumulativeWeights.length)
+          ? (streamMp3CumulativeWeights[targetWi] / streamMp3TotalWeight)
+          : 0;
+        if (streamMp3ModeActive && ttsAudioPlayer.src && isFinite(ttsAudioPlayer.duration) && ttsAudioPlayer.duration > 0) {
+          try { ttsAudioPlayer.currentTime = ratio * ttsAudioPlayer.duration; } catch (e) {}
+          stPlaying = true;
+          stPaused = false;
+          ttsAudioPlayer.muted = !stVoiceEnabled;
+          try { await ttsAudioPlayer.play(); } catch (e) {}
+          highlightStreamWordAtIndex(targetWi, true);
+          setStreamUIState(true, "Playing from selected line...");
+        } else {
+          await startStreamStudioColabMp3(true, ratio, targetWi);
+        }
+        return;
+      }
+
+      // Device / ElevenLabs mode: jump directly to clicked block & stream from there!
+      if (ttsPrefs.engine === "elevenlabs") unlockAudioForSafari();
+      stopStreamEngine(true);
+      cloudPlaybackActive = false;
+      try { ttsAudioPlayer.pause(); } catch (e) {}
+      classicTtsState = "idle";
+      updateClassicTtsBtn();
+
+      // Render already-passed blocks as completed so context is visible, then live-type from bIdx!
+      const container = document.getElementById("streamBlocksContainer");
+      for (let i = 0; i < bIdx; i++) {
+        const created = createBlockElement(stBlocks[i]);
+        if (created.textEl && stBlocks[i].text) created.textEl.textContent = stBlocks[i].text;
+        container.appendChild(created.wrap);
+      }
+
+      stBlockIdx = bIdx;
+      stCharIdx = 0;
+      stPlaying = true;
+      stPaused = false;
+      setStreamUIState(true, "Streaming from selected line...");
+      runNextStreamBlock();
+    }
+
+    // Override Stream Studio Play/Pause, Replay, and Mute buttons
     const oldStPlayBtn = document.getElementById("stPlayPauseBtn");
     const newStPlayBtn = oldStPlayBtn.cloneNode(true);
     oldStPlayBtn.parentNode.replaceChild(newStPlayBtn, oldStPlayBtn);
@@ -7507,7 +7923,7 @@
           try { await ttsAudioPlayer.play(); } catch (e) {}
           setStreamUIState(true, "Streaming MP3...");
         } else {
-          await startStreamStudioColabMp3(true);
+          await startStreamStudioColabMp3(true, 0, 0);
         }
         return;
       }
@@ -7537,11 +7953,9 @@
         runNextStreamBlock();
       } else {
         if (ttsPrefs.engine === "elevenlabs") unlockAudioForSafari();
-        if (stBlockIdx >= stBlocks.length) {
-          document.getElementById("streamBlocksContainer").innerHTML = "";
-          stBlockIdx = 0;
-          stCharIdx = 0;
-        }
+        document.getElementById("streamBlocksContainer").innerHTML = "";
+        stBlockIdx = streamPrefs.includeQuestionInAudio ? 0 : (stBlocks.length > 1 ? 1 : 0);
+        stCharIdx = 0;
         if ("speechSynthesis" in window) window.speechSynthesis.cancel();
         cloudPlaybackActive = false;
         try { ttsAudioPlayer.pause(); } catch (e) {}
@@ -7561,13 +7975,15 @@
     oldStReplayBtn.parentNode.replaceChild(newStReplayBtn, oldStReplayBtn);
     newStReplayBtn.addEventListener("click", async () => {
       if (ttsPrefs.engine === "mp3") {
-        await startStreamStudioColabMp3(true);
+        await startStreamStudioColabMp3(true, 0, 0);
         return;
       }
       if (ttsPrefs.engine === "elevenlabs") unlockAudioForSafari();
       stopStreamEngine(true);
       cloudPlaybackActive = false;
       try { ttsAudioPlayer.pause(); } catch (e) {}
+      stBlockIdx = streamPrefs.includeQuestionInAudio ? 0 : (stBlocks.length > 1 ? 1 : 0);
+      stCharIdx = 0;
       stPlaying = true;
       stPaused = false;
       stUserScrolledUp = false;
@@ -7600,10 +8016,14 @@
       }
     });
 
-    // Also center-scroll active block during Device / ElevenLabs block streaming
+    // Dead-center teleprompter scroll during Device / ElevenLabs block streaming
     const _origAutoScrollStream = autoScrollStream;
     autoScrollStream = function() {
       if (stUserScrolledUp) return;
+      if (stActiveBlockEl && !stActiveBlockEl.classList.contains("active-center-block")) {
+        document.querySelectorAll(".st-block.active-center-block").forEach(b => b.classList.remove("active-center-block"));
+        stActiveBlockEl.classList.add("active-center-block");
+      }
       if (stActiveCursorEl && stActiveCursorEl.parentNode) {
         centerScrollElementInsideContainer(streamScrollBox, stActiveCursorEl);
       } else if (stActiveBlockEl) {
@@ -8117,9 +8537,10 @@
       }, 1700);
     };
 
-    // Tap-anywhere / Cursor-based speech start + Floating Side Play/Pause Pill
+    // Tap-anywhere / Cursor-based speech start in Classic Read Mode (Apple Music Lyrics style)
     document.getElementById("answerRead").addEventListener("click", (ev) => {
       if (ev.target && ev.target.closest(".zoomable-img")) return;
+      const readContainer = document.getElementById("answerRead");
       const targetBlock = ev.target ? ev.target.closest("p, li, h1, h2, h3, td") : null;
       const spokenPart = targetBlock ? stripMarkdownForSpeech(targetBlock.textContent || "") : "";
       if (spokenPart && spokenPart.length > 2) {
@@ -8130,24 +8551,33 @@
             showToast(`No local MP3 for Q${q.qNum} (${q.id}.mp3) — switch to 🤖 Device`);
             return;
           }
+          // Compute proportional timestamp of tapped paragraph inside the full answer
+          const fullAnswerClean = stripMarkdownForSpeech(getEffectiveAnswerText(q.id));
+          const posInFull = fullAnswerClean.indexOf(spokenPart.slice(0, 28));
+          const ratio = (posInFull > 0 && fullAnswerClean.length > 0) ? (posInFull / fullAnswerClean.length) : 0;
           classicTtsState = "speaking";
           updateClassicTtsBtn();
           startWordByWordSync(targetBlock, spokenPart, 4000, null, true);
           playLocalColabMp3(
             q.id,
             () => { classicTtsState = "idle"; updateClassicTtsBtn(); },
-            () => { classicTtsState = "idle"; updateClassicTtsBtn(); }
+            () => { classicTtsState = "idle"; updateClassicTtsBtn(); },
+            ratio
           );
           return;
         }
+        // Speak from tapped block through the remainder of the answer
+        const allBlocks = Array.from(readContainer.querySelectorAll("p, li, h1, h2, h3, td"));
+        const startIdx = targetBlock ? Math.max(0, allBlocks.indexOf(targetBlock)) : 0;
+        const remainingSpeech = allBlocks.slice(startIdx).map(el => stripMarkdownForSpeech(el.textContent || "")).filter(Boolean).join(". ");
         classicTtsState = "speaking";
         updateClassicTtsBtn();
         startWordByWordSync(targetBlock, spokenPart, Math.max(1500, (spokenPart.length / (12 * (ttsPrefs.speed || 1))) * 1000), null, false);
         if (ttsPrefs.engine === "elevenlabs" && ttsPrefs.elevenKey) {
           unlockAudioForSafari();
-          speakWithElevenLabsTTS(spokenPart, () => { classicTtsState = "idle"; updateClassicTtsBtn(); }, () => { classicTtsState = "idle"; updateClassicTtsBtn(); });
+          speakWithElevenLabsTTS(remainingSpeech || spokenPart, () => { classicTtsState = "idle"; updateClassicTtsBtn(); }, () => { classicTtsState = "idle"; updateClassicTtsBtn(); });
         } else {
-          runWebSpeechClassic(spokenPart);
+          runWebSpeechClassic(remainingSpeech || spokenPart);
         }
       }
     });
@@ -8202,7 +8632,8 @@
             classicTtsState = "idle";
             updateClassicTtsBtn();
             showToast(`Could not play ${rec.name}`);
-          }
+          },
+          0
         );
         return;
       }
@@ -8218,6 +8649,7 @@
       }
     };
 
+    loadStreamPrefs();
     loadCustomQueuePrefs();
 
     // Init
