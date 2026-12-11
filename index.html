@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
-  <title>MBBS FINAL YEAR HAQ [1st EDITION] — MEDICINE QUESTIONS (v9.4 Preview)</title>
+  <title>MBBS FINAL YEAR HAQ [1st EDITION] — MEDICINE QUESTIONS (v9.4 Smooth Sync)</title>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
   <style>
     :root {
@@ -17,7 +17,6 @@
       --read-size: 16.5px;
       --read-lh: 1.68;
       --read-maxw: 100%;
-      /* Enhancement 1 & 5: High-Yield Keyword & Karaoke Tokens */
       --kw-color: #0369a1;
       --kw-bg: rgba(2, 132, 199, 0.09);
       --drug-color: #b45309;
@@ -220,7 +219,7 @@
       from { box-shadow: 0 0 0 3px rgba(22, 163, 74, 0.22); }
       to   { box-shadow: 0 0 0 9px rgba(22, 163, 74, 0.42); }
     }
-    .q-num-wrap { flex-shrink: 0; display: inline-flex; align-items: center; gap: 4px; min-width: 34px; font-weight: 600; }
+    .q-num-wrap { flex-shrink: 0; display: inline-flex; align-items: center; gap: 4px; min-width: 38px; font-weight: 600; }
     .tick-mark {
       display: inline-flex; align-items: center; justify-content: center; width: 17px; height: 17px;
       border-radius: 50%; font-size: 11px; font-weight: 900; border: 1.5px solid #d1d5db; color: transparent; flex-shrink: 0;
@@ -310,7 +309,6 @@
     .conf-dot-circle.yellow { background: #eab308; box-shadow: 0 0 0 3px rgba(234,179,8,0.22); }
     .conf-dot-circle.red { background: #dc2626; box-shadow: 0 0 0 3px rgba(220,38,38,0.22); }
 
-    /* Popovers */
     .popover-backdrop { position: fixed; inset: 0; z-index: 120; display: none; }
     .popover-backdrop.open { display: block; }
     .apple-popover {
@@ -334,7 +332,6 @@
     .swatch-btn { border: 1.5px solid var(--mb); border-radius: 9px; padding: 6px 5px; font-size: 11px; font-weight: 700; cursor: pointer; text-align: center; }
     .swatch-btn.active { border-color: var(--accent); box-shadow: 0 0 0 2px rgba(0, 122, 255, 0.25); }
 
-    /* Focus Mode & True Full-Screen Stream Studio */
     .modal-overlay.focus-mode .apple-top-bar,
     .modal-overlay.focus-mode .companion-card,
     .modal-overlay.focus-mode .sub-action-bar,
@@ -354,7 +351,6 @@
     .modal-overlay.focus-mode .stream-cross-btn,
     .modal-overlay.stream-mode .stream-cross-btn { display: inline-flex; }
 
-    /* Stream Studio Frosted Options Overlay (Revealed on ✕ tap) */
     .stream-overlay-bar {
       position: fixed; top: 0; left: 0; right: 0; z-index: 150;
       background: rgba(14, 17, 23, 0.94); backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px);
@@ -391,7 +387,7 @@
     @keyframes eqPulse { 0%, 100% { height: 4px; } 50% { height: 14px; } }
 
     /* ============================================================
-       4. LAYER 2 CONTENT + PRESERVED COMPANION CARD + ENHANCEMENT 1 & 5
+       4. LAYER 2 CONTENT + COMPANION CARD + KARAOKE
        ============================================================ */
     .modal-body { max-width: 1040px; width: 100%; margin: 0 auto; padding: 20px 18px 100px 18px; flex: 1; }
     .answer-layout { display: flex; gap: 24px; align-items: flex-start; }
@@ -435,7 +431,6 @@
     .reading-measure { max-width: var(--read-maxw); margin: 0 auto; }
     .tap-hint { font-size: 11.5px; color: var(--mm); margin-bottom: 8px; display: flex; align-items: center; gap: 5px; font-weight: 600; }
 
-    /* ENHANCEMENT 1: RICH & BOLD TYPOGRAPHY IN CLASSIC READ MODE */
     .ans-read {
       width: 100%; min-height: 140px; padding: 4px 2px 18px 2px;
       font-family: var(--font-read); font-size: var(--read-size); line-height: var(--read-lh);
@@ -461,12 +456,11 @@
     .ans-read th, .ans-read td { text-align: left; padding: 8px 10px; border-bottom: 1px solid var(--mb); font-weight: 500; }
     .ans-read th { font-weight: 800; border-bottom: 2px solid var(--mb); color: var(--kw-color); }
 
-    /* ENHANCEMENT 5: EXACT-WORD KARAOKE READING HIGHLIGHT */
     .k-word {
       cursor: pointer;
       border-radius: 5px;
       padding: 0 1.5px;
-      transition: background-color 0.1s ease, color 0.1s ease, box-shadow 0.1s ease;
+      transition: background-color 0.08s ease, color 0.08s ease;
     }
     .k-word:hover { background: rgba(0, 122, 255, 0.14); }
     .k-word.k-hidden { display: none; }
@@ -521,12 +515,9 @@
     .web-img-panel { display: none; margin-top: 10px; padding: 10px; border-radius: 8px; border: 1px solid var(--mb); background: var(--ms); }
     .web-img-panel.open { display: block; }
     .web-results-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(115px, 1fr)); gap: 8px; margin-top: 8px; }
-    .web-res-card { border: 1px solid var(--mb); border-radius: 6px; overflow: hidden; background: #fff; }
-    .web-res-card img { width: 100%; height: 85px; object-fit: contain; display: block; }
-    .web-res-card button { width: 100%; border: none; background: #1d4ed8; color: #fff; font-size: 11px; font-weight: 700; padding: 5px; cursor: pointer; }
 
     /* ============================================================
-       5. SCREEN 3: FULL-SCREEN STREAM STUDIO + 8 THEMES + CONTINUOUS ENGINE
+       5. SCREEN 3: FULL-SCREEN STREAM STUDIO + 8 THEMES
        ============================================================ */
     .stream-studio {
       display: none; position: relative; width: 100%; height: 100vh; overflow: hidden; font-family: var(--font-ui);
@@ -538,17 +529,17 @@
 
     .stream-scroll-box {
       position: relative; z-index: 2; height: 100vh; overflow-y: auto; -webkit-overflow-scrolling: touch;
-      padding: 36vh 68px 46vh 22px; max-width: 860px; margin: 0 auto;
+      padding: 34vh 68px 44vh 22px; max-width: 860px; margin: 0 auto;
     }
-    @media (max-width: 640px) { .stream-scroll-box { padding: 36vh 58px 46vh 14px; } }
+    @media (max-width: 640px) { .stream-scroll-box { padding: 34vh 58px 44vh 14px; } }
 
     .st-block {
       border-radius: 12px; padding: 15px 18px; margin-bottom: 16px;
-      transition: opacity 0.25s ease, transform 0.25s ease, border-color 0.22s ease, box-shadow 0.22s ease;
+      transition: opacity 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease;
     }
     .st-block.past { opacity: 0.72; }
     .st-block.upcoming { opacity: 0.36; }
-    .st-block.is-active { opacity: 1 !important; transform: scale(1.01); }
+    .st-block.is-active { opacity: 1 !important; }
 
     .st-block-label { font-size: 11px; font-weight: 900; text-transform: uppercase; letter-spacing: 0.85px; margin-bottom: 7px; display: inline-block; }
     .st-text { font-size: 17px; line-height: 1.64; font-weight: 600; word-break: break-word; }
@@ -560,7 +551,6 @@
     .st-block.type-table td { padding: 8px; border-bottom: 1px solid rgba(255,255,255,0.12); font-weight: 600; }
     .st-block.type-image img { width: 100%; max-height: 360px; object-fit: contain; background: #ffffff; border-radius: 8px; display: block; cursor: zoom-in; }
 
-    /* Single Moving Blinking Cursor */
     .st-cursor {
       display: inline-block; margin-left: 2px; font-weight: 900; vertical-align: baseline;
       animation: blinkCursor 0.65s steps(1) infinite;
@@ -573,8 +563,8 @@
     }
     @keyframes blinkCursor { 0%, 50% { opacity: 1; } 51%, 100% { opacity: 0; } }
 
-    .st-tok-pop { animation: tokPop 0.18s ease forwards; }
-    @keyframes tokPop { from { opacity: 0.25; filter: blur(2px); } to { opacity: 1; filter: blur(0); } }
+    .st-tok-pop { animation: tokPop 0.16s ease forwards; }
+    @keyframes tokPop { from { opacity: 0.25; } to { opacity: 1; } }
     .st-glow-recent { text-shadow: 0 0 14px currentColor, 0 0 22px currentColor; filter: brightness(1.3); }
 
     /* 8 STREAM STUDIO THEMES */
@@ -710,15 +700,14 @@
 </head>
 <body class="l1-paper">
 
-  <!-- SCREEN 1 UP-NEXT BANNER -->
   <div class="up-next-banner" id="upNextBanner">▶ Up Next in Stream...</div>
 
   <!-- ============================================================
-       SCREEN 1: AUTHENTIC A4 PDF Q-BANK SHEET
+       SCREEN 1: AUTHENTIC A4 PDF Q-BANK SHEET (ALL 411 QUESTIONS)
        ============================================================ -->
   <div class="utility-bar">
     <div class="utility-inner">
-      <div class="u-stats">Completed: <span id="doneCount">0</span> / <span id="totalCount">12</span> <span class="u-pct" id="donePct">(0%)</span></div>
+      <div class="u-stats">Completed: <span id="doneCount">0</span> / <span id="totalCount">411</span> <span class="u-pct" id="donePct">(0%)</span></div>
       <div class="u-actions">
         <button type="button" class="u-btn active" data-filter="all">All</button>
         <button type="button" class="u-btn" data-filter="pending">Pending</button>
@@ -749,12 +738,12 @@
       <div class="haq-content">
         <div class="haq-cover">
           <div class="haq-cover-main">MBBS FINAL YEAR HAQ</div>
-          <div class="haq-cover-ed">[1st EDITION • v9.4 PREVIEW]</div>
+          <div class="haq-cover-ed">[1st EDITION • v9.4 SMOOTH SYNC]</div>
           <div class="haq-cover-sub">MEDICINE QUESTIONS</div>
           <p class="haq-cover-by">~by Haji Ali • Tap any question to read/add notes &amp; images</p>
           <div class="l1-search-wrap">
             <span class="l1-search-icon">🔍</span>
-            <input type="text" id="l1SearchInput" class="l1-search-input" placeholder="Search questions (e.g., Lead, OP poisoning, DKA, Myasthenia)...">
+            <input type="text" id="l1SearchInput" class="l1-search-input" placeholder="Search 411 questions (e.g., Lead, OP poisoning, DKA, Myasthenia)...">
             <button type="button" id="l1SearchClear" class="l1-search-clear" title="Clear search">✕</button>
           </div>
         </div>
@@ -769,14 +758,13 @@
   <div class="modal-overlay theme-paper" id="readerModal">
     <button type="button" class="stream-cross-btn" id="streamCrossBtn" title="Toggle Stream Options / Exit Focus">✕</button>
 
-    <!-- Frosted Stream Studio Options Overlay (Revealed on ✕ tap) -->
     <div class="stream-overlay-bar" id="streamOverlayBar">
       <div class="so-group">
         <button type="button" class="so-btn" id="soBackBtn">← Classic</button>
         <div class="so-waveform" id="soWaveform" title="Live Audio"><span></span><span></span><span></span><span></span><span></span></div>
         <select id="streamThemeSelect" class="so-select" title="Stream Studio Theme"></select>
         <select id="streamEffectSelect" class="so-select" title="Streaming Text Effect"></select>
-        <select id="streamTypeSpeedSelect" class="so-select" title="Typing Speed">
+        <select id="streamTypeSpeedSelect" class="so-select" title="Typing Speed (Muted Mode)">
           <option value="0.5">⌨️ 0.5x</option>
           <option value="0.75">⌨️ 0.75x</option>
           <option value="1" selected>⌨️ 1.0x</option>
@@ -796,7 +784,6 @@
       </div>
     </div>
 
-    <!-- Single-Row Frosted Glass Top Bar (Screen 2 Classic / Recall) -->
     <header class="apple-top-bar">
       <div class="bar-left">
         <button type="button" class="ios-icon-btn" id="closeModalBtn">← Back</button>
@@ -826,7 +813,6 @@
 
     <div class="popover-backdrop" id="popoverBackdrop"></div>
 
-    <!-- Confidence Popover -->
     <div class="apple-popover" id="confPopover" style="width:215px;right:88px;">
       <div class="pop-label">Confidence Level</div>
       <div style="display:flex;gap:6px;">
@@ -836,7 +822,6 @@
       </div>
     </div>
 
-    <!-- Aa Appearance & Typography Popover -->
     <div class="apple-popover" id="aaPopover">
       <div class="pop-row">
         <div class="pop-inline">
@@ -873,7 +858,6 @@
       </div>
     </div>
 
-    <!-- More Actions (•••) Popover -->
     <div class="apple-popover" id="morePopover" style="width:240px;top:148px;">
       <button type="button" class="pop-menu-btn" id="aiGenOpenBtn">✨ AI Generate Answer</button>
       <button type="button" class="pop-menu-btn" id="pdfUploadMenuBtn">📄 Upload PDF Answer</button>
@@ -884,7 +868,6 @@
       <input type="file" id="pdfFileInput" accept=".pdf,.txt" style="display:none">
     </div>
 
-    <!-- Audio Options (🎛) Popover -->
     <div class="apple-popover" id="audioPopover" style="top:auto;bottom:68px;right:auto;left:50%;transform:translateX(-50%);width:320px;">
       <div class="pop-row">
         <div class="pop-label">Speech Engine</div>
@@ -909,7 +892,6 @@
       </div>
     </div>
 
-    <!-- Layer 2 Main Body -->
     <div class="modal-body">
       <div id="classicView">
         <div class="answer-layout">
@@ -950,7 +932,6 @@
               <div class="ans-read" id="answerRead"></div>
             </div>
 
-            <!-- Collapsible Attached Diagrams Drawer -->
             <div class="diagrams-accordion" id="diagramsAccordion">
               <button type="button" class="diagrams-acc-head" id="diagramsAccHead">
                 <span id="diagramsAccTitle">🖼️ Attached Diagrams (0)</span>
@@ -980,7 +961,6 @@
             </div>
           </div>
 
-          <!-- PRESERVED ORIGINAL 250px STICKY COMPANION CARD -->
           <aside class="companion-card">
             <div class="companion-img-wrap">
               <img id="companionImg" alt="Om nama shivaya">
@@ -995,7 +975,6 @@
         </div>
       </div>
 
-      <!-- SCREEN 3: FULL-SCREEN STREAM STUDIO -->
       <div class="stream-studio st-amber" id="streamStudioView">
         <div class="stream-scroll-box" id="streamScrollBox">
           <div id="streamBlocksContainer"></div>
@@ -1003,14 +982,12 @@
       </div>
     </div>
 
-    <!-- Persistent Floating Right-Edge Controls: Red Prev / Play-Pause / Green Next -->
     <div class="side-float-stack" id="sideFloatStack">
       <button type="button" class="side-circle-btn prev-red" id="sidePrevBtn" title="Previous Question">‹</button>
       <button type="button" class="side-circle-btn play-pill" id="sidePlayPauseBtn" title="Play / Pause">▶</button>
       <button type="button" class="side-circle-btn next-green" id="sideNextBtn" title="Next Question">›</button>
     </div>
 
-    <!-- Floating Bottom Audio Dock (Classic Mode) -->
     <div class="audio-dock" id="audioDock">
       <button type="button" class="dock-btn" id="dockPlayBtn">▶ Listen</button>
       <button type="button" class="dock-btn" id="dockStopBtn" title="Stop">⏹</button>
@@ -1022,10 +999,8 @@
     </div>
   </div>
 
-  <!-- Hidden HTML5 Audio element for Local MP3 / ElevenLabs Karaoke Sync -->
   <audio id="ttsAudioPlayer" playsinline style="display:none;"></audio>
 
-  <!-- Image Cleaning & Sharpening Engine Modal -->
   <div class="cleaner-overlay" id="cleanerModal">
     <div class="cleaner-card">
       <div style="display:flex;justify-content:space-between;align-items:center;">
@@ -1047,7 +1022,6 @@
     </div>
   </div>
 
-  <!-- 4-Tab Settings & Data Hub (Sync Modal) -->
   <div class="sync-overlay" id="syncModal">
     <div class="sync-card">
       <div class="sync-header">
@@ -1107,7 +1081,7 @@
               <option value="gemini">Google Gemini (gemini-2.5-flash)</option>
               <option value="openai">OpenAI (gpt-4o-mini)</option>
             </select>
-            <input type="password" class="sync-input" id="llmApiKeyInput" placeholder="Paste Gemini or OpenAI API Key (optional in preview)">
+            <input type="password" class="sync-input" id="llmApiKeyInput" placeholder="Paste Gemini or OpenAI API Key">
             <button type="button" class="pill-btn primary" id="saveLlmBtn">Save LLM Settings</button>
           </div>
         </div>
@@ -1172,7 +1146,7 @@
 
   <script>
     /* ============================================================
-       1. THEMES, 6 STREAM EFFECTS & 12 DEMO MBBS QUESTIONS
+       1. THEMES, 6 STREAM EFFECTS & ALL 411 RECOVERED MBBS QUESTIONS
        ============================================================ */
     const READING_THEMES = [
       { id: "paper",     name: "Paper",           l1: "l1-paper",     l2: "theme-paper",     bg: "#ffffff", fg: "#111827" },
@@ -1207,18 +1181,417 @@
     ];
 
     const HAQS = [
-      { id: "haq-1",  chapter: "TOXICOLOGY", subsection: "Paper 1 • Poisoning & Overdose", tier: "SAQ & VSAQ", qNum: "1", text: "General principles in management of poisoning***** (6 marks)", page: 2 },
-      { id: "haq-2",  chapter: "TOXICOLOGY", subsection: "Paper 1 • Poisoning & Overdose", tier: "SAQ & VSAQ", qNum: "2", text: "Describe the C/F, diagnosis, complications and management of Organophosphorus(OP) poisoning.**** (6 marks)", page: 2 },
-      { id: "haq-3",  chapter: "TOXICOLOGY", subsection: "Paper 1 • Poisoning & Overdose", tier: "SAQ & VSAQ", qNum: "3", text: "Describe the C/F, diagnosis, complications & management of Lead Poisoning.**** (6m)", page: 2 },
-      { id: "haq-4",  chapter: "TOXICOLOGY", subsection: "Paper 1 • Poisoning & Overdose", tier: "SAQ & VSAQ", qNum: "4", text: "A) Management of snakebite (viper bite***). B) Add a note on anti-snake venom (ASV).***", page: 2 },
-      { id: "haq-5",  chapter: "HAEMATOLOGY & TRANSFUSION MEDICINE", subsection: "Paper 1", tier: "LAQ", qNum: "1", text: "Describe the Etiology, clinical features, investigations & management of Iron Deficiency Anemia****", page: 3 },
-      { id: "haq-6",  chapter: "HAEMATOLOGY & TRANSFUSION MEDICINE", subsection: "Paper 1", tier: "LAQ", qNum: "2", text: "Megaloblastic Anemia***** - Etiology, Clinical features, Diagnosis And Management", page: 3 },
-      { id: "haq-7",  chapter: "NEPHROLOGY & UROLOGY", subsection: "Paper 1", tier: "LAQ", qNum: "1", text: "Describe Acute Renal Failure (AKI)*** under Classification, Etiology, C/F, Diagnosis & Management.", page: 5 },
-      { id: "haq-8",  chapter: "NEPHROLOGY & UROLOGY", subsection: "Paper 1", tier: "LAQ", qNum: "2", text: "Define nephrotic syndrome. Describe Etiology, Pathogenesis, C/F, Diagnosis, Complications, and Management****", page: 5 },
-      { id: "haq-9",  chapter: "CARDIOLOGY", subsection: "Paper 2", tier: "LAQ", qNum: "1", text: "Describe Acute MI****. Risk factors, mechanism, C/F, investigations, management and complications.", page: 22 },
-      { id: "haq-10", chapter: "CARDIOLOGY", subsection: "Paper 2", tier: "LAQ", qNum: "2", text: "Describe Infective Endocarditis*****: Etiology, Pathology, C/F, Modified Duke Criteria & Management.", page: 22 },
-      { id: "haq-11", chapter: "ENDOCRINOLOGY & DIABETES", subsection: "Paper 1", tier: "LAQ", qNum: "1", text: "Describe Diabetic Ketoacidosis (DKA)**** — precipitating causes, pathophysiology, C/F, diagnosis & management.", page: 13 },
-      { id: "haq-12", chapter: "NEUROLOGY", subsection: "Paper 2", tier: "LAQ", qNum: "1", text: "Describe Etiopathogenesis, C/F, investigations (Tensilon test), and management of MYASTHENIA GRAVIS***", page: 24 }
+      {"id": "haq-1", "chapter": "TOXICOLOGY", "subsection": "Paper 1 • Poisoning, Drug Overdose, Envenomation", "tier": "SAQ & VSAQ", "qNum": "1", "text": "General principles in management of poisoning***** (6 marks)", "page": 2},
+      {"id": "haq-2", "chapter": "TOXICOLOGY", "subsection": "Paper 1 • Poisoning, Drug Overdose, Envenomation", "tier": "SAQ & VSAQ", "qNum": "2", "text": "Describe the C/F, diagnosis, complications and management of Organophosphorus(OP) poisoning.**** (6 marks) / (Pralidoxime 2–PAM) (3 marks)", "page": 2},
+      {"id": "haq-3", "chapter": "TOXICOLOGY", "subsection": "Paper 1 • Poisoning, Drug Overdose, Envenomation", "tier": "SAQ & VSAQ", "qNum": "3", "text": "Describe the C/F, diagnosis, complications & management of Lead Poisoning.**** (6m)", "page": 2},
+      {"id": "haq-4", "chapter": "TOXICOLOGY", "subsection": "Paper 1 • Poisoning, Drug Overdose, Envenomation", "tier": "SAQ & VSAQ", "qNum": "4", "text": "Describe C/F, diagnosis, complications and management of Arsenic Poisoning.*** (6M)", "page": 2},
+      {"id": "haq-5", "chapter": "TOXICOLOGY", "subsection": "Paper 1 • Poisoning, Drug Overdose, Envenomation", "tier": "SAQ & VSAQ", "qNum": "5", "text": "A) Management of snakebite (viper bite***). B) Add a note on anti-snake venom (ASV).***", "page": 2},
+      {"id": "haq-6", "chapter": "TOXICOLOGY", "subsection": "Paper 1 • Poisoning, Drug Overdose, Envenomation", "tier": "SAQ & VSAQ", "qNum": "6", "text": "Write short note on C/F & treatment of BARBITURATE POISONING.*** - 6m/3m", "page": 2},
+      {"id": "haq-7", "chapter": "TOXICOLOGY", "subsection": "Paper 1 • Poisoning, Drug Overdose, Envenomation", "tier": "SAQ & VSAQ", "qNum": "7", "text": "Write short note on Paracetamol poisoning** and its treatment. - 6/3 Marks", "page": 2},
+      {"id": "haq-8", "chapter": "TOXICOLOGY", "subsection": "Paper 1 • Poisoning, Drug Overdose, Envenomation", "tier": "SAQ & VSAQ", "qNum": "8", "text": "Salicylate poisoning and it’s management. - 6/3 marks", "page": 2},
+      {"id": "haq-9", "chapter": "TOXICOLOGY", "subsection": "Paper 1 • Poisoning, Drug Overdose, Envenomation", "tier": "SAQ & VSAQ", "qNum": "9", "text": "C/F and management of cyanide poisoning. – 3/6m", "page": 2},
+      {"id": "haq-10", "chapter": "TOXICOLOGY", "subsection": "Paper 1 • Poisoning, Drug Overdose, Envenomation", "tier": "SAQ & VSAQ", "qNum": "10", "text": "C/F and management of CO poisoning. – 3/6m", "page": 2},
+      {"id": "haq-11", "chapter": "TOXICOLOGY", "subsection": "Paper 1 • Poisoning, Drug Overdose, Envenomation", "tier": "SAQ & VSAQ", "qNum": "11", "text": "Short note on C/F, diagnosis, management of methanol poisoning. – 3/6 m", "page": 2},
+      {"id": "haq-12", "chapter": "TOXICOLOGY", "subsection": "Paper 1 • Poisoning, Drug Overdose, Envenomation", "tier": "SAQ & VSAQ", "qNum": "12", "text": "C/F and management of Aluminum Phosphide poisoning. – 3M", "page": 2},
+      {"id": "haq-13", "chapter": "TOXICOLOGY", "subsection": "Paper 1 • Poisoning, Drug Overdose, Envenomation", "tier": "SAQ & VSAQ", "qNum": "13", "text": "C/F and management of copper sulfate poisoning. – 3m", "page": 2},
+      {"id": "haq-14", "chapter": "TOXICOLOGY", "subsection": "Paper 1 • Poisoning, Drug Overdose, Envenomation", "tier": "SAQ & VSAQ", "qNum": "14", "text": "Plasmapheresis - define, three indications. - 3m", "page": 2},
+      {"id": "haq-15", "chapter": "TOXICOLOGY", "subsection": "Paper 1 • Poisoning, Drug Overdose, Envenomation", "tier": "SAQ & VSAQ", "qNum": "15", "text": "Indications for use of Activated Charcoal.*** – 3m", "page": 2},
+      {"id": "haq-16", "chapter": "TOXICOLOGY", "subsection": "Paper 1 • Poisoning, Drug Overdose, Envenomation", "tier": "SAQ & VSAQ", "qNum": "16", "text": "Mention three/four CHELATING AGENTS*** and their uses. – 3m", "page": 2},
+      {"id": "haq-17", "chapter": "TOXICOLOGY", "subsection": "Paper 1 • Poisoning, Drug Overdose, Envenomation", "tier": "SAQ & VSAQ", "qNum": "17", "text": "Mention few antidotes in various poisonings – 3M", "page": 2},
+      {"id": "haq-18", "chapter": "TOXICOLOGY", "subsection": "Paper 1 • Poisoning, Drug Overdose, Envenomation", "tier": "SAQ & VSAQ", "qNum": "18", "text": "British Anti Lewisite (BAL).", "page": 2},
+      {"id": "haq-19", "chapter": "HAEMATOLOGY & TRANSFUSION MEDICINE", "subsection": "Paper 1", "tier": "LAQ", "qNum": "1", "text": "Describe the Etiology, clinical features, investigations & management of Iron Deficiency Anemia****", "page": 3},
+      {"id": "haq-20", "chapter": "HAEMATOLOGY & TRANSFUSION MEDICINE", "subsection": "Paper 1", "tier": "LAQ", "qNum": "2", "text": "Megaloblastic Anemia***** - Etiology, Clinical features, Diagnosis And Management", "page": 3},
+      {"id": "haq-21", "chapter": "HAEMATOLOGY & TRANSFUSION MEDICINE", "subsection": "Paper 1", "tier": "LAQ", "qNum": "3", "text": "A) Define And Classify Hemolytic Anemias. B) Describe the pathogenesis, C/F, lab features and management of Thalassemias.", "page": 3},
+      {"id": "haq-22", "chapter": "HAEMATOLOGY & TRANSFUSION MEDICINE", "subsection": "Paper 1", "tier": "LAQ", "qNum": "4", "text": "Chronic Myeloid Leukemia(CML)**** - C/F, cytogenetic & chromosomal abnormalities and Management. (Philadelphia chromosome and its significance - 3 marks)", "page": 3},
+      {"id": "haq-23", "chapter": "HAEMATOLOGY & TRANSFUSION MEDICINE", "subsection": "Paper 1", "tier": "SAQ", "qNum": "1", "text": "Write short note on Parental Iron Therapy.", "page": 3},
+      {"id": "haq-24", "chapter": "HAEMATOLOGY & TRANSFUSION MEDICINE", "subsection": "Paper 1", "tier": "SAQ", "qNum": "2", "text": "Sickle cell anemia - Etiopathogenesis, clinical features, lab findings and management [6/3 Marks]", "page": 3},
+      {"id": "haq-25", "chapter": "HAEMATOLOGY & TRANSFUSION MEDICINE", "subsection": "Paper 1", "tier": "SAQ", "qNum": "3", "text": "Write short note on thalassemia minor - 3 Marks.", "page": 3},
+      {"id": "haq-26", "chapter": "HAEMATOLOGY & TRANSFUSION MEDICINE", "subsection": "Paper 1", "tier": "SAQ", "qNum": "4", "text": "G-6-PD deficiency*** - clinical feature, investigations and treatment.", "page": 3},
+      {"id": "haq-27", "chapter": "HAEMATOLOGY & TRANSFUSION MEDICINE", "subsection": "Paper 1", "tier": "SAQ", "qNum": "5", "text": "Splenomegaly.*** – 6 causes (3 Marks)", "page": 3},
+      {"id": "haq-28", "chapter": "HAEMATOLOGY & TRANSFUSION MEDICINE", "subsection": "Paper 1", "tier": "SAQ", "qNum": "6", "text": "Aplastic Anemia*** - pathogenesis, lab findings, treatment.", "page": 3},
+      {"id": "haq-29", "chapter": "HAEMATOLOGY & TRANSFUSION MEDICINE", "subsection": "Paper 1", "tier": "SAQ", "qNum": "7", "text": "[3+3] A) Pancytopenia.**** B) Drugs causing agranulocytosis.", "page": 3},
+      {"id": "haq-30", "chapter": "HAEMATOLOGY & TRANSFUSION MEDICINE", "subsection": "Paper 1", "tier": "SAQ", "qNum": "8", "text": "Cooleys anemia - treatment.", "page": 3},
+      {"id": "haq-31", "chapter": "HAEMATOLOGY & TRANSFUSION MEDICINE", "subsection": "Paper 1", "tier": "SAQ", "qNum": "9", "text": "Car T – cell therapy.", "page": 3},
+      {"id": "haq-32", "chapter": "HAEMATOLOGY & TRANSFUSION MEDICINE", "subsection": "Paper 1", "tier": "SAQ", "qNum": "10", "text": "Acute leukemia - 3 Marks", "page": 3},
+      {"id": "haq-33", "chapter": "HAEMATOLOGY & TRANSFUSION MEDICINE", "subsection": "Paper 1", "tier": "SAQ", "qNum": "11", "text": "Add a note on polycythemia*** and its classification.", "page": 4},
+      {"id": "haq-34", "chapter": "HAEMATOLOGY & TRANSFUSION MEDICINE", "subsection": "Paper 1", "tier": "SAQ", "qNum": "12", "text": "Polycythemia rubra Vera. - 3 Marks", "page": 4},
+      {"id": "haq-35", "chapter": "HAEMATOLOGY & TRANSFUSION MEDICINE", "subsection": "Paper 1", "tier": "SAQ", "qNum": "13", "text": "Myelodysplastic syndrome (MDS)*** - Etiology, clinical features, diagnosis & treatment.", "page": 4},
+      {"id": "haq-36", "chapter": "HAEMATOLOGY & TRANSFUSION MEDICINE", "subsection": "Paper 1", "tier": "SAQ", "qNum": "14", "text": "Multiple myeloma*** - immunopathology, C/F, investigations, diagnosis & treatment.", "page": 4},
+      {"id": "haq-37", "chapter": "HAEMATOLOGY & TRANSFUSION MEDICINE", "subsection": "Paper 1", "tier": "SAQ", "qNum": "15", "text": "Waldenstorm macroglobulinemia. - 3 Marks", "page": 4},
+      {"id": "haq-38", "chapter": "HAEMATOLOGY & TRANSFUSION MEDICINE", "subsection": "Paper 1", "tier": "SAQ", "qNum": "16", "text": "Hodgkin’s lymphoma - pathological classification, C/F, staging, investigations, diagnosis & treatment.", "page": 4},
+      {"id": "haq-39", "chapter": "HAEMATOLOGY & TRANSFUSION MEDICINE", "subsection": "Paper 1", "tier": "SAQ", "qNum": "17", "text": "Write short note on bone marrow transplantation and its indications.", "page": 4},
+      {"id": "haq-40", "chapter": "HAEMATOLOGY & TRANSFUSION MEDICINE", "subsection": "Paper 1", "tier": "SAQ", "qNum": "18a", "text": "A. Antiplatelet drugs - 3 Marks | B. Anticoagulants: i) LMWH ii) warfarin therapy.***", "page": 4},
+      {"id": "haq-41", "chapter": "HAEMATOLOGY & TRANSFUSION MEDICINE", "subsection": "Paper 1", "tier": "SAQ", "qNum": "18b", "text": "Differential Diagnosis Of Generalized Lymphadenopathy.", "page": 4},
+      {"id": "haq-42", "chapter": "HAEMATOLOGY & TRANSFUSION MEDICINE", "subsection": "Paper 1", "tier": "SAQ", "qNum": "19", "text": "Thrombocytopenia*** – causes", "page": 4},
+      {"id": "haq-43", "chapter": "HAEMATOLOGY & TRANSFUSION MEDICINE", "subsection": "Paper 1", "tier": "SAQ", "qNum": "20", "text": "Idiopathic thrombocytopenic purpura*** - C/F and treatment", "page": 4},
+      {"id": "haq-44", "chapter": "HAEMATOLOGY & TRANSFUSION MEDICINE", "subsection": "Paper 1", "tier": "SAQ", "qNum": "21", "text": "Von Willebrands disease.", "page": 4},
+      {"id": "haq-45", "chapter": "HAEMATOLOGY & TRANSFUSION MEDICINE", "subsection": "Paper 1", "tier": "SAQ", "qNum": "22", "text": "Disseminated Intravascular Coagulation(DIC) - define, causes, investigations & treatment.", "page": 4},
+      {"id": "haq-46", "chapter": "HAEMATOLOGY & TRANSFUSION MEDICINE", "subsection": "Paper 1", "tier": "SAQ", "qNum": "23", "text": "Blood transfusion therapy**** – indications, complications, precautions to be observed. - Acute Transfusion Reaction (3 Marks)", "page": 4},
+      {"id": "haq-47", "chapter": "NEPHROLOGY & UROLOGY", "subsection": "Paper 1", "tier": "LAQ", "qNum": "1", "text": "Describe Acute Renal Failure*** Under the following headings: A) Classification B) Etiology C) Clinical Features D) Diagnosis & Management E) List the causes of raised serum creatinine - 3 Marks", "page": 5},
+      {"id": "haq-48", "chapter": "NEPHROLOGY & UROLOGY", "subsection": "Paper 1", "tier": "LAQ", "qNum": "2", "text": "Describe the Etiology, C/F, complications & management of Acute Glomerulonephritis***.", "page": 5},
+      {"id": "haq-49", "chapter": "NEPHROLOGY & UROLOGY", "subsection": "Paper 1", "tier": "LAQ", "qNum": "3a", "text": "Define nephrotic syndrome. Describe The Etiology, Pathogenesis, Clinical Features, Diagnosis, Complications, And Management of Nephrotic Syndrome****.", "page": 5},
+      {"id": "haq-50", "chapter": "NEPHROLOGY & UROLOGY", "subsection": "Paper 1", "tier": "LAQ", "qNum": "3b", "text": "Describe Chronic Kidney Disease CKD/chronic renal failure under the following headings: A) Etiology B) Clinical Features C) Complications D) Investigations (biochemical abnormalities***) E) Management (medical line of therapy, Renal Replacement Therapy - 6 marks***)", "page": 5},
+      {"id": "haq-51", "chapter": "NEPHROLOGY & UROLOGY", "subsection": "Paper 1", "tier": "SAQ", "qNum": "1", "text": "Renal Function Tests**** (RFT)", "page": 5},
+      {"id": "haq-52", "chapter": "NEPHROLOGY & UROLOGY", "subsection": "Paper 1", "tier": "SAQ", "qNum": "2a", "text": "Write the causes of [3 Marks each]: A) Proteinuria B) Microalbuminuria C) Hematuria**** D) Red Colored Urine E) Nephritic Syndrome*** F) Bilateral Pitting Edema & Nonpitting Pedal Edema*** G) Oliguria, Polyuria, Dysuria H) Urinary tract infections in males*** I) Bence-Jones proteinuria*** J) Transient incontinence of urine in old age", "page": 5},
+      {"id": "haq-53", "chapter": "NEPHROLOGY & UROLOGY", "subsection": "Paper 1", "tier": "SAQ", "qNum": "2b", "text": "A. IgA nephropathy.*** (Bergers disease) B. Alport’s syndrome.", "page": 6},
+      {"id": "haq-54", "chapter": "NEPHROLOGY & UROLOGY", "subsection": "Paper 1", "tier": "SAQ", "qNum": "3", "text": "Write short note on Renal Tubular Acidosis.***", "page": 6},
+      {"id": "haq-55", "chapter": "NEPHROLOGY & UROLOGY", "subsection": "Paper 1", "tier": "SAQ", "qNum": "4", "text": "PolyCystic Kidney Disease(PCKD) - genetics, clinical features, and complications.", "page": 6},
+      {"id": "haq-56", "chapter": "NEPHROLOGY & UROLOGY", "subsection": "Paper 1", "tier": "SAQ", "qNum": "5", "text": "Add a note on Urinary Tract Infections In Males.**** - Mention some recent drugs used in the treatment of UTIs.", "page": 6},
+      {"id": "haq-57", "chapter": "NEPHROLOGY & UROLOGY", "subsection": "Paper 1", "tier": "SAQ", "qNum": "6", "text": "Acute pyelonephritis*** - Aetiology, C/F, investigations, diagnosis and management.", "page": 6},
+      {"id": "haq-58", "chapter": "NEPHROLOGY & UROLOGY", "subsection": "Paper 1", "tier": "SAQ", "qNum": "7", "text": "Lupus Nephritis****.", "page": 6},
+      {"id": "haq-59", "chapter": "NEPHROLOGY & UROLOGY", "subsection": "Paper 1", "tier": "SAQ", "qNum": "8", "text": "Write short note on Renal Replacement Therapy****.", "page": 6},
+      {"id": "haq-60", "chapter": "NEPHROLOGY & UROLOGY", "subsection": "Paper 1", "tier": "SAQ", "qNum": "9", "text": "Hemodialysis***** – types, indications, and complications.", "page": 6},
+      {"id": "haq-61", "chapter": "NEPHROLOGY & UROLOGY", "subsection": "Paper 1", "tier": "SAQ", "qNum": "10", "text": "Peritoneal dialysis – 3 marks.", "page": 6},
+      {"id": "haq-62", "chapter": "NEPHROLOGY & UROLOGY", "subsection": "Paper 1", "tier": "SAQ", "qNum": "11", "text": "Add a note on renal transplantation****.", "page": 6},
+      {"id": "haq-63", "chapter": "NEPHROLOGY & UROLOGY", "subsection": "Paper 1", "tier": "SAQ", "qNum": "12", "text": "Renal biopsy – indications, C/I, complications.", "page": 6},
+      {"id": "haq-64", "chapter": "NEPHROLOGY & UROLOGY", "subsection": "Paper 1", "tier": "SAQ", "qNum": "13", "text": "Name 6 nephrotoxic drugs.", "page": 6},
+      {"id": "haq-65", "chapter": "NEPHROLOGY & UROLOGY", "subsection": "Paper 1", "tier": "SAQ", "qNum": "14", "text": "Add a note on Renal Hypertension.", "page": 6},
+      {"id": "haq-66", "chapter": "NEPHROLOGY & UROLOGY", "subsection": "Paper 1", "tier": "SAQ", "qNum": "15", "text": "Significant bacteriuria.*** - 3 marks", "page": 6},
+      {"id": "haq-67", "chapter": "NEPHROLOGY & UROLOGY", "subsection": "Paper 1", "tier": "SAQ", "qNum": "16", "text": "Drug induced nephropathy.*** - 3 marks", "page": 6},
+      {"id": "haq-68", "chapter": "GASTROENTEROLOGY", "subsection": "Paper 1", "tier": "LAQ", "qNum": "1", "text": "Describe Acid Peptic Disease*** under the following headings: A) Etiopathogenesis B) Clinical features C) Investigations D) Treatment.", "page": 7},
+      {"id": "haq-69", "chapter": "GASTROENTEROLOGY", "subsection": "Paper 1", "tier": "SAQ", "qNum": "1", "text": "Upper GI bleed/ Hematemesis**** - causes, investigations & management", "page": 7},
+      {"id": "haq-70", "chapter": "GASTROENTEROLOGY", "subsection": "Paper 1", "tier": "SAQ", "qNum": "2", "text": "Upper GI bleed vs lower GI bleed. - 3 marks", "page": 7},
+      {"id": "haq-71", "chapter": "GASTROENTEROLOGY", "subsection": "Paper 1", "tier": "SAQ", "qNum": "3", "text": "A) Approach to diarrhea. B) Acute And Chronic Diarrhea - infectious & non-infectious causes. C) Traveler's Diarrhoea.****", "page": 7},
+      {"id": "haq-72", "chapter": "GASTROENTEROLOGY", "subsection": "Paper 1", "tier": "SAQ", "qNum": "4", "text": "Gastro Esophageal Reflux Disease(GERD)/ reflux esophagitis - Etiopathogenesis, C/F, complications, and management.", "page": 7},
+      {"id": "haq-73", "chapter": "GASTROENTEROLOGY", "subsection": "Paper 1", "tier": "SAQ", "qNum": "5", "text": "Barrett esophagus. - 3 Marks", "page": 7},
+      {"id": "haq-74", "chapter": "GASTROENTEROLOGY", "subsection": "Paper 1", "tier": "SAQ", "qNum": "6", "text": "Describe the pathogenesis, investigation and management of H. pylori infection**** (- rapid urease test*** - 3 Marks, Triple therapy***, Name 4-6 PPIs with dosages - 3 Marks)", "page": 7},
+      {"id": "haq-75", "chapter": "GASTROENTEROLOGY", "subsection": "Paper 1", "tier": "SAQ", "qNum": "7", "text": "A) Malabsorption syndrome. B) Add a note on steatorrhea. [3+3]", "page": 7},
+      {"id": "haq-76", "chapter": "GASTROENTEROLOGY", "subsection": "Paper 1", "tier": "SAQ", "qNum": "8", "text": "Write short note on celiac disease.", "page": 7},
+      {"id": "haq-77", "chapter": "GASTROENTEROLOGY", "subsection": "Paper 1", "tier": "SAQ", "qNum": "9", "text": "Write short note on tropical sprue.", "page": 7},
+      {"id": "haq-78", "chapter": "GASTROENTEROLOGY", "subsection": "Paper 1", "tier": "SAQ", "qNum": "10", "text": "Add a note on Whipples disease and its clinical features.", "page": 7},
+      {"id": "haq-79", "chapter": "GASTROENTEROLOGY", "subsection": "Paper 1", "tier": "SAQ", "qNum": "11", "text": "Irritable bowel syndrome*** - Etiopathogenesis, clinical features and management", "page": 7},
+      {"id": "haq-80", "chapter": "GASTROENTEROLOGY", "subsection": "Paper 1", "tier": "SAQ", "qNum": "12", "text": "Inflammatory bowel diseases (ulcerative colitis/crohn's disease) - Etiopathogenesis, clinical features, investigations, and management.", "page": 8},
+      {"id": "haq-81", "chapter": "GASTROENTEROLOGY", "subsection": "Paper 1", "tier": "SAQ", "qNum": "13", "text": "Prokinetic drugs and probiotics - 3 marks.", "page": 8},
+      {"id": "haq-82", "chapter": "GASTROENTEROLOGY", "subsection": "Paper 1", "tier": "SAQ", "qNum": "14", "text": "Acute pancreatitis*** - etiology, c/f, investigations, complications, treatment.", "page": 8},
+      {"id": "haq-83", "chapter": "GASTROENTEROLOGY", "subsection": "Paper 1", "tier": "SAQ", "qNum": "15", "text": "Peutz-jeghers syndrome - 3 Marks.", "page": 8},
+      {"id": "haq-84", "chapter": "GASTROENTEROLOGY", "subsection": "Paper 1", "tier": "SAQ", "qNum": "16", "text": "Protein losing enteropathy. - 3 Marks.", "page": 8},
+      {"id": "haq-85", "chapter": "GASTROENTEROLOGY", "subsection": "Paper 1", "tier": "SAQ", "qNum": "17", "text": "A. Indications for colonoscopy. B. Upper GI endoscopy - indications, contraindications, complications.", "page": 8},
+      {"id": "haq-86", "chapter": "GASTROENTEROLOGY", "subsection": "Paper 1", "tier": "SAQ", "qNum": "18", "text": "A) Chronic diarrhea causes B) Occult blood stool causes C) Causes of weight loss", "page": 8},
+      {"id": "haq-87", "chapter": "GASTROENTEROLOGY", "subsection": "Paper 1", "tier": "SAQ", "qNum": "19", "text": "A) Plummer Vincent syndrome. B) Dumping syndrome", "page": 8},
+      {"id": "haq-88", "chapter": "GASTROENTEROLOGY", "subsection": "Paper 1", "tier": "SAQ", "qNum": "20", "text": "Zollinger Allison syndrome**** - Etiology, clinical features, and treatment", "page": 8},
+      {"id": "haq-89", "chapter": "GASTROENTEROLOGY", "subsection": "Paper 1", "tier": "SAQ", "qNum": "21", "text": "Hirschsprung disease.", "page": 8},
+      {"id": "haq-90", "chapter": "HEPATOLOGY", "subsection": "Paper 1", "tier": "LAQ", "qNum": "1", "text": "Describe Cirrhosis of liver*** (alcoholic) under the following headings: A) Define B) Etiopathogenesis C) Clinical Features D) Diagnosis & Treatment", "page": 9},
+      {"id": "haq-91", "chapter": "HEPATOLOGY", "subsection": "Paper 1", "tier": "LAQ", "qNum": "2", "text": "Describe portal hypertension*** under the following headings: A) Classify B) Pathogenesis C) Clinical Features D) Diagnosis & Treatment", "page": 9},
+      {"id": "haq-92", "chapter": "HEPATOLOGY", "subsection": "Paper 1", "tier": "LAQ", "qNum": "3", "text": "Acute viral hepatitis (hepA / hepB / hepE)******* - Etiology, Mode Of Transmission, Clinical Features, Lab Diagnosis & Management.", "page": 9},
+      {"id": "haq-93", "chapter": "HEPATOLOGY", "subsection": "Paper 1", "tier": "SAQ", "qNum": "1", "text": "Interpretation of liver function tests (Mention four LFTs - 3 marks***)", "page": 9},
+      {"id": "haq-94", "chapter": "HEPATOLOGY", "subsection": "Paper 1", "tier": "SAQ", "qNum": "2", "text": "Liver biopsy - indications, contraindications, complications", "page": 9},
+      {"id": "haq-95", "chapter": "HEPATOLOGY", "subsection": "Paper 1", "tier": "SAQ", "qNum": "3", "text": "Gilbert syndrome - 3 Marks", "page": 9},
+      {"id": "haq-96", "chapter": "HEPATOLOGY", "subsection": "Paper 1", "tier": "SAQ", "qNum": "4", "text": "Write short note on Hepatitis-C and its extra hepatic complications****.", "page": 9},
+      {"id": "haq-97", "chapter": "HEPATOLOGY", "subsection": "Paper 1", "tier": "SAQ", "qNum": "5", "text": "HBsAg / Australia antigen - 3 Marks", "page": 9},
+      {"id": "haq-98", "chapter": "HEPATOLOGY", "subsection": "Paper 1", "tier": "SAQ", "qNum": "6", "text": "Chronic hepatitis (or) Hep-B infection**** - Pathogenesis, Clinical Features, Complications And Management.", "page": 9},
+      {"id": "haq-99", "chapter": "HEPATOLOGY", "subsection": "Paper 1", "tier": "SAQ", "qNum": "7", "text": "Auto Immune Hepatitis*** - clinical features, and treatment", "page": 9},
+      {"id": "haq-100", "chapter": "HEPATOLOGY", "subsection": "Paper 1", "tier": "SAQ", "qNum": "8", "text": "Hepatic encephalopathy*** - Etiopathogenesis, clinical features, investigations, complications & management", "page": 10},
+      {"id": "haq-101", "chapter": "HEPATOLOGY", "subsection": "Paper 1", "tier": "SAQ", "qNum": "9", "text": "Signs of liver cell failure** - 3 Marks", "page": 10},
+      {"id": "haq-102", "chapter": "HEPATOLOGY", "subsection": "Paper 1", "tier": "SAQ", "qNum": "10", "text": "Causes of fatty liver** - 3 Marks", "page": 10},
+      {"id": "haq-103", "chapter": "HEPATOLOGY", "subsection": "Paper 1", "tier": "SAQ", "qNum": "11", "text": "Child-Pugh score - 3 Marks", "page": 10},
+      {"id": "haq-104", "chapter": "HEPATOLOGY", "subsection": "Paper 1", "tier": "SAQ", "qNum": "12", "text": "Diagnosis and management of Acute Variceal Bleeding***", "page": 10},
+      {"id": "haq-105", "chapter": "HEPATOLOGY", "subsection": "Paper 1", "tier": "SAQ", "qNum": "13", "text": "Ascites*** - Pathophysiology, clinical features, complications and management", "page": 10},
+      {"id": "haq-106", "chapter": "HEPATOLOGY", "subsection": "Paper 1", "tier": "SAQ", "qNum": "14", "text": "Spontaneous bacterial peritonitis*** - pathophysiology, clinical features, diagnosis and management [6/3 Marks]", "page": 10},
+      {"id": "haq-107", "chapter": "HEPATOLOGY", "subsection": "Paper 1", "tier": "SAQ", "qNum": "15", "text": "Meigs syndrome - 3 marks", "page": 10},
+      {"id": "haq-108", "chapter": "HEPATOLOGY", "subsection": "Paper 1", "tier": "SAQ", "qNum": "16", "text": "Drug induced liver injury(DILI) or drug hepatotoxicity. - 3 Marks", "page": 10},
+      {"id": "haq-109", "chapter": "HEPATOLOGY", "subsection": "Paper 1", "tier": "SAQ", "qNum": "17", "text": "Budd-chiari syndrome*** - (3 marks)", "page": 10},
+      {"id": "haq-110", "chapter": "HEPATOLOGY", "subsection": "Paper 1", "tier": "SAQ", "qNum": "18", "text": "Add a note on Liver Transplantation*** - indications, contraindications & complications", "page": 10},
+      {"id": "haq-111", "chapter": "HEPATOLOGY", "subsection": "Paper 1", "tier": "SAQ", "qNum": "19", "text": "Write short note on Amoebic Liver Abscess.", "page": 10},
+      {"id": "haq-112", "chapter": "HEPATOLOGY", "subsection": "Paper 1", "tier": "SAQ", "qNum": "20", "text": "Wilson's disease (Kayser-fleischer ring)", "page": 10},
+      {"id": "haq-113", "chapter": "HEPATOLOGY", "subsection": "Paper 1", "tier": "SAQ", "qNum": "21", "text": "Hypersplenism causes*** - laboratory features, and treatment 3/6m", "page": 10},
+      {"id": "haq-114", "chapter": "ENDOCRINOLOGY", "subsection": "Paper 1", "tier": "LAQ", "qNum": "1", "text": "Thyrotoxicosis/grave's disease – etiopathogenesis, clinical features, investigations, complications, and management", "page": 11},
+      {"id": "haq-115", "chapter": "ENDOCRINOLOGY", "subsection": "Paper 1", "tier": "LAQ", "qNum": "2", "text": "Classify hypothyroidism. 1° Hypothyroidism – Etiology, C/F, diagnosis and management", "page": 11},
+      {"id": "haq-116", "chapter": "ENDOCRINOLOGY", "subsection": "Paper 1", "tier": "SAQ & VSAQ", "qNum": "1", "text": "Growth Hormone Therapy – Indications & S/E", "page": 11},
+      {"id": "haq-117", "chapter": "ENDOCRINOLOGY", "subsection": "Paper 1", "tier": "SAQ & VSAQ", "qNum": "2", "text": "Acromegaly – Etiology, C/F, Clinical Signs*** Investigation And Treatment.", "page": 11},
+      {"id": "haq-118", "chapter": "ENDOCRINOLOGY", "subsection": "Paper 1", "tier": "SAQ & VSAQ", "qNum": "3", "text": "Write short note on Diabetes Insipidus (DI).", "page": 11},
+      {"id": "haq-119", "chapter": "ENDOCRINOLOGY", "subsection": "Paper 1", "tier": "SAQ & VSAQ", "qNum": "4", "text": "Interpretation of Thyroid Function Test**** (TFTs)", "page": 11},
+      {"id": "haq-120", "chapter": "ENDOCRINOLOGY", "subsection": "Paper 1", "tier": "SAQ & VSAQ", "qNum": "5", "text": "Add a note on thyrotoxic crisis (thyroid storm).****", "page": 11},
+      {"id": "haq-121", "chapter": "ENDOCRINOLOGY", "subsection": "Paper 1", "tier": "SAQ & VSAQ", "qNum": "6", "text": "Adverse reactions of thyroxine – 3M", "page": 11},
+      {"id": "haq-122", "chapter": "ENDOCRINOLOGY", "subsection": "Paper 1", "tier": "SAQ & VSAQ", "qNum": "7", "text": "Myxedema Coma**** - clinical features and management", "page": 11},
+      {"id": "haq-123", "chapter": "ENDOCRINOLOGY", "subsection": "Paper 1", "tier": "SAQ & VSAQ", "qNum": "8", "text": "Write short note on Hashimoto’s thyroiditis.***", "page": 11},
+      {"id": "haq-124", "chapter": "ENDOCRINOLOGY", "subsection": "Paper 1", "tier": "SAQ & VSAQ", "qNum": "9", "text": "Add a note on management of hypercalcemia.", "page": 11},
+      {"id": "haq-125", "chapter": "ENDOCRINOLOGY", "subsection": "Paper 1", "tier": "SAQ & VSAQ", "qNum": "10", "text": "TETANY**** – causes, C/F, diagnosis and management. (Trousseau’s sign***)", "page": 11},
+      {"id": "haq-126", "chapter": "ENDOCRINOLOGY", "subsection": "Paper 1", "tier": "SAQ & VSAQ", "qNum": "11", "text": "Cushing’s syndrome*** - ETIOLOGY, C/F, investigations and management.", "page": 11},
+      {"id": "haq-127", "chapter": "ENDOCRINOLOGY", "subsection": "Paper 1", "tier": "SAQ & VSAQ", "qNum": "12", "text": "A) Nelson’s syndrome B) Hyperaldosteronism/conn’s syndrome. (3+3)", "page": 11},
+      {"id": "haq-128", "chapter": "ENDOCRINOLOGY", "subsection": "Paper 1", "tier": "SAQ & VSAQ", "qNum": "13", "text": "ADDISON’s disease**** – etiology, C/F, investigations and treatment. Write short note on addisonian crisis.", "page": 11},
+      {"id": "haq-129", "chapter": "ENDOCRINOLOGY", "subsection": "Paper 1", "tier": "SAQ & VSAQ", "qNum": "14", "text": "Pheochromocytoma*** – C/F, screening, diagnosis and treatment", "page": 11},
+      {"id": "haq-130", "chapter": "ENDOCRINOLOGY", "subsection": "Paper 1", "tier": "SAQ & VSAQ", "qNum": "15", "text": "Steroid therapy*** – indications, S/E, complications.", "page": 11},
+      {"id": "haq-131", "chapter": "ENDOCRINOLOGY", "subsection": "Paper 1", "tier": "VSAQ", "qNum": "1", "text": "Causes of: A) Gynecomastia B) Hirsutism C) Hypercalcemia D) Hypocalcemia", "page": 12},
+      {"id": "haq-132", "chapter": "ENDOCRINOLOGY", "subsection": "Paper 1", "tier": "VSAQ", "qNum": "2", "text": "Prolactinoma.", "page": 12},
+      {"id": "haq-133", "chapter": "ENDOCRINOLOGY", "subsection": "Paper 1", "tier": "VSAQ", "qNum": "3", "text": "Secondary hyperparathyroidism.", "page": 12},
+      {"id": "haq-134", "chapter": "ENDOCRINOLOGY", "subsection": "Paper 1", "tier": "VSAQ", "qNum": "4", "text": "SIADH (syndrome of inappropriate ADH secretion).", "page": 12},
+      {"id": "haq-135", "chapter": "ENDOCRINOLOGY", "subsection": "Paper 1", "tier": "VSAQ", "qNum": "5", "text": "C/F of: A) Acromegaly B) Addison's disease C) Myxoedema D) Hyperparathyroidism", "page": 12},
+      {"id": "haq-136", "chapter": "ENDOCRINOLOGY", "subsection": "Paper 1", "tier": "VSAQ", "qNum": "6", "text": "Write about TSH (thyroid stimulating hormone).", "page": 12},
+      {"id": "haq-137", "chapter": "DIABETES MELLITUS", "subsection": "Paper 1", "tier": "LAQ", "qNum": "1", "text": "Describe DIABETES MELLITUS**** under the following headings: A) Definition And Classification B) Etiology And Pathogenesis C) Clinical Features D) Complications And Management Of Type 2 DM", "page": 13},
+      {"id": "haq-138", "chapter": "DIABETES MELLITUS", "subsection": "Paper 1", "tier": "LAQ", "qNum": "2", "text": "Describe The precipitating causes, pathophysiology, C/F, diagnosis and management of Diabetic Keto Acidosis (DKA)****.", "page": 13},
+      {"id": "haq-139", "chapter": "DIABETES MELLITUS", "subsection": "Paper 1", "tier": "SAQ & VSAQ", "qNum": "1", "text": "Write about insulin resistance condition / metabolic syndrome / Syndrome X****.", "page": 13},
+      {"id": "haq-140", "chapter": "DIABETES MELLITUS", "subsection": "Paper 1", "tier": "SAQ & VSAQ", "qNum": "2", "text": "A) HbA1c and its significance, B) Oral glucose tolerance test (OGTT).", "page": 13},
+      {"id": "haq-141", "chapter": "DIABETES MELLITUS", "subsection": "Paper 1", "tier": "SAQ & VSAQ", "qNum": "3", "text": "Diabetic diet – 3M.", "page": 13},
+      {"id": "haq-142", "chapter": "DIABETES MELLITUS", "subsection": "Paper 1", "tier": "SAQ & VSAQ", "qNum": "4", "text": "Oral hypoglycemic agents [OHA]**** - 6 Marks (Biguanides***, DPP-4 inhibitors examples) - 3m", "page": 13},
+      {"id": "haq-143", "chapter": "DIABETES MELLITUS", "subsection": "Paper 1", "tier": "SAQ & VSAQ", "qNum": "5", "text": "A) Insulin – types, indications, adverse effect B) Add a note on newer insulins.", "page": 13},
+      {"id": "haq-144", "chapter": "DIABETES MELLITUS", "subsection": "Paper 1", "tier": "SAQ & VSAQ", "qNum": "6", "text": "Add a note on NON-KETOTIC HYPEROSMOLAR DIABETIC STATE***", "page": 13},
+      {"id": "haq-145", "chapter": "DIABETES MELLITUS", "subsection": "Paper 1", "tier": "SAQ & VSAQ", "qNum": "7", "text": "Hypoglycemia**** – causes, treatment approach", "page": 13},
+      {"id": "haq-146", "chapter": "DIABETES MELLITUS", "subsection": "Paper 1", "tier": "SAQ & VSAQ", "qNum": "8", "text": "Add a note on Diabetic Coma", "page": 13},
+      {"id": "haq-147", "chapter": "DIABETES MELLITUS", "subsection": "Paper 1", "tier": "SAQ & VSAQ", "qNum": "9", "text": "Write about the complications of diabetes [nephropathy, neuropathy***, retinopathy]", "page": 13},
+      {"id": "haq-148", "chapter": "DIABETES MELLITUS", "subsection": "Paper 1 • Extra Edge", "tier": "Extra Edge", "qNum": "1", "text": "Somogyi and Dawn phenomena", "page": 13},
+      {"id": "haq-149", "chapter": "DIABETES MELLITUS", "subsection": "Paper 1 • Extra Edge", "tier": "Extra Edge", "qNum": "2", "text": "LADA and MODY (Not Modi ji)", "page": 13},
+      {"id": "haq-150", "chapter": "FLUID & ELECTROLYTE DISTURBANCE", "subsection": "Paper 1 • (Remember normal levels of Na+, K+, Ca+2, Mg+2)", "tier": "SAQ", "qNum": "1", "text": "Hypovolemia and Dehydration", "page": 14},
+      {"id": "haq-151", "chapter": "FLUID & ELECTROLYTE DISTURBANCE", "subsection": "Paper 1 • (Remember normal levels of Na+, K+, Ca+2, Mg+2)", "tier": "SAQ", "qNum": "2", "text": "Hyponatremia**** – causes, clinical features, diagnosis and treatment", "page": 14},
+      {"id": "haq-152", "chapter": "FLUID & ELECTROLYTE DISTURBANCE", "subsection": "Paper 1 • (Remember normal levels of Na+, K+, Ca+2, Mg+2)", "tier": "SAQ", "qNum": "3", "text": "SIADH – 3 Marks", "page": 14},
+      {"id": "haq-153", "chapter": "FLUID & ELECTROLYTE DISTURBANCE", "subsection": "Paper 1 • (Remember normal levels of Na+, K+, Ca+2, Mg+2)", "tier": "SAQ", "qNum": "4", "text": "Hypernatremia – causes, clinical features, approach to the diagnosis and management", "page": 14},
+      {"id": "haq-154", "chapter": "FLUID & ELECTROLYTE DISTURBANCE", "subsection": "Paper 1 • (Remember normal levels of Na+, K+, Ca+2, Mg+2)", "tier": "SAQ", "qNum": "5", "text": "Hypokalemia*** – causes, C/F, approach to the diagnosis (ECG****) & management", "page": 14},
+      {"id": "haq-155", "chapter": "FLUID & ELECTROLYTE DISTURBANCE", "subsection": "Paper 1 • (Remember normal levels of Na+, K+, Ca+2, Mg+2)", "tier": "SAQ", "qNum": "6", "text": "Hyperkalemia**** – causes, clinical features, approach to the diagnosis and management + ECG changes in hyperkalemia", "page": 14},
+      {"id": "haq-156", "chapter": "FLUID & ELECTROLYTE DISTURBANCE", "subsection": "Paper 1 • (Remember normal levels of Na+, K+, Ca+2, Mg+2)", "tier": "SAQ", "qNum": "7", "text": "Anion gap – define, causes – 3M", "page": 14},
+      {"id": "haq-157", "chapter": "FLUID & ELECTROLYTE DISTURBANCE", "subsection": "Paper 1 • (Remember normal levels of Na+, K+, Ca+2, Mg+2)", "tier": "SAQ", "qNum": "8", "text": "Metabolic acidosis**** - causes, clinical features and management", "page": 14},
+      {"id": "haq-158", "chapter": "FLUID & ELECTROLYTE DISTURBANCE", "subsection": "Paper 1 • (Remember normal levels of Na+, K+, Ca+2, Mg+2)", "tier": "SAQ", "qNum": "9", "text": "Metabolic Alkalosis**** – causes, clinical features, and management.", "page": 14},
+      {"id": "haq-159", "chapter": "FLUID & ELECTROLYTE DISTURBANCE", "subsection": "Paper 1 • (Remember normal levels of Na+, K+, Ca+2, Mg+2)", "tier": "SAQ", "qNum": "10", "text": "Add a note on Hypercalcemia and its treatment.", "page": 14},
+      {"id": "haq-160", "chapter": "FLUID & ELECTROLYTE DISTURBANCE", "subsection": "Paper 1 • (Remember normal levels of Na+, K+, Ca+2, Mg+2)", "tier": "SAQ", "qNum": "11", "text": "Hypocalcemia – 3M", "page": 14},
+      {"id": "haq-161", "chapter": "FUNDAMENTALS OF MEDICINE", "subsection": "Paper 1 • Clinical Genetics", "tier": "SAQ & VSAQ", "qNum": "1", "text": "Polymerase chain reaction (PCR)***", "page": 15},
+      {"id": "haq-162", "chapter": "FUNDAMENTALS OF MEDICINE", "subsection": "Paper 1 • Clinical Genetics", "tier": "SAQ & VSAQ", "qNum": "2", "text": "Human Genome Project", "page": 15},
+      {"id": "haq-163", "chapter": "FUNDAMENTALS OF MEDICINE", "subsection": "Paper 1 • Clinical Genetics", "tier": "SAQ & VSAQ", "qNum": "3", "text": "Mention few autosomal recessive disorders", "page": 15},
+      {"id": "haq-164", "chapter": "FUNDAMENTALS OF MEDICINE", "subsection": "Paper 1 • Clinical Genetics", "tier": "SAQ & VSAQ", "qNum": "4", "text": "A) X-linked inheritance B) Y-linked inheritance", "page": 15},
+      {"id": "haq-165", "chapter": "FUNDAMENTALS OF MEDICINE", "subsection": "Paper 1 • Clinical Genetics", "tier": "SAQ & VSAQ", "qNum": "5", "text": "Turners syndrome", "page": 15},
+      {"id": "haq-166", "chapter": "FUNDAMENTALS OF MEDICINE", "subsection": "Paper 1 • Clinical Genetics", "tier": "SAQ & VSAQ", "qNum": "6", "text": "Down syndrome****", "page": 15},
+      {"id": "haq-167", "chapter": "FUNDAMENTALS OF MEDICINE", "subsection": "Paper 1 • Clinical Genetics", "tier": "SAQ & VSAQ", "qNum": "7", "text": "Genetic counseling", "page": 15},
+      {"id": "haq-168", "chapter": "FUNDAMENTALS OF MEDICINE", "subsection": "Paper 1 • Clinical Genetics", "tier": "SAQ & VSAQ", "qNum": "8", "text": "Gene therapy*** – applications", "page": 15},
+      {"id": "haq-169", "chapter": "FUNDAMENTALS OF MEDICINE", "subsection": "Paper 1 • Clinical Immunology", "tier": "SAQ & VSAQ", "qNum": "1", "text": "Human leukocyte antigen (HLA) typing and diseases associated with it.", "page": 15},
+      {"id": "haq-170", "chapter": "FUNDAMENTALS OF MEDICINE", "subsection": "Paper 1 • Clinical Immunology", "tier": "SAQ & VSAQ", "qNum": "2", "text": "Write short note on CYTOKINES****.", "page": 15},
+      {"id": "haq-171", "chapter": "FUNDAMENTALS OF MEDICINE", "subsection": "Paper 1 • Clinical Immunology", "tier": "SAQ & VSAQ", "qNum": "3", "text": "Hypersensitivity reactions – Type I, II, III, IV", "page": 15},
+      {"id": "haq-172", "chapter": "FUNDAMENTALS OF MEDICINE", "subsection": "Paper 1 • Clinical Immunology", "tier": "SAQ & VSAQ", "qNum": "4", "text": "Anaphylaxis**** - Causes, clinical features, and management.", "page": 15},
+      {"id": "haq-173", "chapter": "FUNDAMENTALS OF MEDICINE", "subsection": "Paper 1 • Clinical Immunology", "tier": "SAQ & VSAQ", "qNum": "5", "text": "Universal immunization schedule.", "page": 15},
+      {"id": "haq-174", "chapter": "FUNDAMENTALS OF MEDICINE", "subsection": "Paper 1 • Clinical Immunology", "tier": "SAQ & VSAQ", "qNum": "6", "text": "GAD Antibodies.", "page": 15},
+      {"id": "haq-175", "chapter": "FUNDAMENTALS OF MEDICINE", "subsection": "Paper 1 • Clinical Immunology", "tier": "SAQ & VSAQ", "qNum": "7", "text": "Monoclonal antibodies", "page": 15},
+      {"id": "haq-176", "chapter": "FUNDAMENTALS OF MEDICINE", "subsection": "Paper 1 • Clinical Immunology", "tier": "SAQ & VSAQ", "qNum": "8", "text": "Elevated Erythrocyte sedimentation rate(ESR) - three diseases", "page": 15},
+      {"id": "haq-177", "chapter": "FUNDAMENTALS OF MEDICINE", "subsection": "Paper 1 • Clinical Oncology", "tier": "SAQ & VSAQ", "qNum": "1", "text": "Tumor markers**** - (6/3 Marks)", "page": 16},
+      {"id": "haq-178", "chapter": "FUNDAMENTALS OF MEDICINE", "subsection": "Paper 1 • Clinical Oncology", "tier": "SAQ & VSAQ", "qNum": "2", "text": "Acute tumor lysis syndrome - 3 Marks", "page": 16},
+      {"id": "haq-179", "chapter": "FUNDAMENTALS OF MEDICINE", "subsection": "Paper 1 • Clinical Oncology", "tier": "SAQ & VSAQ", "qNum": "3", "text": "Adverse Effects of chemotherapy in malignancy.", "page": 16},
+      {"id": "haq-180", "chapter": "FUNDAMENTALS OF MEDICINE", "subsection": "Paper 1 • Clinical Oncology", "tier": "SAQ & VSAQ", "qNum": "4", "text": "Brachytherapy", "page": 16},
+      {"id": "haq-181", "chapter": "FUNDAMENTALS OF MEDICINE", "subsection": "Paper 1 • Clinical Oncology", "tier": "SAQ & VSAQ", "qNum": "5", "text": "Mention four immunosuppressive drugs", "page": 16},
+      {"id": "haq-182", "chapter": "FUNDAMENTALS OF MEDICINE", "subsection": "Paper 1 • Clinical Oncology", "tier": "SAQ & VSAQ", "qNum": "6", "text": "Classify anti-cancer drugs", "page": 16},
+      {"id": "haq-183", "chapter": "FUNDAMENTALS OF MEDICINE", "subsection": "Paper 1 • Clinical Oncology", "tier": "SAQ & VSAQ", "qNum": "7", "text": "Carcino embryonic antigen (CEA)", "page": 16},
+      {"id": "haq-184", "chapter": "FUNDAMENTALS OF MEDICINE", "subsection": "Paper 1 • Clinical Oncology", "tier": "SAQ & VSAQ", "qNum": "8", "text": "Alpha feto protein.", "page": 16},
+      {"id": "haq-185", "chapter": "FUNDAMENTALS OF MEDICINE", "subsection": "Paper 1 • Environmental Medicine", "tier": "SAQ & VSAQ", "qNum": "1", "text": "A) Heat stress B) Heat exhaustion C) Heat stroke******", "page": 16},
+      {"id": "haq-186", "chapter": "FUNDAMENTALS OF MEDICINE", "subsection": "Paper 1 • Environmental Medicine", "tier": "SAQ & VSAQ", "qNum": "2", "text": "Hypothermia - causes and Management", "page": 16},
+      {"id": "haq-187", "chapter": "FUNDAMENTALS OF MEDICINE", "subsection": "Paper 1 • Environmental Medicine", "tier": "SAQ & VSAQ", "qNum": "3", "text": "Frostbite - 3 Marks", "page": 16},
+      {"id": "haq-188", "chapter": "INFECTIOUS DISEASES", "subsection": "Paper 2", "tier": "LAQ", "qNum": "1", "text": "Enteric fever - Etiology, pathogenesis, C/F, complications and management of typhoid [Widal Test - 3 Marks] [15/6 Marks]", "page": 18},
+      {"id": "haq-189", "chapter": "INFECTIOUS DISEASES", "subsection": "Paper 2", "tier": "SAQ & VSAQ", "qNum": "1", "text": "Diphtheria*** – Clinical Manifestations, Complications, Diagnosis, And Management", "page": 18},
+      {"id": "haq-190", "chapter": "INFECTIOUS DISEASES", "subsection": "Paper 2", "tier": "SAQ & VSAQ", "qNum": "2", "text": "Tetanus*** – MOI, C/F, investigations and treatment", "page": 18},
+      {"id": "haq-191", "chapter": "INFECTIOUS DISEASES", "subsection": "Paper 2", "tier": "SAQ & VSAQ", "qNum": "3", "text": "Write short note on Botulism*** (clinical uses of botulinum toxin – 3M)", "page": 18},
+      {"id": "haq-192", "chapter": "INFECTIOUS DISEASES", "subsection": "Paper 2", "tier": "SAQ & VSAQ", "qNum": "4", "text": "Whooping cough/pertussis.***", "page": 18},
+      {"id": "haq-193", "chapter": "INFECTIOUS DISEASES", "subsection": "Paper 2", "tier": "SAQ & VSAQ", "qNum": "5", "text": "Food poisoning**** – agents, C/F and management", "page": 18},
+      {"id": "haq-194", "chapter": "INFECTIOUS DISEASES", "subsection": "Paper 2", "tier": "SAQ & VSAQ", "qNum": "6", "text": "Short note on bacillary dysentery [shigellosis]", "page": 18},
+      {"id": "haq-195", "chapter": "INFECTIOUS DISEASES", "subsection": "Paper 2", "tier": "SAQ & VSAQ", "qNum": "7", "text": "Differences between amoebic dysentery and bacillary dysentery.***", "page": 18},
+      {"id": "haq-196", "chapter": "INFECTIOUS DISEASES", "subsection": "Paper 2", "tier": "SAQ & VSAQ", "qNum": "8", "text": "Cholera**** – MOT, C/F, diagnosis and treatment", "page": 18},
+      {"id": "haq-197", "chapter": "INFECTIOUS DISEASES", "subsection": "Paper 2", "tier": "SAQ & VSAQ", "qNum": "9", "text": "Leptospirosis/weil’s disease – Etiology, C/F, complications, investigations, and treatment", "page": 18},
+      {"id": "haq-198", "chapter": "INFECTIOUS DISEASES", "subsection": "Paper 2", "tier": "SAQ & VSAQ", "qNum": "10", "text": "Write short note on Typhus(Rickettsial diseases)", "page": 18},
+      {"id": "haq-199", "chapter": "INFECTIOUS DISEASES", "subsection": "Paper 2", "tier": "SAQ & VSAQ", "qNum": "11", "text": "Measles*** – C/F, complications and management", "page": 18},
+      {"id": "haq-200", "chapter": "INFECTIOUS DISEASES", "subsection": "Paper 2", "tier": "SAQ & VSAQ", "qNum": "12", "text": "Mumps – C/F, complications and management", "page": 18},
+      {"id": "haq-201", "chapter": "INFECTIOUS DISEASES", "subsection": "Paper 2", "tier": "SAQ & VSAQ", "qNum": "13", "text": "Infectious mononucleosis (glandular fever)", "page": 18},
+      {"id": "haq-202", "chapter": "INFECTIOUS DISEASES", "subsection": "Paper 2", "tier": "SAQ & VSAQ", "qNum": "14", "text": "Genital herpes simplex.", "page": 18},
+      {"id": "haq-203", "chapter": "INFECTIOUS DISEASES", "subsection": "Paper 2", "tier": "SAQ & VSAQ", "qNum": "15", "text": "Herpes Zoster****", "page": 18},
+      {"id": "haq-204", "chapter": "INFECTIOUS DISEASES", "subsection": "Paper 2", "tier": "SAQ & VSAQ", "qNum": "16", "text": "Dengue - MOI, classification(DHF****, DSS****), Investigations and treatment", "page": 18},
+      {"id": "haq-205", "chapter": "INFECTIOUS DISEASES", "subsection": "Paper 2", "tier": "SAQ & VSAQ", "qNum": "17", "text": "Yellow fever vaccine. – 3m", "page": 18},
+      {"id": "haq-206", "chapter": "INFECTIOUS DISEASES", "subsection": "Paper 2", "tier": "SAQ & VSAQ", "qNum": "18", "text": "SARS-CoV-2/ COVID-19/coronavirus**** - Transmission, risk factors, C/F, complications, diagnosis and treatment. (15/6 marks.)", "page": 18},
+      {"id": "haq-207", "chapter": "INFECTIOUS DISEASES", "subsection": "Paper 2", "tier": "SAQ & VSAQ", "qNum": "19", "text": "RABIES**** – Etiology, C/F and treatment + post exposure prophylaxis", "page": 19},
+      {"id": "haq-208", "chapter": "INFECTIOUS DISEASES", "subsection": "Paper 2", "tier": "SAQ & VSAQ", "qNum": "20", "text": "Write short note on swine-flu / H1N1", "page": 19},
+      {"id": "haq-209", "chapter": "INFECTIOUS DISEASES", "subsection": "Paper 2", "tier": "SAQ & VSAQ", "qNum": "21", "text": "Malaria: A) C/F and treatment of cerebral malaria B) C/F and treatment of falciparum malaria C) Chemoprophylaxis of malaria + uses of chloroquine*** D) Tropical Splenomegaly Syndrome (TSS)", "page": 19},
+      {"id": "haq-210", "chapter": "INFECTIOUS DISEASES", "subsection": "Paper 2", "tier": "SAQ & VSAQ", "qNum": "22", "text": "Write short note on Kala Azar", "page": 19},
+      {"id": "haq-211", "chapter": "INFECTIOUS DISEASES", "subsection": "Paper 2", "tier": "SAQ & VSAQ", "qNum": "23", "text": "Amphoterecin-B - 3 Marks", "page": 19},
+      {"id": "haq-212", "chapter": "INFECTIOUS DISEASES", "subsection": "Paper 2", "tier": "SAQ & VSAQ", "qNum": "24", "text": "Hook worm disease – etiopathogenesis, C/F and management and prevention", "page": 19},
+      {"id": "haq-213", "chapter": "INFECTIOUS DISEASES", "subsection": "Paper 2", "tier": "SAQ & VSAQ", "qNum": "25", "text": "Treatment of Neurocysticercosis - 3 marks", "page": 19},
+      {"id": "haq-214", "chapter": "INFECTIOUS DISEASES", "subsection": "Paper 2", "tier": "SAQ & VSAQ", "qNum": "26", "text": "Write short note on nosocomial infection****", "page": 19},
+      {"id": "haq-215", "chapter": "INFECTIOUS DISEASES", "subsection": "Paper 2", "tier": "SAQ & VSAQ", "qNum": "27", "text": "Pyrexia of unknown origin (PUO)**** – define, types, investigations, differential diagnosis and clinical approach", "page": 19},
+      {"id": "haq-216", "chapter": "INFECTIOUS DISEASES", "subsection": "Paper 2", "tier": "SAQ & VSAQ", "qNum": "28", "text": "Hyper pyrexia - Causes***", "page": 19},
+      {"id": "haq-217", "chapter": "INFECTIOUS DISEASES", "subsection": "Paper 2", "tier": "SAQ & VSAQ", "qNum": "29", "text": "Giardiasis****", "page": 19},
+      {"id": "haq-218", "chapter": "INFECTIOUS DISEASES", "subsection": "Paper 2", "tier": "SAQ & VSAQ", "qNum": "30", "text": "IRIS (Immune Reconstitution Inflammatory Syndrome).****", "page": 19},
+      {"id": "haq-219", "chapter": "INFECTIOUS DISEASES", "subsection": "Paper 2", "tier": "SAQ & VSAQ", "qNum": "31", "text": "Severe Inflammatory Response syndrome (SIRS)****", "page": 19},
+      {"id": "haq-220", "chapter": "INFECTIOUS DISEASES", "subsection": "Paper 2", "tier": "SAQ & VSAQ", "qNum": "32", "text": "TOXIC SHOCK SYNDROME***", "page": 19},
+      {"id": "haq-221", "chapter": "INFECTIOUS DISEASES", "subsection": "Paper 2", "tier": "SAQ & VSAQ", "qNum": "33", "text": "Klebsiella pneumonia***.", "page": 19},
+      {"id": "haq-222", "chapter": "HIV-AIDS & SEXUALLY TRANSMITTED INFECTIONS (STIs)", "subsection": "Paper 2", "tier": "LAQ", "qNum": "1", "text": "Describe HIV-AIDS***** under the following headings: A) Pathogenesis B) Routes of transmission C) Risk factors & high-risk groups D) Clinical stages, C/F E) Investigation F) Management G) Universal precautions. [15/6/3 Marks]", "page": 20},
+      {"id": "haq-223", "chapter": "HIV-AIDS & SEXUALLY TRANSMITTED INFECTIONS (STIs)", "subsection": "Paper 2", "tier": "SAQ & VSAQ", "qNum": "2", "text": "Opportunistic infections in HIV****", "page": 20},
+      {"id": "haq-224", "chapter": "HIV-AIDS & SEXUALLY TRANSMITTED INFECTIONS (STIs)", "subsection": "Paper 2", "tier": "SAQ & VSAQ", "qNum": "3", "text": "HAART (highly active anti-retroviral therapy)****", "page": 20},
+      {"id": "haq-225", "chapter": "HIV-AIDS & SEXUALLY TRANSMITTED INFECTIONS (STIs)", "subsection": "Paper 2", "tier": "SAQ & VSAQ", "qNum": "4", "text": "Post exposure prophylaxis in HIV***.", "page": 20},
+      {"id": "haq-226", "chapter": "HIV-AIDS & SEXUALLY TRANSMITTED INFECTIONS (STIs)", "subsection": "Paper 2", "tier": "SAQ & VSAQ", "qNum": "5", "text": "Kaposi sarcoma – 3 Marks", "page": 20},
+      {"id": "haq-227", "chapter": "HIV-AIDS & SEXUALLY TRANSMITTED INFECTIONS (STIs)", "subsection": "Paper 2", "tier": "SAQ & VSAQ", "qNum": "6", "text": "Syphilis**** - types, investigations and management", "page": 20},
+      {"id": "haq-228", "chapter": "HIV-AIDS & SEXUALLY TRANSMITTED INFECTIONS (STIs)", "subsection": "Paper 2", "tier": "SAQ & VSAQ", "qNum": "7", "text": "Venereal disease research laboratory (VDRL) test", "page": 20},
+      {"id": "haq-229", "chapter": "HIV-AIDS & SEXUALLY TRANSMITTED INFECTIONS (STIs)", "subsection": "Paper 2", "tier": "SAQ & VSAQ", "qNum": "8", "text": "Lymphogranuloma venerum - management", "page": 20},
+      {"id": "haq-230", "chapter": "HIV-AIDS & SEXUALLY TRANSMITTED INFECTIONS (STIs)", "subsection": "Paper 2", "tier": "SAQ & VSAQ", "qNum": "9", "text": "Chancroid - diagnosis and treatment", "page": 20},
+      {"id": "haq-231", "chapter": "HIV-AIDS & SEXUALLY TRANSMITTED INFECTIONS (STIs)", "subsection": "Paper 2", "tier": "SAQ & VSAQ", "qNum": "10", "text": "Jarisch-Herxheimer reaction***.", "page": 20},
+      {"id": "haq-232", "chapter": "HIV-AIDS & SEXUALLY TRANSMITTED INFECTIONS (STIs)", "subsection": "Paper 2", "tier": "SAQ & VSAQ", "qNum": "11", "text": "Granuloma inguinale - Etiology, genital lesions and treatment", "page": 20},
+      {"id": "haq-233", "chapter": "CARDIOLOGY", "subsection": "Paper 2", "tier": "LAQ", "qNum": "1", "text": "Describe Hypertension*** under the following headings: A) Classification B) Mention the causes of HTN C) Clinical Features D) Baseline Investigations E) Diagnosis & Complications F) Management of essential HTN**", "page": 21},
+      {"id": "haq-234", "chapter": "CARDIOLOGY", "subsection": "Paper 2", "tier": "LAQ", "qNum": "2", "text": "Acute Rheumatic Fever***** under the following headings: A) Define, risk factors B) Etiopathogenesis C) Clinical Features D) Investigations, Diagnosis (Revised Duke & Jones Criteria***) E) Management And Complications", "page": 21},
+      {"id": "haq-235", "chapter": "CARDIOLOGY", "subsection": "Paper 2", "tier": "LAQ", "qNum": "3", "text": "Mitral stenosis under the following headings: A) Etiopathogenesis B) Clinical Features C) Investigations D) Management***", "page": 21},
+      {"id": "haq-236", "chapter": "CARDIOLOGY", "subsection": "Paper 2", "tier": "LAQ", "qNum": "4", "text": "Mitral regurgitation under the following headings: A) Etiopathogenesis B) Clinical Features*** C) Investigations And Complication D) Management", "page": 21},
+      {"id": "haq-237", "chapter": "CARDIOLOGY", "subsection": "Paper 2", "tier": "LAQ", "qNum": "5", "text": "Describe Infective Endocarditis***** under the following headings: A) Etiology And Pathology B) Clinical Features C) Lab Features D) Complications E) Management And Prevention", "page": 22},
+      {"id": "haq-238", "chapter": "CARDIOLOGY", "subsection": "Paper 2", "tier": "LAQ", "qNum": "6", "text": "Define Heart Failure. Etiology, classification, mechanism, C/F, diagnosis, management of congestive cardiac failure******.", "page": 22},
+      {"id": "haq-239", "chapter": "CARDIOLOGY", "subsection": "Paper 2", "tier": "LAQ", "qNum": "7", "text": "Define Acute MI****. Describe the risk factors, mechanism, C/F, investigations, management and complications.", "page": 22},
+      {"id": "haq-240", "chapter": "CARDIOLOGY", "subsection": "Paper 2", "tier": "SAQ", "qNum": "1", "text": "Add a note on jugular venous pulse**** (JVP) & it’s significance", "page": 22},
+      {"id": "haq-241", "chapter": "CARDIOLOGY", "subsection": "Paper 2", "tier": "SAQ", "qNum": "2", "text": "Modifiable and Non-Modifiable risk factors of Coronary Artery Disease***(CAD)", "page": 22},
+      {"id": "haq-242", "chapter": "CARDIOLOGY", "subsection": "Paper 2", "tier": "SAQ", "qNum": "3", "text": "Angina pectoris – etiology, clinical manifestations, investigations, diagnosis, management", "page": 22},
+      {"id": "haq-243", "chapter": "CARDIOLOGY", "subsection": "Paper 2", "tier": "SAQ", "qNum": "4", "text": "Write short note on Prinzmental’s Angina - 3 Marks", "page": 22},
+      {"id": "haq-244", "chapter": "CARDIOLOGY", "subsection": "Paper 2", "tier": "SAQ", "qNum": "5", "text": "Write short note on management of hypertensive emergencies", "page": 22},
+      {"id": "haq-245", "chapter": "CARDIOLOGY", "subsection": "Paper 2", "tier": "SAQ", "qNum": "6", "text": "Syndenham’s chorea - 3 Marks", "page": 22},
+      {"id": "haq-246", "chapter": "CARDIOLOGY", "subsection": "Paper 2", "tier": "SAQ", "qNum": "7", "text": "Revised Duke Jones criteria for diagnosis of ARF****", "page": 22},
+      {"id": "haq-247", "chapter": "CARDIOLOGY", "subsection": "Paper 2", "tier": "SAQ", "qNum": "8", "text": "Austin Flint murmur - 3 Marks", "page": 22},
+      {"id": "haq-248", "chapter": "CARDIOLOGY", "subsection": "Paper 2", "tier": "SAQ", "qNum": "9", "text": "Write short note on Ventricular Ectopics", "page": 22},
+      {"id": "haq-249", "chapter": "CARDIOLOGY", "subsection": "Paper 2", "tier": "SAQ", "qNum": "10", "text": "Atrial fibrillation*** – Etiopathogenesis, C/F, complications, diagnosis & management.", "page": 22},
+      {"id": "haq-250", "chapter": "CARDIOLOGY", "subsection": "Paper 2", "tier": "SAQ", "qNum": "11", "text": "Define Atrial Flutter. Causes, ECG features, and management of atrial flutter.****", "page": 22},
+      {"id": "haq-251", "chapter": "CARDIOLOGY", "subsection": "Paper 2", "tier": "SAQ", "qNum": "12", "text": "Write short note on: A) Wolff-Parkinson-White(WPW) syndrome B) Sick sinus syndrome", "page": 22},
+      {"id": "haq-252", "chapter": "CARDIOLOGY", "subsection": "Paper 2", "tier": "SAQ", "qNum": "13", "text": "Add a note on DC cardioversion", "page": 22},
+      {"id": "haq-253", "chapter": "CARDIOLOGY", "subsection": "Paper 2", "tier": "SAQ", "qNum": "14", "text": "Write short note on type of cardiac pacemakers and its indications**", "page": 22},
+      {"id": "haq-254", "chapter": "CARDIOLOGY", "subsection": "Paper 2", "tier": "SAQ", "qNum": "15", "text": "Anti-arrhythmic drugs - 3 Marks", "page": 23},
+      {"id": "haq-255", "chapter": "CARDIOLOGY", "subsection": "Paper 2", "tier": "SAQ", "qNum": "16", "text": "Define and classify Cardiomyopathy. Add a note on Ischemic Cardiomyopathy.", "page": 23},
+      {"id": "haq-256", "chapter": "CARDIOLOGY", "subsection": "Paper 2", "tier": "SAQ", "qNum": "17", "text": "A. Tetralogy of Fallot B. Coarctation of Aorta C. Eisenmenger’s syndrome D. Patent ductus arteriosus(PDA) & it’s treatment", "page": 23},
+      {"id": "haq-257", "chapter": "CARDIOLOGY", "subsection": "Paper 2", "tier": "SAQ", "qNum": "18", "text": "Etiopathogenesis, Morphology, Diagnosis & Complications Of Pericarditis***", "page": 23},
+      {"id": "haq-258", "chapter": "CARDIOLOGY", "subsection": "Paper 2", "tier": "SAQ", "qNum": "19a", "text": "PANCARDITIS****", "page": 23},
+      {"id": "haq-259", "chapter": "CARDIOLOGY", "subsection": "Paper 2", "tier": "SAQ", "qNum": "19b", "text": "Write short note on C/F & management of cardiac tamponade.", "page": 23},
+      {"id": "haq-260", "chapter": "CARDIOLOGY", "subsection": "Paper 2", "tier": "SAQ", "qNum": "20", "text": "Write short note on pulmonary hypertension****", "page": 23},
+      {"id": "haq-261", "chapter": "CARDIOLOGY", "subsection": "Paper 2", "tier": "SAQ", "qNum": "21", "text": "Causes Of Cardiac Arrest.", "page": 23},
+      {"id": "haq-262", "chapter": "CARDIOLOGY", "subsection": "Paper 2", "tier": "SAQ", "qNum": "22", "text": "Marfan’s syndrome and its clinical features.", "page": 23},
+      {"id": "haq-263", "chapter": "CARDIOLOGY", "subsection": "Paper 2", "tier": "SAQ", "qNum": "23", "text": "Write short note on Raynaud’s phenomena**** and Raynaud’s disease", "page": 23},
+      {"id": "haq-264", "chapter": "CARDIOLOGY", "subsection": "Paper 2", "tier": "SAQ", "qNum": "24", "text": "Manifestations of Digitalis Toxicity**** and its management", "page": 23},
+      {"id": "haq-265", "chapter": "CARDIOLOGY", "subsection": "Paper 2", "tier": "SAQ", "qNum": "25", "text": "Difference between Atrial Flutter And Atrial Fibrillation.", "page": 23},
+      {"id": "haq-266", "chapter": "CARDIOLOGY", "subsection": "Paper 2", "tier": "SAQ", "qNum": "26", "text": "Paroxysmal Supraventricular Tachycardia (PSVT) & IT’S TREATMENT", "page": 23},
+      {"id": "haq-267", "chapter": "CARDIOLOGY", "subsection": "Paper 2", "tier": "VSAQ", "qNum": "27", "text": "Syncope*** - 3 Marks", "page": 23},
+      {"id": "haq-268", "chapter": "CARDIOLOGY", "subsection": "Paper 2", "tier": "VSAQ", "qNum": "28", "text": "Mention some CCBs with doses - 3 Marks", "page": 23},
+      {"id": "haq-269", "chapter": "CARDIOLOGY", "subsection": "Paper 2", "tier": "VSAQ", "qNum": "29", "text": "Mention some ACE inhibitors and it’s side effects - 3 Marks", "page": 23},
+      {"id": "haq-270", "chapter": "CARDIOLOGY", "subsection": "Paper 2", "tier": "VSAQ", "qNum": "30", "text": "Mention few beta blocker drugs - 3 Marks", "page": 23},
+      {"id": "haq-271", "chapter": "CARDIOLOGY", "subsection": "Paper 2", "tier": "VSAQ", "qNum": "31", "text": "Write Briefly about CPR.", "page": 23},
+      {"id": "haq-272", "chapter": "NEUROLOGY AND STROKE", "subsection": "Paper 2", "tier": "LAQ", "qNum": "1", "text": "Define MIGRAINE***. Describe The Classification, pathogenesis / Precipitating factors, clinical features And management of migraine.", "page": 24},
+      {"id": "haq-273", "chapter": "NEUROLOGY AND STROKE", "subsection": "Paper 2", "tier": "LAQ", "qNum": "2", "text": "Define Stroke(CVA). Classify CVA. Describe the Etiopathogenesis, Risk factors, C/F, diagnosis, and management of: A) Ischemic Stroke**** B) Hemorrhagic Stroke****", "page": 24},
+      {"id": "haq-274", "chapter": "NEUROLOGY AND STROKE", "subsection": "Paper 2", "tier": "LAQ", "qNum": "3", "text": "A) Define and classify Epilepsy. B) Describe the Etiology, C/F, investigations, and management of Grand Mal epilepsy*** (generalized tonic-clonic).", "page": 24},
+      {"id": "haq-275", "chapter": "NEUROLOGY AND STROKE", "subsection": "Paper 2", "tier": "LAQ", "qNum": "4", "text": "Define Meningitis. Enumerate the causes of meningitis. Describe the C/F, investigations and management of PYOGENIC MENINGITIS*****.", "page": 24},
+      {"id": "haq-276", "chapter": "NEUROLOGY AND STROKE", "subsection": "Paper 2", "tier": "LAQ", "qNum": "5", "text": "Classify motor neuron disease [MND]. Describe the C/F, investigations, and management of Amyotrophic Lateral Sclerosis(ALS).", "page": 24},
+      {"id": "haq-277", "chapter": "NEUROLOGY AND STROKE", "subsection": "Paper 2", "tier": "LAQ", "qNum": "6", "text": "Describe the Etiopathogenesis, C/F, investigations, Δs, and Rx of MYASTHENIA GRAVIS***", "page": 24},
+      {"id": "haq-278", "chapter": "NEUROLOGY AND STROKE", "subsection": "Paper 2", "tier": "LAQ", "qNum": "7", "text": "Enumerate involuntary movements. Describe the Etiology, C/F, diagnosis & management of Parkinson’s disease.*****", "page": 24},
+      {"id": "haq-279", "chapter": "NEUROLOGY AND STROKE", "subsection": "Paper 2", "tier": "SAQ", "qNum": "1", "text": "Write short note on classic migraine.", "page": 25},
+      {"id": "haq-280", "chapter": "NEUROLOGY AND STROKE", "subsection": "Paper 2", "tier": "SAQ", "qNum": "2", "text": "Cluster headache.*** [3 Marks]", "page": 25},
+      {"id": "haq-281", "chapter": "NEUROLOGY AND STROKE", "subsection": "Paper 2", "tier": "SAQ", "qNum": "3", "text": "TRANSIENT ISCHEMIC ATTACK.****", "page": 25},
+      {"id": "haq-282", "chapter": "NEUROLOGY AND STROKE", "subsection": "Paper 2", "tier": "SAQ", "qNum": "4", "text": "Clinical manifestations and treatment of 1° SAH (subarachnoid hemorrhage).", "page": 25},
+      {"id": "haq-283", "chapter": "NEUROLOGY AND STROKE", "subsection": "Paper 2", "tier": "SAQ", "qNum": "5", "text": "Write short note on Todd’s paralysis.", "page": 25},
+      {"id": "haq-284", "chapter": "NEUROLOGY AND STROKE", "subsection": "Paper 2", "tier": "SAQ", "qNum": "6", "text": "STATUS EPILEPTICUS**** – define, complications & its emergency Mx", "page": 25},
+      {"id": "haq-285", "chapter": "NEUROLOGY AND STROKE", "subsection": "Paper 2", "tier": "SAQ", "qNum": "7", "text": "Lumbar puncture*** - indications, contraindications and complications.", "page": 25},
+      {"id": "haq-286", "chapter": "NEUROLOGY AND STROKE", "subsection": "Paper 2", "tier": "SAQ", "qNum": "8", "text": "A) CSF in pyogenic meningitis.*** B) CSF in tuberculous meningitis*** C) CSF in viral meningitis D) CSF in GB syndrome E) Xanthochromia in CSF***", "page": 25},
+      {"id": "haq-287", "chapter": "NEUROLOGY AND STROKE", "subsection": "Paper 2", "tier": "SAQ", "qNum": "9", "text": "Describe the pathology, C/F, investigations, complications, and management of TUBERCULOUS MENINGITIS*****", "page": 25},
+      {"id": "haq-288", "chapter": "NEUROLOGY AND STROKE", "subsection": "Paper 2", "tier": "SAQ", "qNum": "10", "text": "Differentiate b/w UMN and LMN lesions", "page": 25},
+      {"id": "haq-289", "chapter": "NEUROLOGY AND STROKE", "subsection": "Paper 2", "tier": "SAQ", "qNum": "11", "text": "A) Peripheral Neuropathy. B) GUILLAIN-BARRÉ SYNDROME**** – ETIOLOGY, immunopathogenesis, C/F, investigations, D/d, (principles of) management", "page": 25},
+      {"id": "haq-290", "chapter": "NEUROLOGY AND STROKE", "subsection": "Paper 2", "tier": "SAQ", "qNum": "12", "text": "Plasma Exchange(Plasmapheresis). – 3 Marks", "page": 25},
+      {"id": "haq-291", "chapter": "NEUROLOGY AND STROKE", "subsection": "Paper 2", "tier": "SAQ", "qNum": "13", "text": "Write short note on Myoclonus and its causes.", "page": 25},
+      {"id": "haq-292", "chapter": "NEUROLOGY AND STROKE", "subsection": "Paper 2", "tier": "SAQ", "qNum": "14", "text": "Write short note on chorea and diseases which cause it: A) Sydenham’s chorea B) Huntington’s chorea.", "page": 25},
+      {"id": "haq-293", "chapter": "NEUROLOGY AND STROKE", "subsection": "Paper 2", "tier": "SAQ", "qNum": "15", "text": "TREMOR – definition, mention its types with examples.", "page": 25},
+      {"id": "haq-294", "chapter": "NEUROLOGY AND STROKE", "subsection": "Paper 2", "tier": "SAQ", "qNum": "16", "text": "COMA – define, classify, approach.", "page": 25},
+      {"id": "haq-295", "chapter": "NEUROLOGY AND STROKE", "subsection": "Paper 2", "tier": "SAQ", "qNum": "17", "text": "OPHTHALMIC NEUROLOGY: a) Argyll Robertson pupil*** b) Horner’s syndrome c) Papilledema", "page": 26},
+      {"id": "haq-296", "chapter": "NEUROLOGY AND STROKE", "subsection": "Paper 2", "tier": "SAQ", "qNum": "18", "text": "Bell’s palsy**** - C/F and management.", "page": 26},
+      {"id": "haq-297", "chapter": "NEUROLOGY AND STROKE", "subsection": "Paper 2", "tier": "SAQ", "qNum": "19", "text": "Clinical manifestations and management of raised ICP.", "page": 26},
+      {"id": "haq-298", "chapter": "NEUROLOGY AND STROKE", "subsection": "Paper 2", "tier": "SAQ", "qNum": "20", "text": "Write short note on Neurolathyrism.", "page": 26},
+      {"id": "haq-299", "chapter": "NEUROLOGY AND STROKE", "subsection": "Paper 2", "tier": "VSAQ", "qNum": "1", "text": "Choreoathetosis.", "page": 26},
+      {"id": "haq-300", "chapter": "NEUROLOGY AND STROKE", "subsection": "Paper 2", "tier": "VSAQ", "qNum": "2", "text": "Write about reversible coma.", "page": 26},
+      {"id": "haq-301", "chapter": "NEUROLOGY AND STROKE", "subsection": "Paper 2", "tier": "VSAQ", "qNum": "3", "text": "Treatment of trigeminal neuralgia.", "page": 26},
+      {"id": "haq-302", "chapter": "NEUROLOGY AND STROKE", "subsection": "Paper 2", "tier": "VSAQ", "qNum": "4", "text": "Sensory deficit in syringomyelia.", "page": 26},
+      {"id": "haq-303", "chapter": "NEUROLOGY AND STROKE", "subsection": "Paper 2", "tier": "VSAQ", "qNum": "5", "text": "Progressive bulbar palsy.", "page": 26},
+      {"id": "haq-304", "chapter": "NEUROLOGY AND STROKE", "subsection": "Paper 2", "tier": "VSAQ", "qNum": "6", "text": "A) Older anti-epileptic drugs B) New anti-epileptic drugs C) Anti-Parkinson drugs", "page": 26},
+      {"id": "haq-305", "chapter": "NEUROLOGY AND STROKE", "subsection": "Paper 2", "tier": "VSAQ", "qNum": "7", "text": "Babinski’s sign", "page": 26},
+      {"id": "haq-306", "chapter": "NEUROLOGY AND STROKE", "subsection": "Paper 2", "tier": "VSAQ", "qNum": "8", "text": "A) Petit Mal seizures B) Febrile seizures***", "page": 26},
+      {"id": "haq-307", "chapter": "NEUROLOGY AND STROKE", "subsection": "Paper 2", "tier": "VSAQ", "qNum": "9", "text": "Prophylactic therapy in migraine", "page": 26},
+      {"id": "haq-308", "chapter": "NEUROLOGY AND STROKE", "subsection": "Paper 2", "tier": "VSAQ", "qNum": "10", "text": "Jacksonian epilepsy", "page": 26},
+      {"id": "haq-309", "chapter": "NEUROLOGY AND STROKE", "subsection": "Paper 2", "tier": "VSAQ", "qNum": "11", "text": "Triad of Wernicke’s Encephalopathy", "page": 26},
+      {"id": "haq-310", "chapter": "NEUROLOGY AND STROKE", "subsection": "Paper 2", "tier": "VSAQ", "qNum": "12", "text": "Signs of Meningeal Irritation***", "page": 26},
+      {"id": "haq-311", "chapter": "NEUROLOGY AND STROKE", "subsection": "Paper 2", "tier": "VSAQ", "qNum": "13", "text": "Diagnosis of brain death", "page": 26},
+      {"id": "haq-312", "chapter": "NEUROLOGY AND STROKE", "subsection": "Paper 2", "tier": "VSAQ", "qNum": "14", "text": "Causes Of Dementia***", "page": 26},
+      {"id": "haq-313", "chapter": "NEUROLOGY AND STROKE", "subsection": "Paper 2", "tier": "VSAQ", "qNum": "15", "text": "Focal seizure disorder", "page": 26},
+      {"id": "haq-314", "chapter": "NEUROLOGY AND STROKE", "subsection": "Paper 2", "tier": "VSAQ", "qNum": "16", "text": "CT scan features in ICH (Intracerebral haemorrhage)", "page": 26},
+      {"id": "haq-315", "chapter": "NEUROLOGY AND STROKE", "subsection": "Paper 2", "tier": "VSAQ", "qNum": "17", "text": "EEG (Electroencephalogram)", "page": 26},
+      {"id": "haq-316", "chapter": "PULMONOLOGY", "subsection": "Paper 2", "tier": "LAQ", "qNum": "1", "text": "Define & classify Bronchial Asthma. Describe the Etiopathogenesis, C/F, investigations, complications and treatment of bronchial Asthma****.", "page": 27},
+      {"id": "haq-317", "chapter": "PULMONOLOGY", "subsection": "Paper 2", "tier": "LAQ", "qNum": "2", "text": "Pulmonary Tuberculosis*****(PTB) – etiology, pathogenesis, C/F, diagnosis & treatment", "page": 27},
+      {"id": "haq-318", "chapter": "PULMONOLOGY", "subsection": "Paper 2", "tier": "LAQ", "qNum": "3", "text": "Describe etiology, C/F, investigations, and treatment of Pneumothorax***.", "page": 27},
+      {"id": "haq-319", "chapter": "PULMONOLOGY", "subsection": "Paper 2", "tier": "LAQ", "qNum": "4", "text": "Describe Community Acquired Pneumonia*****(CAP) under the following headings: A) Definition B) Etiology C) Clinical features D) Investigations E) Complications and management {CURB-65****}", "page": 27},
+      {"id": "haq-320", "chapter": "PULMONOLOGY", "subsection": "Paper 2", "tier": "LAQ", "qNum": "5", "text": "(Lobar) Pneumonia*** – Classification, etiology, C/F, Complications, Δs & Management.", "page": 27},
+      {"id": "haq-321", "chapter": "PULMONOLOGY", "subsection": "Paper 2", "tier": "SAQ & VSAQ", "qNum": "1", "text": "Write short note on Pulmonary Function Tests(PFTs)*****", "page": 27},
+      {"id": "haq-322", "chapter": "PULMONOLOGY", "subsection": "Paper 2", "tier": "SAQ & VSAQ", "qNum": "2", "text": "Define Clubbing*** And Enumerate the causes and mechanism of clubbing of fingers.", "page": 27},
+      {"id": "haq-323", "chapter": "PULMONOLOGY", "subsection": "Paper 2", "tier": "SAQ & VSAQ", "qNum": "3", "text": "CYANOSIS and its types (central***)", "page": 27},
+      {"id": "haq-324", "chapter": "PULMONOLOGY", "subsection": "Paper 2", "tier": "SAQ & VSAQ", "qNum": "4", "text": "Status Asthmaticus & it’s management*******", "page": 27},
+      {"id": "haq-325", "chapter": "PULMONOLOGY", "subsection": "Paper 2", "tier": "SAQ & VSAQ", "qNum": "5", "text": "Chronic obstructive pulmonary disease (COPD)*** – risk factors, C/F, investigations, complications and treatment. Add a note on oxygen therapy in COPD.", "page": 27},
+      {"id": "haq-326", "chapter": "PULMONOLOGY", "subsection": "Paper 2", "tier": "SAQ & VSAQ", "qNum": "6", "text": "Alpha 1–Antitrypsin deficiency in Emphysema.", "page": 27},
+      {"id": "haq-327", "chapter": "PULMONOLOGY", "subsection": "Paper 2", "tier": "SAQ & VSAQ", "qNum": "7", "text": "Extra pulmonary manifestations of tuberculosis.", "page": 28},
+      {"id": "haq-328", "chapter": "PULMONOLOGY", "subsection": "Paper 2", "tier": "SAQ & VSAQ", "qNum": "8", "text": "Mantoux test / tuberculin Test***", "page": 28},
+      {"id": "haq-329", "chapter": "PULMONOLOGY", "subsection": "Paper 2", "tier": "SAQ & VSAQ", "qNum": "9", "text": "Write short note on Directly Observed Treatment Short course (DOTS)*** regimen", "page": 28},
+      {"id": "haq-330", "chapter": "PULMONOLOGY", "subsection": "Paper 2", "tier": "SAQ & VSAQ", "qNum": "10", "text": "Diagnosis and management of MDR–TB****", "page": 28},
+      {"id": "haq-331", "chapter": "PULMONOLOGY", "subsection": "Paper 2", "tier": "SAQ & VSAQ", "qNum": "11", "text": "BCG vaccination – 3M", "page": 28},
+      {"id": "haq-332", "chapter": "PULMONOLOGY", "subsection": "Paper 2", "tier": "SAQ & VSAQ", "qNum": "12", "text": "Bronchiectasis**** – define, Etiopathogenesis, classification, C/F, investigations, complications, management", "page": 28},
+      {"id": "haq-333", "chapter": "PULMONOLOGY", "subsection": "Paper 2", "tier": "SAQ & VSAQ", "qNum": "13", "text": "Lung abscess**** – define, etiology, C/F, investigations, diagnosis, complications, and management", "page": 28},
+      {"id": "haq-334", "chapter": "PULMONOLOGY", "subsection": "Paper 2", "tier": "SAQ & VSAQ", "qNum": "14", "text": "Short note on CYSTIC FIBROSIS**** and it’s complications", "page": 28},
+      {"id": "haq-335", "chapter": "PULMONOLOGY", "subsection": "Paper 2", "tier": "SAQ & VSAQ", "qNum": "15", "text": "Pleural Effusion – etiology, C/F, investigations, radiological findings, diagnosis, complications and management. (Lights criteria – 3 Marks)", "page": 28},
+      {"id": "haq-336", "chapter": "PULMONOLOGY", "subsection": "Paper 2", "tier": "SAQ & VSAQ", "qNum": "16", "text": "Add a note on Pleural Fluid Analysis.", "page": 28},
+      {"id": "haq-337", "chapter": "PULMONOLOGY", "subsection": "Paper 2", "tier": "SAQ & VSAQ", "qNum": "17", "text": "Empyema Thoracis - etiology, C/F, investigations, complications and management", "page": 28},
+      {"id": "haq-338", "chapter": "PULMONOLOGY", "subsection": "Paper 2", "tier": "SAQ & VSAQ", "qNum": "18", "text": "Indications for Pleurodesis.", "page": 28},
+      {"id": "haq-339", "chapter": "PULMONOLOGY", "subsection": "Paper 2", "tier": "SAQ & VSAQ", "qNum": "19", "text": "Hospital-Acquired Pneumonia**** (Nosocomial Pneumonia) – 3M", "page": 28},
+      {"id": "haq-340", "chapter": "PULMONOLOGY", "subsection": "Paper 2", "tier": "SAQ & VSAQ", "qNum": "20", "text": "Bronchogenic Carcinoma – risk factors, C/F, diagnosis, metastatic complications (extra pulmonary manifestations).", "page": 28},
+      {"id": "haq-341", "chapter": "PULMONOLOGY", "subsection": "Paper 2", "tier": "SAQ & VSAQ", "qNum": "21", "text": "Add a note on paraneoplastic syndrome****.", "page": 28},
+      {"id": "haq-342", "chapter": "PULMONOLOGY", "subsection": "Paper 2", "tier": "SAQ & VSAQ", "qNum": "22", "text": "Define respiratory failure. Respiratory failure (type 1 / type 2)**** – causes, C/F and management", "page": 28},
+      {"id": "haq-343", "chapter": "PULMONOLOGY", "subsection": "Paper 2", "tier": "SAQ & VSAQ", "qNum": "23", "text": "Describe different types of oxygen therapy.", "page": 28},
+      {"id": "haq-344", "chapter": "PULMONOLOGY", "subsection": "Paper 2", "tier": "SAQ & VSAQ", "qNum": "24", "text": "Sleep Apnoea Syndrome – 3 Marks", "page": 28},
+      {"id": "haq-345", "chapter": "PULMONOLOGY", "subsection": "Paper 2", "tier": "SAQ & VSAQ", "qNum": "25", "text": "Add a note on Acute Respiratory Distress Syndrome(ARDS)****", "page": 28},
+      {"id": "haq-346", "chapter": "PULMONOLOGY", "subsection": "Paper 2", "tier": "SAQ & VSAQ", "qNum": "26", "text": "Hemoptysis*** – Define, causes***, C/F, investigations, management", "page": 28},
+      {"id": "haq-347", "chapter": "PULMONOLOGY", "subsection": "Paper 2", "tier": "SAQ & VSAQ", "qNum": "27", "text": "Indications for Bronchoscopy. Write about Bronchoalveolar lavage (BAL).", "page": 28},
+      {"id": "haq-348", "chapter": "PSYCHIATRY", "subsection": "Paper 2", "tier": "SAQ & VSAQ", "qNum": "1", "text": "Psychosis*** – Define, Classification And Management. Difference between psychosis and neurosis", "page": 29},
+      {"id": "haq-349", "chapter": "PSYCHIATRY", "subsection": "Paper 2", "tier": "SAQ & VSAQ", "qNum": "2", "text": "Lithium**** – indications, MOA, S/E (3M)", "page": 29},
+      {"id": "haq-350", "chapter": "PSYCHIATRY", "subsection": "Paper 2", "tier": "SAQ & VSAQ", "qNum": "3", "text": "Electroconvulsive therapy (ECT)*** – MOA, indications, and contraindications", "page": 29},
+      {"id": "haq-351", "chapter": "PSYCHIATRY", "subsection": "Paper 2", "tier": "SAQ & VSAQ", "qNum": "4", "text": "Schizophrenia*** - Classify, etiology, C/F and management (Eugen Bleuler criteria)", "page": 29},
+      {"id": "haq-352", "chapter": "PSYCHIATRY", "subsection": "Paper 2", "tier": "SAQ & VSAQ", "qNum": "5", "text": "Write short note on MOOD DISORDERS: A) Depression*** – etiology, C/F and management B) Mania*** - etiology, C/F and management", "page": 29},
+      {"id": "haq-353", "chapter": "PSYCHIATRY", "subsection": "Paper 2", "tier": "SAQ & VSAQ", "qNum": "6", "text": "Describe the etiology, C/F & management of Obsessive Compulsive Disorder***(OCD)", "page": 29},
+      {"id": "haq-354", "chapter": "PSYCHIATRY", "subsection": "Paper 2", "tier": "SAQ & VSAQ", "qNum": "7", "text": "Describe the etiology, C/F and management of Anxiety Disorders****", "page": 29},
+      {"id": "haq-355", "chapter": "PSYCHIATRY", "subsection": "Paper 2", "tier": "SAQ & VSAQ", "qNum": "8", "text": "Write short note on Post Traumatic Stress Disorder(PTSD) - 3/6 Marks", "page": 29},
+      {"id": "haq-356", "chapter": "PSYCHIATRY", "subsection": "Paper 2", "tier": "SAQ & VSAQ", "qNum": "9", "text": "Delirium – define, C/F, Investigations and Mx", "page": 29},
+      {"id": "haq-357", "chapter": "PSYCHIATRY", "subsection": "Paper 2", "tier": "SAQ & VSAQ", "qNum": "10", "text": "Add a note on substance abuse**** – risk factors, its effects and treatment", "page": 29},
+      {"id": "haq-358", "chapter": "PSYCHIATRY", "subsection": "Paper 2", "tier": "SAQ & VSAQ", "qNum": "11", "text": "ALCOHOL WITHDRAWAL SYNDROME*******", "page": 29},
+      {"id": "haq-359", "chapter": "PSYCHIATRY", "subsection": "Paper 2", "tier": "SAQ & VSAQ", "qNum": "12", "text": "Eating disorders: A) Anorexia nervosa**** - 3M B) Bulimia nervosa**** - 3M", "page": 29},
+      {"id": "haq-360", "chapter": "PSYCHIATRY", "subsection": "Paper 2", "tier": "SAQ & VSAQ", "qNum": "13", "text": "Add a note on Narcolepsy****", "page": 29},
+      {"id": "haq-361", "chapter": "PSYCHIATRY", "subsection": "Paper 2", "tier": "SAQ & VSAQ", "qNum": "14", "text": "ADHD*** (Attention Deficit Hyperactivity Disorder)", "page": 29},
+      {"id": "haq-362", "chapter": "PSYCHIATRY", "subsection": "Paper 2", "tier": "SAQ & VSAQ", "qNum": "15", "text": "Add a note on IQ and mental retardation.", "page": 29},
+      {"id": "haq-363", "chapter": "PSYCHIATRY", "subsection": "Paper 2", "tier": "SAQ & VSAQ", "qNum": "16", "text": "Warning signs of suicide", "page": 29},
+      {"id": "haq-364", "chapter": "PSYCHIATRY", "subsection": "Paper 2", "tier": "SAQ & VSAQ", "qNum": "17", "text": "Dissociative (conversion) personality.", "page": 29},
+      {"id": "haq-365", "chapter": "PSYCHIATRY", "subsection": "Paper 2", "tier": "SAQ & VSAQ", "qNum": "18", "text": "Melancholia", "page": 29},
+      {"id": "haq-366", "chapter": "PSYCHIATRY", "subsection": "Paper 2", "tier": "SAQ & VSAQ", "qNum": "19", "text": "What is Panic Disorders? Which phobia is often associated with panic disorder.", "page": 29},
+      {"id": "haq-367", "chapter": "PSYCHIATRY", "subsection": "Paper 2", "tier": "SAQ & VSAQ", "qNum": "20", "text": "Psychiatric pharmacology Questions: A) Name few antidepressants B) SSRIs C) Antipsychotic drugs - S/E", "page": 29},
+      {"id": "haq-368", "chapter": "DERMATOLOGY", "subsection": "Paper 2", "tier": "SAQ & VSAQ", "qNum": "1", "text": "Psoriasis**** – define, Types, factors precipitating, C/F, diagnosis and treatment", "page": 30},
+      {"id": "haq-369", "chapter": "DERMATOLOGY", "subsection": "Paper 2", "tier": "SAQ & VSAQ", "qNum": "2", "text": "PUVA therapy In psoriasis******", "page": 30},
+      {"id": "haq-370", "chapter": "DERMATOLOGY", "subsection": "Paper 2", "tier": "SAQ & VSAQ", "qNum": "3", "text": "Lichen planus – define, C/F and treatment modalities, complications", "page": 30},
+      {"id": "haq-371", "chapter": "DERMATOLOGY", "subsection": "Paper 2", "tier": "SAQ & VSAQ", "qNum": "4", "text": "A) Write short note on Atopic Eczema / Atopic Dermatitis. B) Seborrheic dermatitis – 3M", "page": 30},
+      {"id": "haq-372", "chapter": "DERMATOLOGY", "subsection": "Paper 2", "tier": "SAQ & VSAQ", "qNum": "5", "text": "Bullous disorders: A) Pemphigus vulgaris** B) Bullous pemphigoid C) Dermatitis Herpetiformis***", "page": 30},
+      {"id": "haq-373", "chapter": "DERMATOLOGY", "subsection": "Paper 2", "tier": "SAQ & VSAQ", "qNum": "6", "text": "Erythema multiforme.***", "page": 30},
+      {"id": "haq-374", "chapter": "DERMATOLOGY", "subsection": "Paper 2", "tier": "SAQ & VSAQ", "qNum": "7", "text": "Write short note on Stevens-Johnson syndrome.*****", "page": 30},
+      {"id": "haq-375", "chapter": "DERMATOLOGY", "subsection": "Paper 2", "tier": "SAQ & VSAQ", "qNum": "8", "text": "A) Toxic Epidermal Necrolysis TENs*** [Lyell's syndrome] B) DRESS syndrome", "page": 30},
+      {"id": "haq-376", "chapter": "DERMATOLOGY", "subsection": "Paper 2", "tier": "SAQ & VSAQ", "qNum": "9", "text": "A) Differential diagnosis of hypopigmentation. B) Vitiligo*** - Etiology, C/F and treatment", "page": 30},
+      {"id": "haq-377", "chapter": "DERMATOLOGY", "subsection": "Paper 2", "tier": "SAQ & VSAQ", "qNum": "10", "text": "ACNE VULGARIS**** - causes, risk factors, C/F and management", "page": 30},
+      {"id": "haq-378", "chapter": "DERMATOLOGY", "subsection": "Paper 2", "tier": "SAQ & VSAQ", "qNum": "11", "text": "List the causes of Alopecia.***", "page": 30},
+      {"id": "haq-379", "chapter": "DERMATOLOGY", "subsection": "Paper 2", "tier": "SAQ & VSAQ", "qNum": "12", "text": "Write short note on generalized pruritus and its causes", "page": 30},
+      {"id": "haq-380", "chapter": "DERMATOLOGY", "subsection": "Paper 2", "tier": "SAQ & VSAQ", "qNum": "13", "text": "Erythema nodosum - Etiology, C/F, diagnosis and treatment", "page": 30},
+      {"id": "haq-381", "chapter": "DERMATOLOGY", "subsection": "Paper 2", "tier": "SAQ & VSAQ", "qNum": "14", "text": "Describe The Etiology, C/F, Diagnosis, And Treatment Of Scabies****", "page": 30},
+      {"id": "haq-382", "chapter": "DERMATOLOGY", "subsection": "Paper 2", "tier": "SAQ & VSAQ", "qNum": "15", "text": "Define Macule And Papule.", "page": 30},
+      {"id": "haq-383", "chapter": "DERMATOLOGY", "subsection": "Paper 2", "tier": "SAQ & VSAQ", "qNum": "16", "text": "Urticaria.", "page": 30},
+      {"id": "haq-384", "chapter": "RHEUMATOLOGY & BONE DISEASES", "subsection": "Paper 2", "tier": "SAQ & VSAQ", "qNum": "1", "text": "A) Rheumatoid factor (RF) B) Anti-nuclear antibodies (ANA) C) ANCAs. [3+3+3]", "page": 31},
+      {"id": "haq-385", "chapter": "RHEUMATOLOGY & BONE DISEASES", "subsection": "Paper 2", "tier": "SAQ & VSAQ", "qNum": "2", "text": "Describe Rheumatoid Arthritis (RA) under the following headings: A) Etiopathogenesis B) Clinical manifestations (Eye manifestations*****) C) Diagnostic criteria D) Investigations & complications E) Management [15/6/3 Marks]", "page": 31},
+      {"id": "haq-386", "chapter": "RHEUMATOLOGY & BONE DISEASES", "subsection": "Paper 2", "tier": "SAQ & VSAQ", "qNum": "4", "text": "DMARDS**** – 3 Marks (role of MTX*** in RA)", "page": 31},
+      {"id": "haq-387", "chapter": "RHEUMATOLOGY & BONE DISEASES", "subsection": "Paper 2", "tier": "SAQ & VSAQ", "qNum": "5", "text": "Write short note on Felty’s syndrome and its components. – 3 Marks.", "page": 31},
+      {"id": "haq-388", "chapter": "RHEUMATOLOGY & BONE DISEASES", "subsection": "Paper 2", "tier": "SAQ & VSAQ", "qNum": "6", "text": "Nonsteroidal anti-inflammatory drugs (NSAIDs) - 3 Marks", "page": 31},
+      {"id": "haq-389", "chapter": "RHEUMATOLOGY & BONE DISEASES", "subsection": "Paper 2", "tier": "SAQ & VSAQ", "qNum": "7", "text": "Systemic Lupus Erythematosus (SLE)*** – clinical manifestations, Δs & management.", "page": 31},
+      {"id": "haq-390", "chapter": "RHEUMATOLOGY & BONE DISEASES", "subsection": "Paper 2", "tier": "SAQ & VSAQ", "qNum": "8", "text": "Write short note on Ankylosing Spondylitis (extra articular manifestations****) [6/3 Mark]", "page": 31},
+      {"id": "haq-391", "chapter": "RHEUMATOLOGY & BONE DISEASES", "subsection": "Paper 2", "tier": "SAQ & VSAQ", "qNum": "9", "text": "Psoriatic arthritis – 3m", "page": 31},
+      {"id": "haq-392", "chapter": "RHEUMATOLOGY & BONE DISEASES", "subsection": "Paper 2", "tier": "SAQ & VSAQ", "qNum": "10", "text": "A. Churg–Strauss syndrome B. Behçet’s disease C. Henoch–Schönlein Purpura**** D. Anti-phospholipid antibody (APLA) syndrome / Hughes syndrome. [3+3+3+3]", "page": 31},
+      {"id": "haq-393", "chapter": "RHEUMATOLOGY & BONE DISEASES", "subsection": "Paper 2", "tier": "SAQ & VSAQ", "qNum": "11", "text": "OSTEOARTHRITIS**** – types, pathogenesis, C/F and management & prevention", "page": 31},
+      {"id": "haq-394", "chapter": "RHEUMATOLOGY & BONE DISEASES", "subsection": "Paper 2", "tier": "SAQ & VSAQ", "qNum": "12", "text": "Crest syndrome and its clinical features – 3 Marks", "page": 31},
+      {"id": "haq-395", "chapter": "RHEUMATOLOGY & BONE DISEASES", "subsection": "Paper 2", "tier": "SAQ & VSAQ", "qNum": "13", "text": "SJÖGREN’S syndrome**** – classify, C/F, diagnosis and management", "page": 31},
+      {"id": "haq-396", "chapter": "RHEUMATOLOGY & BONE DISEASES", "subsection": "Paper 2", "tier": "SAQ & VSAQ", "qNum": "14", "text": "GOUT**** – etiology, clinical manifestations, diagnosis, and management", "page": 31},
+      {"id": "haq-397", "chapter": "RHEUMATOLOGY & BONE DISEASES", "subsection": "Paper 2", "tier": "SAQ & VSAQ", "qNum": "15", "text": "A. Management of acute attack of gout. B. Write short note on pseudo-gout", "page": 31},
+      {"id": "haq-398", "chapter": "RHEUMATOLOGY & BONE DISEASES", "subsection": "Paper 2", "tier": "SAQ & VSAQ", "qNum": "16", "text": "OSTEOPOROSIS**** – risk factors, Diagnosis, prevention, and treatment", "page": 31},
+      {"id": "haq-399", "chapter": "RHEUMATOLOGY & BONE DISEASES", "subsection": "Paper 2", "tier": "SAQ & VSAQ", "qNum": "17", "text": "T Score and its clinical utility.", "page": 31},
+      {"id": "haq-400", "chapter": "NUTRITION AND AGEING", "subsection": "Paper 2", "tier": "LAQ", "qNum": "1", "text": "Describe the clinical features, diagnosis, complications, and management of OBESITY*** (15/6/3 marks)", "page": 32},
+      {"id": "haq-401", "chapter": "NUTRITION AND AGEING", "subsection": "Paper 2", "tier": "SAQ & VSAQ", "qNum": "1", "text": "Total parenteral nutrition / parenteral nutrition therapy****", "page": 32},
+      {"id": "haq-402", "chapter": "NUTRITION AND AGEING", "subsection": "Paper 2", "tier": "SAQ & VSAQ", "qNum": "2", "text": "Vitamin A deficiency**** – clinical features, diagnosis and treatment.", "page": 32},
+      {"id": "haq-403", "chapter": "NUTRITION AND AGEING", "subsection": "Paper 2", "tier": "SAQ & VSAQ", "qNum": "3", "text": "Thiamine deficiency**** (Beri Beri) – clinical features, and management", "page": 32},
+      {"id": "haq-404", "chapter": "NUTRITION AND AGEING", "subsection": "Paper 2", "tier": "SAQ & VSAQ", "qNum": "4", "text": "Pellagra (NIACIN deficiency)**** – clinical features, prognosis and treatment", "page": 32},
+      {"id": "haq-405", "chapter": "NUTRITION AND AGEING", "subsection": "Paper 2", "tier": "SAQ & VSAQ", "qNum": "5", "text": "Role of vitamin-K – 3 marks", "page": 32},
+      {"id": "haq-406", "chapter": "NUTRITION AND AGEING", "subsection": "Paper 2", "tier": "SAQ & VSAQ", "qNum": "6", "text": "A. Rickets B. Bitots spots", "page": 32},
+      {"id": "haq-407", "chapter": "NUTRITION AND AGEING", "subsection": "Paper 2", "tier": "SAQ & VSAQ", "qNum": "7", "text": "A) Vitamin B12 deficiency B) Folic acid deficiency", "page": 32},
+      {"id": "haq-408", "chapter": "NUTRITION AND AGEING", "subsection": "Paper 2", "tier": "SAQ & VSAQ", "qNum": "8", "text": "Body mass index (BMI)", "page": 32},
+      {"id": "haq-409", "chapter": "NUTRITION AND AGEING", "subsection": "Paper 2", "tier": "SAQ & VSAQ", "qNum": "9", "text": "Vitamin C deficiency / scurvy****", "page": 32},
+      {"id": "haq-410", "chapter": "NUTRITION AND AGEING", "subsection": "Paper 2", "tier": "SAQ & VSAQ", "qNum": "10", "text": "Falls in Elderly.******", "page": 32},
+      {"id": "haq-411", "chapter": "NUTRITION AND AGEING", "subsection": "Paper 2", "tier": "SAQ & VSAQ", "qNum": "11", "text": "Geriatric Abuse / Abuse of Elderly.", "page": 32}
     ];
 
     const DEFAULT_SHIVA_SVG = "data:image/svg+xml;charset=utf-8," + encodeURIComponent(
@@ -1337,121 +1710,19 @@ Exam Pearl: Always give Dimercaprol (BAL) 4 hours BEFORE EDTA in lead encephalop
         revision: `## Rapid Revision
 - **Enzymes inhibited:** ALA dehydratase & Ferrochelatase.
 - **Antidote order in encephalopathy:** BAL first → then EDTA.`
-      },
-      "haq-5": {
-        done: true, confidence: "green", importedAt: NOW - 86400000 * 3, updatedAt: NOW - 86400000,
-        text: `## Etiology
-- **Chronic Blood Loss (MC):** GI bleeding (peptic ulcer, hookworm, malignancy), menorrhagia.
-- **Increased Demand:** Pregnancy, lactation, adolescent growth spurt.
-
-## Clinical Features
-- **General:** Fatigue, exertional dyspnea, pallor, palpitations.
-- **Epithelial:** **Koilonychia** (spoon nails), angular cheilitis, atrophic glossitis, **Plummer-Vinson** syndrome.
-
-## Investigations & Management
-- **Peripheral Smear:** **Microcytic hypochromic** RBCs, pencil cells.
-- **Iron Studies:** Low Serum Ferritin (< 15 ng/mL — most sensitive), **High TIBC**, Low Transferrin Saturation (< 16%).
-- **Management:** Oral Ferrous sulfate 200 mg TID; continue **3–6 months** after Hb normalizes.`,
-        crisp: `## IDA — Crisp
-- **Lab:** Low Ferritin, High TIBC, Microcytic hypochromic smear.
-- **Hallmarks:** Koilonychia + Plummer-Vinson + Pica.`,
-        revision: `## Quick Recall
-- **First response to oral iron:** Reticulocytosis peaks at **7–10 days**.`
-      },
-      "haq-8": {
-        done: true, confidence: "red", importedAt: NOW - 86400000 * 3, updatedAt: NOW - 7200000,
-        text: `## Definition & Diagnostic Tetrad
-- **Heavy Proteinuria:** > 3.5 g / 24 hours.
-- **Hypoalbuminemia:** Serum albumin < 3.0 g/dL.
-- **Generalized Edema:** Periorbital puffiness progressing to anasarca.
-- **Hyperlipidemia & Lipiduria:** **Oval fat bodies** (**Maltese cross**) in urine.
-
-## Complications & Management
-- **Thromboembolism:** Loss of **Antithrombin III** → Renal vein thrombosis & DVT.
-- **Management:** Salt restriction, Loop diuretics, **ACEi / ARB**, Statins, Corticosteroids (Prednisolone for Minimal Change Disease).`,
-        crisp: `## Nephrotic Syndrome — Crisp
-- **Tetrad:** Proteinuria > 3.5 g/d + Albumin < 3 + Edema + Hyperlipidemia.
-- **Complication:** Renal vein thrombosis (Antithrombin III loss).`,
-        revision: `## Exam Pearl
-- **MC Cause:** Children = Minimal Change Disease; Adults = FSGS / Diabetic Nephropathy.`
-      },
-      "haq-9": {
-        done: true, confidence: "green", importedAt: NOW - 86400000 * 2, updatedAt: NOW - 3600000,
-        text: `## Definition & Pathogenesis
-Myocardial necrosis due to **rupture of an atherosclerotic plaque** with superimposed occlusive thrombus.
-Plaque Rupture → Platelet Aggregation → Occlusive Thrombus → Transmural Necrosis (STEMI)
-
-## ECG & Biomarkers
-- **12-Lead ECG:** Hyperacute T waves → **ST-segment elevation** (≥ 1 mm in 2 contiguous leads) → Pathological Q waves.
-- **Biomarkers:** **High-sensitivity Troponin I/T** (rises 3–4 hrs, most specific).
-
-## Emergency Management
-- **Immediate:** Aspirin 300 mg chewed + Ticagrelor/Clopidogrel + Heparin + Morphine if severe pain.
-- **Reperfusion:** **Primary PCI** within 90 minutes (Gold Standard).`,
-        crisp: `## Acute MI — Crisp
-- **ECG:** ST elevation ≥ 1 mm in 2 contiguous leads.
-- **Rx:** Aspirin + Heparin + Primary PCI (< 90 min).`,
-        revision: `## Exam Pearl
-- **MCC of death in first 24h:** Ventricular Fibrillation (VF).`
-      },
-      "haq-11": {
-        done: true, confidence: "red", importedAt: NOW - 86400000, updatedAt: NOW - 1800000,
-        text: `## Diagnostic Triad of DKA
-- **Hyperglycemia:** Blood glucose > 250 mg/dL.
-- **Metabolic Acidosis:** Arterial pH < 7.3, Serum HCO3 < 15 mEq/L, **High Anion Gap**, **Kussmaul** breathing.
-- **Ketonemia / Ketonuria:** Elevated **beta-hydroxybutyrate**.
-
-## Management Protocol (4 Pillars)
-- **1. IV Fluids (First Step):** 0.9% Normal Saline 1 L in first hour; switch to 5% Dextrose when glucose < 200 mg/dL.
-- **2. IV Regular Insulin:** 0.1 U/kg bolus then 0.1 U/kg/hr infusion (ONLY after confirming Serum K+ > 3.3 mEq/L!).
-- **3. Potassium Replacement:** Add 20–30 mEq KCl per liter once K+ < 5.2 mEq/L.
-- **4. Treat Precipitating Cause:** Infection, missed Insulin, MI.
-Exam Pearl: Never start Insulin if Serum K+ is < 3.3 mEq/L — replace potassium first to prevent fatal hypokalemic arrhythmia!`,
-        crisp: `## DKA — Crisp
-- **Triad:** Glucose > 250 + High Anion Gap Acidosis (pH < 7.3) + Ketones.
-- **Order of Rx:** IV Normal Saline → Check K+ → IV Regular Insulin → Treat trigger.`,
-        revision: `## Rapid Recall
-- **Kussmaul breathing** + **Fruity acetone breath** + Abdominal pain.`
-      },
-      "haq-12": {
-        done: true, confidence: "yellow", importedAt: NOW - 43200000, updatedAt: NOW - 900000,
-        text: `## Etiopathogenesis
-Autoimmune **IgG antibodies** against postsynaptic **nicotinic acetylcholine receptors (AChR)** at the neuromuscular junction; strongly associated with **thymoma** or thymic hyperplasia.
-
-## Clinical Features
-- **Hallmark:** Fluctuating, fatigable skeletal muscle weakness worse in the evening.
-- **Ocular (Earliest):** Asymmetric **ptosis** and **diplopia**; pupils are ALWAYS spared.
-- **Bulbar & Respiratory:** Dysphagia, nasal speech, and **myasthenic crisis** requiring ventilation.
-
-## Diagnosis & Management
-- **Bedside:** **Tensilon** (Edrophonium) test & Ice-pack test show rapid transient improvement.
-- **Serology:** Anti-AChR antibodies (85%) or Anti-MuSK antibodies.
-- **Treatment:** Pyridostigmine (AChE inhibitor) + Corticosteroids / Azathioprine + **Thymectomy**; IVIG or Plasmapheresis for crisis.`,
-        crisp: `## Myasthenia Gravis — Crisp
-- **Mechanism:** Anti-AChR IgG antibodies → Fatigable weakness.
-- **Diagnosis:** Tensilon test + Anti-AChR Ab + CT chest (thymoma).
-- **Rx:** Pyridostigmine + Corticosteroids + Thymectomy.`,
-        revision: `## Exam Pearl
-- **Pupils are SPARED** in Myasthenia Gravis (differentiates from 3rd nerve palsy & botulism).`
       }
     };
 
     const DEMO_IMAGES = {
       "haq-2": [makeSvgDiagram("OP POISONING — PATHOPHYSIOLOGY & ANTIDOTES", "Cholinergic Crisis Schematic", ["1. OP Compound → Irreversible AChE Inhibition", "2. Excess ACh → Muscarinic (DUMBELS) + Nicotinic", "3. Atropine 2-5 mg IV → Clears Bronchorrhea", "4. Pralidoxime (2-PAM) → Reactivates AChE"])],
-      "haq-3": [makeSvgDiagram("LEAD POISONING — CLINICAL HALLMARKS", "Chronic Occupational Exposure", ["1. Inhibits ALA Dehydratase & Ferrochelatase", "2. Adults: Wrist Drop + Abdominal Colic + Burtonian Line", "3. Children: Encephalopathy + Metaphyseal Lead Lines", "4. Chelation: Dimercaprol (BAL) + EDTA / Oral Succimer"])],
-      "haq-8": [makeSvgDiagram("NEPHROTIC SYNDROME — DIAGNOSTIC TETRAD", "Glomerular Podocyte Injury", ["1. Heavy Proteinuria (> 3.5 g / 24 hrs)", "2. Hypoalbuminemia (< 3.0 g/dL)", "3. Generalized Edema / Anasarca", "4. Hyperlipidemia + Oval Fat Bodies (Maltese Cross)"])],
-      "haq-11": [makeSvgDiagram("DKA — 4 PILLARS OF EMERGENCY MANAGEMENT", "Diabetic Ketoacidosis Protocol", ["1. IV 0.9% Normal Saline (1L in 1st hour)", "2. Check Serum K+ (Must be > 3.3 before Insulin!)", "3. IV Regular Insulin 0.1 U/kg/hr Infusion", "4. Switch to D5 when Glucose < 200 mg/dL"])]
+      "haq-3": [makeSvgDiagram("LEAD POISONING — CLINICAL HALLMARKS", "Chronic Occupational Exposure", ["1. Inhibits ALA Dehydratase & Ferrochelatase", "2. Adults: Wrist Drop + Abdominal Colic + Burtonian Line", "3. Children: Encephalopathy + Metaphyseal Lead Lines", "4. Chelation: Dimercaprol (BAL) + EDTA / Oral Succimer"])]
     };
 
-    /* ============================================================
-       2. ENHANCEMENT 1: NON-DESTRUCTIVE MEDICAL KEYWORD HIGHLIGHTER
-       ============================================================ */
+    const EMBEDDED_BACKUP = null; // __EMBEDDED_BACKUP_MARKER__
+
     const DRUG_REGEX = /\b(Atropine|Pralidoxime|2-PAM|Succimer|DMSA|EDTA|CaNa2-EDTA|Dimercaprol|BAL|Penicillamine|N-acetylcysteine|Morphine|Aspirin|Heparin|Insulin|Metformin|Corticosteroids|Prednisolone|Rifampicin|Pyridostigmine|Edrophonium|Naloxone|Thiamine|Dextrose|Azathioprine|Ticagrelor|Clopidogrel|Furosemide|Activated charcoal|Ferrous sulfate|Plasmapheresis|IVIG)\b/gi;
     const SIGN_REGEX = /\b(Burtonian line|Burton'?s line|Basophilic stippling|Wrist drop|Foot drop|SLUDGE|DUMBELS|Kayser-Fleischer|Janeway|Osler|CURB-65|Kussmaul|Tensilon|Koilonychia|Plummer-Vinson|Maltese cross|Antithrombin III|Primary PCI|Troponin|Thymectomy|AChE|acetylcholinesterase|Anion Gap|STEMI)\b/gi;
 
-    /* ============================================================
-       3. STATE & PERSISTENCE
-       ============================================================ */
     const LS_STATE = "haq_v94_state";
     const LS_PREFS = "haq_v94_prefs";
     const LS_IMGS  = "haq_v94_imgs";
@@ -1484,24 +1755,20 @@ Autoimmune **IgG antibodies** against postsynaptic **nicotinic acetylcholine rec
     let currentFilter = "all";
     let searchQuery = "";
     let currentIdx = -1;
-    let currentStudyTab = "classic"; // classic | stream | recall
-    let currentNoteTab = "detailed"; // detailed | crisp | revision
+    let currentStudyTab = "classic";
+    let currentNoteTab = "detailed";
     let isEditMode = false;
     let isOutlineMode = false;
     let availableVoices = [];
     let isTransitioningQ = false;
 
-    /* ============================================================
-       4. ENHANCEMENTS 2, 3, 4 & 5: UNIFIED KARAOKE & ZERO-PAUSE RAF ENGINE
-       ============================================================ */
-    let activeWords = [];       // [{ el, fullText, blockEl, charStart, charEnd, weight }]
-    let activeSpeechStr = "";   // Single continuous speech string for exact onboundary mapping
+    let activeWords = [];
+    let activeSpeechStr = "";
     let activeKaraokeIdx = -1;
     let isSpeaking = false;
     let isPaused = false;
     let isMuted = false;
 
-    // Continuous rAF Typewriter State (Zero Artificial Pauses)
     let streamRafId = null;
     let lastRafTime = 0;
     let charAccumulator = 0;
@@ -1511,13 +1778,13 @@ Autoimmune **IgG antibodies** against postsynaptic **nicotinic acetylcholine rec
     let cursorEl = null;
     let lastAutoScrollMs = 0;
 
-    // Speech Boundary & Fallback State
     let gotRealBoundary = false;
     let fallbackWordTimer = null;
     let speechStartWordIdx = 0;
     let speechOffsetChar = 0;
     const ttsAudioPlayer = document.getElementById("ttsAudioPlayer");
     let audioSyncRafId = null;
+    let activeAudioBlobUrl = null;
 
     function showToast(msg) {
       const t = document.getElementById("toast");
@@ -1525,6 +1792,12 @@ Autoimmune **IgG antibodies** against postsynaptic **nicotinic acetylcholine rec
       t.classList.add("show");
       clearTimeout(t._tid);
       t._tid = setTimeout(() => t.classList.remove("show"), 2400);
+    }
+
+    function decodeHtmlEntities(s) {
+      const txt = document.createElement("textarea");
+      txt.innerHTML = String(s || "");
+      return txt.value;
     }
 
     function escapeHtml(s) {
@@ -1538,18 +1811,39 @@ Autoimmune **IgG antibodies** against postsynaptic **nicotinic acetylcholine rec
              d.toLocaleTimeString(undefined, { hour: "2-digit", minute: "2-digit" });
     }
 
+    // Cleans both Markdown syntax and stray/unmatched '*' markers
     function stripMd(s) {
-      return String(s || "").replace(/\*\*(.+?)\*\*/g, "$1").replace(/\*(.+?)\*/g, "$1").replace(/^#{1,3}\s+/gm, "").replace(/\*+/g, "").trim();
+      return decodeHtmlEntities(String(s || ""))
+        .replace(/\*\*(.+?)\*\*/g, "$1")
+        .replace(/\*(.+?)\*/g, "$1")
+        .replace(/^#{1,3}\s+/gm, "")
+        .replace(/\*+/g, "")
+        .trim();
     }
 
     function loadAll() {
       try {
         const s = localStorage.getItem(LS_STATE);
-        stateMap = s ? JSON.parse(s) : JSON.parse(JSON.stringify(DEMO_STATE));
+        if (s) {
+          stateMap = JSON.parse(s);
+        } else if (EMBEDDED_BACKUP && EMBEDDED_BACKUP.state) {
+          stateMap = EMBEDDED_BACKUP.state;
+        } else {
+          stateMap = JSON.parse(JSON.stringify(DEMO_STATE));
+        }
+
         const im = localStorage.getItem(LS_IMGS);
-        imgMap = im ? JSON.parse(im) : JSON.parse(JSON.stringify(DEMO_IMAGES));
+        if (im) {
+          imgMap = JSON.parse(im);
+        } else if (EMBEDDED_BACKUP && EMBEDDED_BACKUP.images) {
+          imgMap = EMBEDDED_BACKUP.images;
+        } else {
+          imgMap = JSON.parse(JSON.stringify(DEMO_IMAGES));
+        }
+
         const p = localStorage.getItem(LS_PREFS);
         if (p) Object.assign(prefs, JSON.parse(p));
+        if (EMBEDDED_BACKUP && EMBEDDED_BACKUP.prefs) Object.assign(prefs, EMBEDDED_BACKUP.prefs);
       } catch (e) {
         stateMap = JSON.parse(JSON.stringify(DEMO_STATE));
         imgMap = JSON.parse(JSON.stringify(DEMO_IMAGES));
@@ -1560,16 +1854,13 @@ Autoimmune **IgG antibodies** against postsynaptic **nicotinic acetylcholine rec
     function saveImgs()  { try { localStorage.setItem(LS_IMGS, JSON.stringify(imgMap)); } catch (e) {} }
     function savePrefs() { try { localStorage.setItem(LS_PREFS, JSON.stringify(prefs)); } catch (e) {} }
 
-    /* ============================================================
-       5. RICH INLINE FORMATTER + EXACT-WORD SPAN INDEXER (ZERO RAW MD)
-       ============================================================ */
     function formatRichInlineToHtml(rawLine) {
-      // 1. Escape HTML first
-      let html = escapeHtml(rawLine);
-      // 2. Convert **bold** and *italic* without leaving raw symbols
+      const cleanLine = decodeHtmlEntities(String(rawLine || ""));
+      let html = escapeHtml(cleanLine);
       html = html.replace(/\*\*(.+?)\*\*/g, `<strong class="med-bold">$1</strong>`);
       html = html.replace(/\*(.+?)\*/g, `<em>$1</em>`);
-      // 3. Highlight drug names & classic medical eponyms outside HTML tags
+      // Remove any stray unmatched asterisks so raw '**' never leaks into UI
+      html = html.replace(/\*+/g, "");
       html = html.replace(/(<[^>]+>)|([^<]+)/g, (m, tag, txt) => {
         if (tag) return tag;
         let out = txt.replace(DRUG_REGEX, `<span class="med-drug">$1</span>`);
@@ -1579,18 +1870,16 @@ Autoimmune **IgG antibodies** against postsynaptic **nicotinic acetylcholine rec
       return html;
     }
 
-    // Walks any rendered container and wraps every word in <span class="k-word" data-widx="N">
-    // Preserves ALL rich tags (<strong>, <span class="med-drug">, <h2>, <li>, <td>) intact!
     function indexContainerWords(rootEl, isStreamMode) {
       activeWords = [];
-      let speechParts = [];
+      const speechParts = [];
       let charCursor = 0;
 
       const walker = document.createTreeWalker(rootEl, NodeFilter.SHOW_TEXT, {
         acceptNode(node) {
           if (!node.nodeValue || !node.nodeValue.trim()) return NodeFilter.FILTER_REJECT;
           const p = node.parentElement;
-          if (!p || p.closest(".st-block-label, .inline-del-btn, script, style")) return NodeFilter.FILTER_REJECT;
+          if (!p || p.closest(".st-block-label, .inline-del-btn, .st-cursor, script, style")) return NodeFilter.FILTER_REJECT;
           return NodeFilter.FILTER_ACCEPT;
         }
       });
@@ -1623,7 +1912,7 @@ Autoimmune **IgG antibodies** against postsynaptic **nicotinic acetylcholine rec
             const start = charCursor;
             const end = start + cleanWord.length;
             speechParts.push(cleanWord);
-            charCursor = end + 1; // +1 for joining space
+            charCursor = end + 1;
 
             activeWords.push({
               el: span,
@@ -1641,7 +1930,29 @@ Autoimmune **IgG antibodies** against postsynaptic **nicotinic acetylcholine rec
       activeSpeechStr = speechParts.join(" ");
     }
 
-    // Highlight ONLY the exact spoken word (Never entire sentence/paragraph!)
+    /* ============================================================
+       SINGLE SCROLL OWNER & TTS-DRIVEN REVEAL (NO TUG-OF-WAR)
+       ============================================================ */
+    function revealUpToWord(targetIdx) {
+      if (currentStudyTab !== "stream" || isMuted) return;
+      const isLyrics = (prefs.streamEffect === "lyrics");
+      for (let i = 0; i <= targetIdx && i < activeWords.length; i++) {
+        const w = activeWords[i];
+        if (w.el.classList.contains("k-hidden")) {
+          w.el.classList.remove("k-hidden");
+          w.el.textContent = w.fullText;
+        }
+        if (isLyrics) {
+          w.el.classList.remove("k-preview");
+        }
+      }
+      twWordIdx = Math.max(twWordIdx, Math.min(targetIdx + 1, activeWords.length));
+      if (twWordIdx >= activeWords.length) {
+        twDone = true;
+        if (cursorEl && cursorEl.parentNode) cursorEl.remove();
+      }
+    }
+
     function setKaraokeWord(wIdx, forceScroll) {
       if (wIdx === activeKaraokeIdx && !forceScroll) return;
       if (activeKaraokeIdx >= 0 && activeWords[activeKaraokeIdx]) {
@@ -1651,7 +1962,6 @@ Autoimmune **IgG antibodies** against postsynaptic **nicotinic acetylcholine rec
       if (wIdx < 0 || wIdx >= activeWords.length) return;
 
       const w = activeWords[wIdx];
-      // Ensure word is visible if user jumped ahead in stream mode
       if (w.el.classList.contains("k-hidden")) {
         w.el.classList.remove("k-hidden");
         w.el.textContent = w.fullText;
@@ -1659,13 +1969,20 @@ Autoimmune **IgG antibodies** against postsynaptic **nicotinic acetylcholine rec
       w.el.classList.remove("k-preview");
       w.el.classList.add("karaoke-active-word");
 
-      // Update active block styling in Stream Studio
+      // Sync revealed stream words to TTS when voice is active
+      if (currentStudyTab === "stream" && !isMuted) {
+        revealUpToWord(wIdx);
+      }
+
+      // Update active card border/glow
       if (currentStudyTab === "stream" && w.blockEl) {
         updateActiveStreamBlockClass(w.blockEl);
       }
 
-      // Throttled smooth dead-center auto-scroll
-      scrollWordIntoCenter(w.el, forceScroll);
+      // Single scroll owner: when unmuted, ONLY TTS word changes scroll; when muted, ONLY typewriter scrolls
+      if ((!isMuted && currentStudyTab === "stream") || forceScroll || currentStudyTab !== "stream") {
+        scrollWordIntoCenter(w.el, forceScroll);
+      }
     }
 
     function clearKaraokeWord() {
@@ -1697,7 +2014,7 @@ Autoimmune **IgG antibodies** against postsynaptic **nicotinic acetylcholine rec
 
     function scrollWordIntoCenter(el, force) {
       const now = performance.now();
-      if (!force && now - lastAutoScrollMs < 240) return;
+      if (!force && now - lastAutoScrollMs < 320) return;
 
       if (currentStudyTab === "stream") {
         const box = document.getElementById("streamScrollBox");
@@ -1705,12 +2022,13 @@ Autoimmune **IgG antibodies** against postsynaptic **nicotinic acetylcholine rec
         const bRect = box.getBoundingClientRect();
         const eRect = el.getBoundingClientRect();
         const relY = eRect.top - bRect.top;
-        const centerTarget = bRect.height * 0.46;
-        // Only scroll if drifted outside comfortable center band (±55px)
-        if (force || Math.abs(relY - centerTarget) > 55) {
+        const centerTarget = bRect.height * 0.45;
+        // Wide comfortable band (28% to 68%) prevents micro-bouncing on every word
+        const outOfBand = relY < bRect.height * 0.28 || relY > bRect.height * 0.68;
+        if (force || outOfBand) {
           lastAutoScrollMs = now;
           const targetTop = box.scrollTop + relY - centerTarget + (eRect.height / 2);
-          box.scrollTo({ top: Math.max(0, targetTop), behavior: "smooth" });
+          box.scrollTo({ top: Math.max(0, targetTop), behavior: "auto" });
         }
       } else {
         const modal = document.getElementById("readerModal");
@@ -1719,13 +2037,13 @@ Autoimmune **IgG antibodies** against postsynaptic **nicotinic acetylcholine rec
         const vh = window.innerHeight;
         if (force || eRect.top < vh * 0.25 || eRect.bottom > vh * 0.72) {
           lastAutoScrollMs = now;
-          el.scrollIntoView({ behavior: "smooth", block: "center" });
+          el.scrollIntoView({ behavior: "auto", block: "center" });
         }
       }
     }
 
     /* ============================================================
-       6. CONTINUOUS ZERO-PAUSE rAF TYPEWRITER ENGINE
+       6. MUTED-MODE rAF TYPEWRITER ENGINE (ONLY WHEN VOICE IS MUTED)
        ============================================================ */
     function ensureCursorEl() {
       if (!cursorEl) {
@@ -1760,7 +2078,7 @@ Autoimmune **IgG antibodies** against postsynaptic **nicotinic acetylcholine rec
       twDone = (twWordIdx >= activeWords.length);
     }
 
-    function startContinuousTypewriter(startFromIdx) {
+    function startMutedTypewriter(startFromIdx) {
       cancelAnimationFrame(streamRafId);
       streamRafId = null;
       prepareStreamWordsForEffect(startFromIdx);
@@ -1771,14 +2089,13 @@ Autoimmune **IgG antibodies** against postsynaptic **nicotinic acetylcholine rec
       const DECRYPT = "01#$%@&*+=<>?ABCDEF";
 
       function tick(now) {
-        if (!isSpeaking || isPaused || currentStudyTab !== "stream") return;
-        const dt = Math.min(80, now - lastRafTime); // Cap dt for tab-switch safety
+        if (!isSpeaking || isPaused || currentStudyTab !== "stream" || !isMuted) return;
+        const dt = Math.min(80, now - lastRafTime);
         lastRafTime = now;
 
         const eff = prefs.streamEffect;
         const speed = prefs.typingSpeed || 1.0;
 
-        // Lyrics Sweep: reveal word-by-word smoothly synced
         if (eff === "lyrics") {
           const wordsPerSec = 3.2 * speed;
           charAccumulator += (dt / 1000) * wordsPerSec;
@@ -1786,19 +2103,18 @@ Autoimmune **IgG antibodies** against postsynaptic **nicotinic acetylcholine rec
             charAccumulator -= 1;
             const w = activeWords[twWordIdx];
             w.el.classList.remove("k-preview");
-            if (isMuted) setKaraokeWord(twWordIdx, false);
+            setKaraokeWord(twWordIdx, false);
             twWordIdx++;
           }
           if (twWordIdx < activeWords.length) {
             streamRafId = requestAnimationFrame(tick);
           } else {
             twDone = true;
-            if (isMuted) onPlaybackComplete();
+            onPlaybackComplete();
           }
           return;
         }
 
-        // Token Stream: word-by-word burst with glowing caret
         if (eff === "token") {
           const wordsPerSec = 5.5 * speed;
           charAccumulator += (dt / 1000) * wordsPerSec;
@@ -1808,26 +2124,28 @@ Autoimmune **IgG antibodies** against postsynaptic **nicotinic acetylcholine rec
             w.el.classList.remove("k-hidden");
             w.el.textContent = w.fullText;
             w.el.classList.add("st-tok-pop");
-            w.el.after(cur);
-            if (isMuted) setKaraokeWord(twWordIdx, false);
-            else scrollWordIntoCenter(cur, false);
             if (w.blockEl) updateActiveStreamBlockClass(w.blockEl);
+            setKaraokeWord(twWordIdx, false);
             twWordIdx++;
           }
           if (twWordIdx < activeWords.length) {
+            const nextW = activeWords[twWordIdx];
+            if (nextW && nextW.el && nextW.el.parentNode) {
+              nextW.el.parentNode.insertBefore(cur, nextW.el);
+            }
             streamRafId = requestAnimationFrame(tick);
           } else {
             twDone = true;
-            if (isMuted) onPlaybackComplete();
+            if (cur.parentNode) cur.remove();
+            onPlaybackComplete();
           }
           return;
         }
 
-        // Continuous Character-by-Character Effects (Classic Typewriter, Decrypt, Glow Wave, Laser Scan)
-        // ZERO pauses between headings, paragraphs, bullets, or table cells!
         const baseCps = (eff === "laser") ? 52 : (eff === "decrypt" ? 34 : 32);
         charAccumulator += (dt / 1000) * baseCps * speed;
 
+        let wordAdvanced = false;
         while (charAccumulator >= 1 && twWordIdx < activeWords.length) {
           charAccumulator -= 1;
           const w = activeWords[twWordIdx];
@@ -1835,7 +2153,7 @@ Autoimmune **IgG antibodies** against postsynaptic **nicotinic acetylcholine rec
           if (twCharIdx === 0) {
             w.el.classList.remove("k-hidden");
             if (w.blockEl) updateActiveStreamBlockClass(w.blockEl);
-            if (isMuted) setKaraokeWord(twWordIdx, false);
+            setKaraokeWord(twWordIdx, false);
           }
 
           twCharIdx++;
@@ -1845,10 +2163,9 @@ Autoimmune **IgG antibodies** against postsynaptic **nicotinic acetylcholine rec
               w.el.classList.add("st-glow-recent");
               setTimeout(() => w.el.classList.remove("st-glow-recent"), 260);
             }
-            w.el.after(cur);
-            scrollWordIntoCenter(cur, false);
             twWordIdx++;
             twCharIdx = 0;
+            wordAdvanced = true;
           } else {
             if (eff === "decrypt") {
               const rnd = DECRYPT[Math.floor(Math.random() * DECRYPT.length)];
@@ -1856,7 +2173,13 @@ Autoimmune **IgG antibodies** against postsynaptic **nicotinic acetylcholine rec
             } else {
               w.el.textContent = w.fullText.slice(0, twCharIdx);
             }
-            w.el.after(cur);
+          }
+        }
+
+        if (wordAdvanced && twWordIdx < activeWords.length) {
+          const activeW = activeWords[twWordIdx];
+          if (activeW && activeW.el && activeW.el.parentNode) {
+            activeW.el.parentNode.insertBefore(cur, activeW.el);
           }
         }
 
@@ -1864,7 +2187,8 @@ Autoimmune **IgG antibodies** against postsynaptic **nicotinic acetylcholine rec
           streamRafId = requestAnimationFrame(tick);
         } else {
           twDone = true;
-          if (isMuted) onPlaybackComplete();
+          if (cur.parentNode) cur.remove();
+          onPlaybackComplete();
         }
       }
 
@@ -1875,7 +2199,6 @@ Autoimmune **IgG antibodies** against postsynaptic **nicotinic acetylcholine rec
        7. EXACT-WORD SPEECH & AUDIO KARAOKE SYNCHRONIZATION
        ============================================================ */
     function findWordIdxByCharOffset(charIdx) {
-      // Binary search over activeWords[speechStartWordIdx..] using exact charStart/charEnd
       let lo = speechStartWordIdx, hi = activeWords.length - 1, ans = lo;
       while (lo <= hi) {
         const mid = (lo + hi) >> 1;
@@ -1897,11 +2220,11 @@ Autoimmune **IgG antibodies** against postsynaptic **nicotinic acetylcholine rec
         if (idx >= activeWords.length) return;
         setKaraokeWord(idx, false);
         const wLen = activeWords[idx].weight;
-        const ms = Math.max(120, Math.round((wLen * 58 + 75) / (prefs.ttsSpeed || 1.0)));
+        const ms = Math.max(150, Math.round((wLen * 64 + 85) / (prefs.ttsSpeed || 1.0)));
         idx++;
         fallbackWordTimer = setTimeout(step, ms);
       }
-      fallbackWordTimer = setTimeout(step, 180);
+      fallbackWordTimer = setTimeout(step, 220);
     }
 
     function startAudioElementKaraokeSync() {
@@ -1936,29 +2259,35 @@ Autoimmune **IgG antibodies** against postsynaptic **nicotinic acetylcholine rec
       gotRealBoundary = false;
       updatePlaybackUI();
 
-      // In Stream Studio, start continuous typewriter from this exact word
-      if (currentStudyTab === "stream") {
-        startContinuousTypewriter(safeIdx);
-      }
-
-      // If Muted, typewriter alone drives Karaoke highlight
+      // If Muted, typewriter owns reveal & scroll
       if (isMuted) {
-        setKaraokeWord(safeIdx, true);
+        if (currentStudyTab === "stream") {
+          startMutedTypewriter(safeIdx);
+        } else {
+          setKaraokeWord(safeIdx, true);
+        }
         return;
       }
 
-      // If Local MP3 engine selected & file exists
+      // If Voice is ON in Stream Studio, hide upcoming words and let TTS reveal them in sync
+      if (currentStudyTab === "stream") {
+        prepareStreamWordsForEffect(safeIdx);
+      }
+
       if (prefs.ttsEngine === "mp3" && currentIdx >= 0 && localMp3Map[HAQS[currentIdx].id]) {
         const rec = localMp3Map[HAQS[currentIdx].id];
-        ttsAudioPlayer.src = URL.createObjectURL(rec.blob);
+        if (activeAudioBlobUrl) { try { URL.revokeObjectURL(activeAudioBlobUrl); } catch (e) {} }
+        activeAudioBlobUrl = URL.createObjectURL(rec.blob);
+        ttsAudioPlayer.src = activeAudioBlobUrl;
         ttsAudioPlayer.playbackRate = prefs.ttsSpeed || 1.0;
         ttsAudioPlayer.onended = () => onPlaybackComplete();
+        setKaraokeWord(safeIdx, true);
         ttsAudioPlayer.play().then(() => startAudioElementKaraokeSync()).catch(() => {});
         return;
       }
 
-      // Device SpeechSynthesis with exact utterance.onboundary word tracking
       if (!("speechSynthesis" in window)) {
+        if (currentStudyTab === "stream") revealUpToWord(activeWords.length - 1);
         setKaraokeWord(safeIdx, true);
         return;
       }
@@ -1968,7 +2297,7 @@ Autoimmune **IgG antibodies** against postsynaptic **nicotinic acetylcholine rec
       if (!textToSpeak.trim()) { onPlaybackComplete(); return; }
 
       setKaraokeWord(safeIdx, true);
-      window.speechSynthesis.cancel();
+      try { window.speechSynthesis.cancel(); } catch (e) {}
       const utter = new SpeechSynthesisUtterance(textToSpeak);
       utter.rate = prefs.ttsSpeed || 1.0;
       const v = availableVoices.find(x => x.voiceURI === prefs.ttsVoiceURI);
@@ -1988,6 +2317,7 @@ Autoimmune **IgG antibodies** against postsynaptic **nicotinic acetylcholine rec
       utter.onend = () => {
         if (!isSpeaking || isPaused) return;
         clearTimeout(fallbackWordTimer);
+        if (currentStudyTab === "stream") revealUpToWord(activeWords.length - 1);
         onPlaybackComplete();
       };
       utter.onerror = () => {
@@ -1995,7 +2325,6 @@ Autoimmune **IgG antibodies** against postsynaptic **nicotinic acetylcholine rec
       };
 
       window.speechSynthesis.speak(utter);
-      // Calibrated fallback ONLY if browser does not fire onboundary
       startFallbackWordTracker(safeIdx);
     }
 
@@ -2013,7 +2342,7 @@ Autoimmune **IgG antibodies** against postsynaptic **nicotinic acetylcholine rec
       cancelAnimationFrame(audioSyncRafId); audioSyncRafId = null;
       clearTimeout(fallbackWordTimer); fallbackWordTimer = null;
       if ("speechSynthesis" in window) { try { window.speechSynthesis.cancel(); } catch (e) {} }
-      try { ttsAudioPlayer.pause(); ttsAudioPlayer.currentTime = 0; } catch (e) {}
+      try { ttsAudioPlayer.pause(); ttsAudioPlayer.currentTime = 0; ttsAudioPlayer.onended = null; } catch (e) {}
       if (cursorEl && cursorEl.parentNode) cursorEl.remove();
       isSpeaking = false; isPaused = false;
       clearKaraokeWord();
@@ -2031,9 +2360,9 @@ Autoimmune **IgG antibodies** against postsynaptic **nicotinic acetylcholine rec
       } else if (isPaused) {
         isPaused = false;
         updatePlaybackUI();
-        if (currentStudyTab === "stream" && !twDone) {
+        if (isMuted && currentStudyTab === "stream" && !twDone) {
           lastRafTime = performance.now();
-          startContinuousTypewriter(twWordIdx);
+          startMutedTypewriter(twWordIdx);
         }
         if (!isMuted) {
           if (prefs.ttsEngine === "mp3" && ttsAudioPlayer.src) {
@@ -2048,7 +2377,7 @@ Autoimmune **IgG antibodies** against postsynaptic **nicotinic acetylcholine rec
     }
 
     /* ============================================================
-       8. THEME CONTROLS & LAYER 1 RENDERING
+       8. THEME CONTROLS & LAYER 1 RENDERING (ALL 411 QUESTIONS)
        ============================================================ */
     function initThemeAndEffectControls() {
       document.getElementById("l1ThemeSelect").innerHTML = READING_THEMES.map(t => `<option value="${t.id}">${t.name}</option>`).join("");
@@ -2105,8 +2434,8 @@ Autoimmune **IgG antibodies** against postsynaptic **nicotinic acetylcholine rec
       prefs.streamEffect = e.target.value;
       savePrefs();
       showToast("Effect: " + STREAM_EFFECTS.find(x => x.id === prefs.streamEffect).name);
-      if (currentStudyTab === "stream" && isSpeaking && !isPaused) {
-        startContinuousTypewriter(twWordIdx);
+      if (currentStudyTab === "stream" && isSpeaking && !isPaused && isMuted) {
+        startMutedTypewriter(twWordIdx);
       }
     });
     document.getElementById("streamTypeSpeedSelect").addEventListener("change", e => {
@@ -2143,7 +2472,7 @@ Autoimmune **IgG antibodies** against postsynaptic **nicotinic acetylcholine rec
         if (currentFilter === "yellow" && conf !== "yellow") return;
         if (currentFilter === "red" && conf !== "red") return;
         if (qLower) {
-          const hay = (q.text + " " + q.chapter + " " + (st.text || "")).toLowerCase();
+          const hay = (q.text + " " + q.chapter + " " + (st.text || "") + " " + (st.crisp || "") + " " + (st.revision || "")).toLowerCase();
           if (!hay.includes(qLower)) return;
         }
 
@@ -2151,7 +2480,8 @@ Autoimmune **IgG antibodies** against postsynaptic **nicotinic acetylcholine rec
         if (q.subsection !== lastSub) { lastSub = q.subsection; lastTier = ""; html += `<div class="sub-heading">${escapeHtml(q.subsection)}</div>`; }
         if (q.tier !== lastTier) {
           lastTier = q.tier;
-          html += `<div class="tier-heading">${escapeHtml(q.tier.endsWith("s") ? q.tier : q.tier + "s")}</div>`;
+          const tLabel = (q.tier.endsWith("s") || q.tier === "Extra Edge") ? q.tier : q.tier + "s";
+          html += `<div class="tier-heading">${escapeHtml(tLabel)}</div>`;
         }
 
         const imgs = (imgMap[q.id] || []).length;
@@ -2304,7 +2634,7 @@ Autoimmune **IgG antibodies** against postsynaptic **nicotinic acetylcholine rec
         }
         closeUl();
         if (isRecall) {
-          html += `<p>${escapeHtml(t).replace(/\*\*(.+?)\*\*/g, `<span class="blur-chip">$1</span>`)}</p>`;
+          html += `<p>${escapeHtml(stripMd(t)).replace(/\*\*(.+?)\*\*/g, `<span class="blur-chip">$1</span>`)}</p>`;
         } else {
           html += `<p>${formatRichInlineToHtml(t)}</p>`;
         }
@@ -2347,11 +2677,8 @@ Autoimmune **IgG antibodies** against postsynaptic **nicotinic acetylcholine rec
           }));
           upd();
         } else {
-          // Index every single word in Question + Answer for exact-word Karaoke!
           const qTitleEl = document.getElementById("modalQuestion");
-          qTitleEl.innerHTML = escapeHtml(`${q.qNum}. ${q.text}`);
-          const virtualWrapper = document.createElement("div");
-          // Index question words first, then answer words
+          qTitleEl.textContent = `${q.qNum}. ${decodeHtmlEntities(q.text)}`;
           indexContainerWords(qTitleEl, false);
           const qWords = activeWords.slice();
           const qStr = activeSpeechStr;
@@ -2364,7 +2691,7 @@ Autoimmune **IgG antibodies** against postsynaptic **nicotinic acetylcholine rec
             w.el.onclick = (ev) => { ev.stopPropagation(); startFromWordIndex(qWords.length + i); };
           });
           activeWords = qWords.concat(activeWords);
-          activeSpeechStr = qStr + " " + activeSpeechStr;
+          activeSpeechStr = qStr + (activeSpeechStr ? " " + activeSpeechStr : "");
         }
       }
       renderDiagrams(q.id);
@@ -2383,7 +2710,6 @@ Autoimmune **IgG antibodies** against postsynaptic **nicotinic acetylcholine rec
         container.appendChild(div);
       };
 
-      // Block 0: High-Yield Question (Read first!)
       addBlock("heading", `HIGH-YIELD QUESTION • ${q.chapter}`, formatRichInlineToHtml(`Question ${q.qNum}. ${q.text}`));
 
       if (!raw.trim()) {
@@ -2440,7 +2766,6 @@ Autoimmune **IgG antibodies** against postsynaptic **nicotinic acetylcholine rec
         container.appendChild(div);
       });
 
-      // Pre-index ALL words once (zero DOM re-renders during streaming!)
       indexContainerWords(container, true);
       if (container.children[0]) {
         container.children[0].classList.remove("upcoming");
@@ -2457,7 +2782,7 @@ Autoimmune **IgG antibodies** against postsynaptic **nicotinic acetylcholine rec
       const eng = all.filter(v => /^en/i.test(v.lang));
       availableVoices = eng.length ? eng : all;
       document.getElementById("ttsVoiceSelect").innerHTML = `<option value="">Default Device Voice</option>` +
-        availableVoices.map(v => `<option value="${escapeHtml(v.voiceURI)}">${escapeHtml(v.name)} (${v.lang})</option>`).join("");
+        availableVoices.map(v => `<option value="${escapeHtml(v.voiceURI)}">${escapeHtml(v.name)} (${escapeHtml(v.lang)})</option>`).join("");
       if (prefs.ttsVoiceURI) document.getElementById("ttsVoiceSelect").value = prefs.ttsVoiceURI;
     }
     if ("speechSynthesis" in window) { loadVoices(); window.speechSynthesis.onvoiceschanged = loadVoices; }
@@ -2533,7 +2858,7 @@ Autoimmune **IgG antibodies** against postsynaptic **nicotinic acetylcholine rec
       currentIdx = idx;
       const q = HAQS[idx];
       document.getElementById("modalCrumb").textContent = `${q.chapter} • ${q.subsection} • ${q.tier} ${q.qNum}`;
-      document.getElementById("modalQuestion").textContent = `${q.qNum}. ${q.text}`;
+      document.getElementById("modalQuestion").textContent = `${q.qNum}. ${decodeHtmlEntities(q.text)}`;
       renderTimestamps(q.id);
       syncHeaderState(q.id);
       isEditMode = false;
@@ -2563,7 +2888,7 @@ Autoimmune **IgG antibodies** against postsynaptic **nicotinic acetylcholine rec
         m.classList.add("stream-mode");
         if (currentIdx >= 0) {
           buildStreamDom(HAQS[currentIdx]);
-          if (autoStart) setTimeout(() => startFromWordIndex(0), 160);
+          if (autoStart) setTimeout(() => startFromWordIndex(0), 140);
         }
       } else {
         classicEl.style.display = "block";
@@ -2655,7 +2980,6 @@ Autoimmune **IgG antibodies** against postsynaptic **nicotinic acetylcholine rec
       document.getElementById("diagramsAccArrow").textContent = acc.classList.contains("open") ? "▴" : "▾";
     });
 
-    // Core Navigation & Action Wiring
     document.getElementById("modeClassicBtn").addEventListener("click", () => setStudyTab("classic", false));
     document.getElementById("modeStreamBtn").addEventListener("click", () => setStudyTab("stream", true));
     document.getElementById("modeRecallBtn").addEventListener("click", () => setStudyTab("recall", false));
@@ -2703,7 +3027,18 @@ Autoimmune **IgG antibodies** against postsynaptic **nicotinic acetylcholine rec
 
     document.getElementById("soVoiceBtn").addEventListener("click", () => {
       isMuted = !isMuted;
-      if (isMuted && "speechSynthesis" in window) window.speechSynthesis.cancel();
+      if (isMuted) {
+        if ("speechSynthesis" in window) { try { window.speechSynthesis.cancel(); } catch (e) {} }
+        clearTimeout(fallbackWordTimer);
+        if (currentStudyTab === "stream" && isSpeaking && !isPaused) {
+          startMutedTypewriter(twWordIdx);
+        }
+      } else {
+        cancelAnimationFrame(streamRafId);
+        if (currentStudyTab === "stream" && isSpeaking && !isPaused) {
+          startFromWordIndex(Math.max(0, twWordIdx - 1));
+        }
+      }
       updatePlaybackUI();
     });
 
@@ -2759,7 +3094,6 @@ Autoimmune **IgG antibodies** against postsynaptic **nicotinic acetylcholine rec
       document.getElementById("recallStats").textContent = `0 / ${chips.length}`;
     });
 
-    // AI Answer Generator
     document.getElementById("aiGenOpenBtn").addEventListener("click", async () => {
       closeAllPopovers();
       if (currentIdx < 0) return;
@@ -2808,7 +3142,6 @@ Exam Pearl: Add your Gemini/OpenAI API key in Sync → 🎧 Audio & AI for live 
       showToast("✨ Answer generated!");
     });
 
-    // Direct PDF Upload
     if (window.pdfjsLib) {
       pdfjsLib.GlobalWorkerOptions.workerSrc = "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js";
     }
@@ -2849,7 +3182,6 @@ Exam Pearl: Add your Gemini/OpenAI API key in Sync → 🎧 Audio & AI for live 
       e.target.value = "";
     });
 
-    // Image Cleaner
     let cleanQid = null, cleanIdx = -1, cleanImg = null;
     function openImageCleaner(qid, idx, src) {
       cleanQid = qid; cleanIdx = idx;
@@ -2893,7 +3225,6 @@ Exam Pearl: Add your Gemini/OpenAI API key in Sync → 🎧 Audio & AI for live 
       document.getElementById("cleanerModal").classList.remove("open");
     });
 
-    // Photos, Web Images, More Actions, Audio Popover & Sync Hub
     document.getElementById("choosePhotoBtn").addEventListener("click", () => document.getElementById("photoFileInput").click());
     document.getElementById("inlineInsertPhotoBtn").addEventListener("click", () => document.getElementById("photoFileInput").click());
     document.getElementById("photoFileInput").addEventListener("change", e => {
@@ -2951,12 +3282,58 @@ Exam Pearl: Add your Gemini/OpenAI API key in Sync → 🎧 Audio & AI for live 
     document.getElementById("saveElevenBtn").addEventListener("click", () => { prefs.elevenKey = document.getElementById("elevenKeyInput").value.trim(); savePrefs(); showToast("ElevenLabs key saved!"); });
     document.getElementById("demoFbSignBtn").addEventListener("click", () => showToast("Google Sign-In ready in production build"));
     document.getElementById("demoFbPushBtn").addEventListener("click", () => showToast("Synced notes + subcollection images ✓"));
-    document.getElementById("saveSelfHtmlBtn").addEventListener("click", () => showToast("Self-contained HTML export ready"));
+
+    document.getElementById("saveSelfHtmlBtn").addEventListener("click", () => {
+      const payload = { state: stateMap, images: imgMap, prefs: prefs, exportedAt: Date.now() };
+      const marker = "const EMBEDDED_BACKUP = null; // __EMBEDDED_BACKUP_MARKER__";
+      const replacement = "const EMBEDDED_BACKUP = " + JSON.stringify(payload) + "; // __EMBEDDED_BACKUP_MARKER__";
+      let docHtml = "<!DOCTYPE html>\n" + document.documentElement.outerHTML;
+      if (docHtml.includes(marker)) {
+        docHtml = docHtml.replace(marker, replacement);
+      } else {
+        docHtml = docHtml.replace(/const EMBEDDED_BACKUP = .*?; \/\/ __EMBEDDED_BACKUP_MARKER__/, replacement);
+      }
+      const blob = new Blob([docHtml], { type: "text/html" });
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = "MED_HAQ_v9.4_Recovered.html";
+      a.click();
+      showToast("Saved self-contained HTML!");
+    });
+
     document.getElementById("exportBtn").addEventListener("click", () => {
-      const blob = new Blob([JSON.stringify({ state: stateMap, images: imgMap, exportedAt: Date.now() }, null, 2)], { type: "application/json" });
+      const blob = new Blob([JSON.stringify({ state: stateMap, images: imgMap, prefs: prefs, exportedAt: Date.now() }, null, 2)], { type: "application/json" });
       const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = "HAQ_MED_v94_Backup.json"; a.click();
       showToast("Backup exported!");
     });
+
+    document.getElementById("importBtn").addEventListener("click", () => document.getElementById("importFile").click());
+    document.getElementById("importFile").addEventListener("change", e => {
+      const f = e.target.files[0]; if (!f) return;
+      const r = new FileReader();
+      r.onload = ev => {
+        try {
+          const data = JSON.parse(ev.target.result);
+          if (data.state) {
+            for (const k of Object.keys(data.state)) {
+              stateMap[k] = Object.assign({}, stateMap[k] || {}, data.state[k], { importedAt: Date.now() });
+            }
+            saveState();
+          }
+          if (data.images) {
+            for (const k of Object.keys(data.images)) {
+              imgMap[k] = data.images[k];
+            }
+            saveImgs();
+          }
+          renderSheet();
+          showToast("Backup merged!");
+        } catch (err) { showToast("Invalid JSON backup"); }
+      };
+      r.readAsText(f);
+      e.target.value = "";
+    });
+
     document.getElementById("bulkDelAllBtn").addEventListener("click", () => {
       if (document.getElementById("wipeConfirmInput").value.trim() !== "DELETE") { showToast('Type "DELETE" first'); return; }
       stateMap = {}; saveState(); renderSheet(); document.getElementById("wipeConfirmInput").value = ""; showToast("All answers wiped");
