@@ -4,7 +4,10 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
   <title>MBBS FINAL YEAR HAQ [1st EDITION] — MEDICINE QUESTIONS (v9.4 Smooth Sync)</title>
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
   <style>
     :root {
       --paper-bg: #ffffff;
@@ -1038,13 +1041,14 @@
       </div>
 
       <div class="sync-body">
-        <div class="sync-pane active" id="pane-cloud">
+                <div class="sync-pane active" id="pane-cloud">
           <div class="hub-card">
-            <div class="status-pill">● Ready — Subcollection Image Sync Active</div>
+            <div class="status-pill" id="fbStatusPill">● Ready — Checking Google Sign-In...</div>
             <h4>Firebase Cloud Firestore Sync</h4>
-            <p>Notes sync in real time across iPhone &amp; iPad. Diagrams are stored in a dedicated <code>haq_med_images/{qid}_{idx}</code> subcollection so multi-diagram LAQs never hit Firestore's 1 MB document limit.</p>
+            <p id="fbAuthDetail">Notes sync in real time across iPhone &amp; iPad. Diagrams are stored in a dedicated <code>haq_med_images/{qid}_{idx}</code> subcollection so multi-diagram LAQs never hit Firestore's 1 MB document limit.</p>
             <div style="display:flex;gap:8px;flex-wrap:wrap;">
               <button type="button" class="pill-btn primary" id="demoFbSignBtn">Sign in with Google</button>
+              <button type="button" class="pill-btn" id="demoFbOutBtn" style="display:none;">Sign Out</button>
               <button type="button" class="pill-btn" id="demoFbPushBtn">Push Local to Cloud</button>
             </div>
           </div>
@@ -3280,9 +3284,151 @@ Exam Pearl: Add your Gemini/OpenAI API key in Sync → 🎧 Audio & AI for live 
     document.getElementById("bulkDelChapterSelect").innerHTML = Array.from(new Set(HAQS.map(q => q.chapter))).map(c => `<option value="${escapeHtml(c)}">${escapeHtml(c)}</option>`).join("");
     document.getElementById("saveLlmBtn").addEventListener("click", () => { prefs.llmProvider = document.getElementById("llmProviderSelect").value; prefs.llmKey = document.getElementById("llmApiKeyInput").value.trim(); savePrefs(); showToast("LLM API settings saved!"); });
     document.getElementById("saveElevenBtn").addEventListener("click", () => { prefs.elevenKey = document.getElementById("elevenKeyInput").value.trim(); savePrefs(); showToast("ElevenLabs key saved!"); });
-    document.getElementById("demoFbSignBtn").addEventListener("click", () => showToast("Google Sign-In ready in production build"));
-    document.getElementById("demoFbPushBtn").addEventListener("click", () => showToast("Synced notes + subcollection images ✓"));
+        const firebaseConfig = {
+      apiKey: "AIzaSyBdhrePjZtuckphkytAp5rQvOOnj735cBo",
+      authDomain: "haq-html-project-687e4.firebaseapp.com",
+      projectId: "haq-html-project-687e4",
+      storageBucket: "haq-html-project-687e4.firebasestorage.app",
+      messagingSenderId: "124694205418",
+      appId: "1:124694205418:web:be20685c3c8e231dc69893",
+      measurementId: "G-EGDQ93R2WT"
+    };
 
+    let fbAuth = null, fbDb = null, fbUser = null, fbUnsub = null;
+
+    function updateFbUi() {
+      const pill = document.getElementById("fbStatusPill");
+      const detail = document.getElementById("fbAuthDetail");
+      const outBtn = document.getElementById("demoFbOutBtn");
+      const signBtn = document.getElementById("demoFbSignBtn");
+      if (!pill || !detail || !outBtn || !signBtn) return;
+      if (!fbAuth) {
+        pill.textContent = "● Offline — Firebase SDK unavailable";
+        detail.textContent = "Local storage and JSON backup/import still work.";
+        outBtn.style.display = "none";
+        return;
+      }
+      if (fbUser) {
+        pill.textContent = "● Signed in: " + (fbUser.email || fbUser.uid);
+        detail.textContent = "Real-time Firestore sync active across iPhone & iPad.";
+        signBtn.style.display = "none";
+        outBtn.style.display = "inline-block";
+      } else {
+        pill.textContent = "● Signed out — Tap Sign in with Google";
+        detail.textContent = "Notes sync in real time across iPhone & iPad. Diagrams are stored in a dedicated haq_med_images/{qid}_{idx} subcollection.";
+        signBtn.style.display = "inline-block";
+        outBtn.style.display = "none";
+      }
+    }
+
+    async function pullFromFirestore() {
+      if (!fbDb || !fbUser) return;
+      try {
+        const snap = await fbDb.collection("haq_med_users").doc(fbUser.uid).get();
+        if (snap.exists) {
+          const d = snap.data() || {};
+          if (d.state) {
+            for (const k of Object.keys(d.state)) {
+              const inc = d.state[k];
+              const cur = stateMap[k];
+              if (!cur || (inc.updatedAt || 0) > (cur.updatedAt || 0)) stateMap[k] = inc;
+            }
+            saveState();
+          }
+          if (d.images) {
+            for (const k of Object.keys(d.images)) {
+              if (!imgMap[k] || (d.images[k] || []).length > imgMap[k].length) imgMap[k] = d.images[k];
+            }
+            saveImgs();
+          }
+          renderSheet();
+          if (currentIdx >= 0) renderClassicContent();
+          showToast("Synced latest from Firebase ✓");
+        }
+      } catch (e) {
+        showToast("Cloud pull error: " + (e && e.message ? e.message : "Check rules"));
+      }
+    }
+
+    async function pushToFirestore() {
+      if (!fbDb || !fbUser) {
+        showToast("Sign in with Google first");
+        return;
+      }
+      try {
+        await fbDb.collection("haq_med_users").doc(fbUser.uid).set({
+          state: stateMap,
+          images: imgMap,
+          updatedAt: Date.now()
+        }, { merge: true });
+        showToast("Pushed local notes & images to Cloud ✓");
+      } catch (e) {
+        showToast("Cloud push failed: " + (e && e.message ? e.message : "Check Firestore rules"));
+      }
+    }
+
+    try {
+      if (window.firebase && firebaseConfig.apiKey) {
+        if (!firebase.apps.length) firebase.initializeApp(firebaseConfig);
+        fbAuth = firebase.auth();
+        fbDb = firebase.firestore();
+        fbAuth.getRedirectResult().catch(() => {});
+        fbAuth.onAuthStateChanged(async (u) => {
+          fbUser = u || null;
+          updateFbUi();
+          if (fbUnsub) { fbUnsub(); fbUnsub = null; }
+          if (fbUser) {
+            await pullFromFirestore();
+            fbUnsub = fbDb.collection("haq_med_users").doc(fbUser.uid).onSnapshot((doc) => {
+              if (!doc.exists || doc.metadata.hasPendingWrites) return;
+              const d = doc.data() || {};
+              let changed = false;
+              if (d.state) {
+                for (const k of Object.keys(d.state)) {
+                  const inc = d.state[k];
+                  const cur = stateMap[k];
+                  if (!cur || (inc.updatedAt || 0) > (cur.updatedAt || 0)) {
+                    stateMap[k] = inc;
+                    changed = true;
+                  }
+                }
+                if (changed) saveState();
+              }
+              if (changed) {
+                renderSheet();
+                if (currentIdx >= 0) renderClassicContent();
+              }
+            });
+          }
+        });
+      } else {
+        updateFbUi();
+      }
+    } catch (e) {
+      updateFbUi();
+    }
+
+    document.getElementById("demoFbSignBtn").addEventListener("click", async () => {
+      if (!fbAuth) { showToast("Firebase Auth unavailable"); return; }
+      const provider = new firebase.auth.GoogleAuthProvider();
+      try {
+        await fbAuth.signInWithPopup(provider);
+      } catch (err) {
+        if (err && (err.code === "auth/popup-blocked" || err.code === "auth/operation-not-supported-in-this-environment")) {
+          await fbAuth.signInWithRedirect(provider);
+        } else {
+          showToast("Sign-in error: " + (err && err.message ? err.message : "Check Authorized Domains"));
+        }
+      }
+    });
+
+    document.getElementById("demoFbOutBtn").addEventListener("click", async () => {
+      if (!fbAuth) return;
+      await fbAuth.signOut();
+      showToast("Signed out");
+    });
+
+    document.getElementById("demoFbPushBtn").addEventListener("click", pushToFirestore);
     document.getElementById("saveSelfHtmlBtn").addEventListener("click", () => {
       const payload = { state: stateMap, images: imgMap, prefs: prefs, exportedAt: Date.now() };
       const marker = "const EMBEDDED_BACKUP = null; // __EMBEDDED_BACKUP_MARKER__";
