@@ -391,17 +391,47 @@
       width: 250px; flex-shrink: 0; position: sticky; top: 64px; border-radius: 12px;
       overflow: hidden; border: 1.5px solid var(--mb); background: var(--ms);
       box-shadow: 0 6px 20px rgba(0, 0, 0, 0.16);
+      display: none;
     }
-    .companion-img-wrap { position: relative; width: 100%; }
-    .companion-img-wrap img { width: 100%; height: auto; display: block; cursor: zoom-in; }
-    .companion-actions { display: flex; gap: 6px; padding: 8px; justify-content: center; border-top: 1px solid var(--mb); }
+    .companion-card.has-images {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      padding: 10px;
+      max-height: 78vh;
+      overflow-y: auto;
+    }
+    .companion-multi-item {
+      position: relative;
+      border-radius: 8px;
+      overflow: hidden;
+      border: 1px solid var(--mb);
+      background: #ffffff;
+    }
+    .companion-multi-item img {
+      width: 100%;
+      height: auto;
+      display: block;
+      cursor: zoom-in;
+    }
+    .companion-multi-badge {
+      position: absolute;
+      top: 6px;
+      left: 6px;
+      background: rgba(15, 23, 42, 0.78);
+      color: #ffffff;
+      font-size: 10.5px;
+      font-weight: 800;
+      padding: 2px 7px;
+      border-radius: 999px;
+    }
     @media (max-width: 760px) {
       .answer-layout { flex-direction: column; }
-      .companion-card { width: 100%; max-width: 280px; position: static; margin: 12px auto 0 auto; }
+      .companion-card.has-images { width: 100%; max-width: 320px; position: static; margin: 12px auto 0 auto; max-height: none; }
     }
 
     .m-crumb { font-size: 12.5px; font-weight: 700; color: var(--mm); margin-bottom: 6px; }
-    .m-q-title { font-family: Georgia, "Times New Roman", serif; font-size: 22px; font-weight: 800; line-height: 1.38; margin: 0 0 8px 0; letter-spacing: -0.01em; }
+    .m-q-title { font-family: Georgia, "Times New Roman", serif; font-size: 22px; font-weight: 800; line-height: 1.38; margin: 0 0 8px 0; letter-spacing: -0.01em; color: #ef4444 !important; }
     .ts-row { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
     .ts-pill { font-size: 11.5px; font-weight: 600; color: var(--mm); background: var(--pill-bg); padding: 3px 9px; border-radius: 6px; }
 
@@ -527,7 +557,7 @@
     .st-block.is-active { opacity: 1 !important; }
     .st-block-label { font-size: 11px; font-weight: 900; text-transform: uppercase; letter-spacing: 0.85px; margin-bottom: 7px; display: inline-block; }
     .st-text { font-size: 17px; line-height: 1.64; font-weight: 600; word-break: break-word; }
-    .st-block.type-heading .st-text { font-size: 20px; font-weight: 900; letter-spacing: -0.015em; line-height: 1.38; }
+    .st-block.type-heading .st-text { font-size: 20px; font-weight: 900; letter-spacing: -0.015em; line-height: 1.38; color: #ef4444 !important; }
     .st-block.type-bullets ul { margin: 2px 0 0 0; padding-left: 20px; }
     .st-block.type-bullets li { margin-bottom: 7px; font-weight: 600; }
     .st-block.type-table table { width: 100%; border-collapse: collapse; font-size: 15px; margin-top: 4px; }
@@ -672,6 +702,16 @@
     .lightbox.open { display: flex; }
     .lightbox img { max-width: 96vw; max-height: 90vh; object-fit: contain; border-radius: 8px; background: #ffffff; }
     .lightbox-close { position: fixed; top: 14px; right: 16px; background: #dc2626; color: #ffffff; border: none; font-size: 14px; font-weight: 800; padding: 8px 14px; border-radius: 8px; cursor: pointer; }
+
+    .rev-push-pill {
+      position: fixed; z-index: 250; display: none; align-items: center; gap: 6px;
+      padding: 7px 14px; border-radius: 999px; border: 1.5px solid #38bdf8;
+      background: #0f172a; color: #ffffff; font-family: var(--font-ui);
+      font-size: 12.5px; font-weight: 800; box-shadow: 0 10px 26px rgba(0, 0, 0, 0.42);
+      cursor: pointer; transform: translateX(-50%); white-space: nowrap;
+    }
+    .rev-push-pill.show { display: inline-flex; animation: popIn 0.14s ease; }
+
     .toast { position: fixed; bottom: 72px; left: 50%; transform: translateX(-50%); z-index: 260; background: rgba(17, 24, 39, 0.94); color: #ffffff; padding: 9px 16px; border-radius: 999px; font-size: 13px; font-weight: 600; display: none; box-shadow: 0 8px 24px rgba(0,0,0,0.3); white-space: nowrap; }
     .toast.show { display: block; }
   </style>
@@ -807,6 +847,14 @@
       <div class="pop-divider"></div>
       <div class="pop-row">
         <div class="pop-inline">
+          <span class="pop-label">Answer Text Style (10)</span>
+          <button type="button" class="pill-btn" id="defaultFontStyleBtn" style="padding:3px 8px;font-size:11px;">★ Default</button>
+        </div>
+        <select id="answerFontStyleSelect" class="pop-select"></select>
+      </div>
+      <div class="pop-divider"></div>
+      <div class="pop-row">
+        <div class="pop-inline">
           <span class="pop-label">Text Size</span>
           <span id="fontSizeVal" style="font-size:12px;font-weight:700;">16.5px</span>
         </div>
@@ -832,9 +880,10 @@
       </div>
     </div>
 
-    <div class="apple-popover" id="morePopover" style="width:240px;top:148px;">
+    <div class="apple-popover" id="morePopover" style="width:255px;top:148px;">
       <button type="button" class="pop-menu-btn" id="aiGenOpenBtn">✨ AI Generate Answer</button>
       <button type="button" class="pop-menu-btn" id="pdfUploadMenuBtn">📄 Upload PDF Answer</button>
+      <button type="button" class="pop-menu-btn" id="qJsonImportOpenBtn">📥 Import / Replace JSON</button>
       <div class="pop-divider"></div>
       <button type="button" class="pop-menu-btn" id="pasteReplaceNoteBtn">📋 Paste &amp; Replace</button>
       <button type="button" class="pop-menu-btn" id="clearTextBtn">🧹 Clear Active Tab</button>
@@ -901,7 +950,7 @@
             </div>
 
             <div class="reading-measure">
-              <div class="tap-hint" id="tapReadHint">🎤 Tap any word to start Karaoke Voice Tracking from that exact word</div>
+              <div class="tap-hint" id="tapReadHint">🎤 Tap any word to start Karaoke Voice Tracking • Select any word/sentence to Push to Revision</div>
               <div class="rich-editor" id="richEditor" contenteditable="true" data-placeholder="Write or paste your answer here..."></div>
               <div class="ans-read" id="answerRead"></div>
             </div>
@@ -935,15 +984,8 @@
             </div>
           </div>
 
-          <aside class="companion-card">
-            <div class="companion-img-wrap">
-              <img id="companionImg" alt="Companion">
-            </div>
-            <div class="companion-actions">
-              <button type="button" class="pill-btn" id="changeCompanionBtn" style="font-size:11.5px;padding:4px 8px;">Change Photo</button>
-              <button type="button" class="pill-btn" id="resetCompanionBtn" style="font-size:11.5px;padding:4px 8px;">Reset</button>
-              <input type="file" id="companionFileInput" accept="image/*" style="display:none">
-            </div>
+          <aside class="companion-card" id="companionCard">
+            <div id="companionMultiList" style="display:flex;flex-direction:column;gap:10px;"></div>
           </aside>
         </div>
       </div>
@@ -1032,7 +1074,7 @@
         <div class="sync-pane" id="pane-audio">
           <div class="hub-card">
             <h4>📁 Offline Colab MP3 Library</h4>
-            <p>Select local <code>haq-1.mp3</code> tracks or folder (stored locally).</p>
+            <p>Select local <code>haq-1.mp3</code> tracks or folder (stored locally in browser IndexedDB).</p>
             <div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:6px;">
               <button type="button" class="pill-btn primary" id="pickLocalMp3Btn">🎵 Pick Files</button>
               <button type="button" class="pill-btn" id="pickLocalMp3FolderBtn">📁 Pick Folder</button>
@@ -1112,6 +1154,34 @@
     </div>
   </div>
 
+  <!-- Per-Question Custom JSON Import / Replace Modal -->
+  <div class="sync-overlay" id="qJsonModal">
+    <div class="sync-card" style="max-width:480px;">
+      <div class="sync-header">
+        <div class="sync-title-row">
+          <h3 id="qJsonModalTitle">📥 Import JSON for Question</h3>
+          <button type="button" class="ios-icon-btn" id="closeQJsonBtn" style="border-color:#d1d5db;color:#111827;">✕</button>
+        </div>
+      </div>
+      <div class="sync-body" style="display:flex;flex-direction:column;gap:10px;">
+        <p style="margin:0;font-size:12.5px;color:#4b5563;">
+          Upload a <code>.json</code> file or paste JSON/Markdown below to replace the active tab (<strong id="qJsonTargetLabel">Detailed</strong>) for this question. Supports <code>{"detailed":"...","crisp":"...","revision":"..."}</code>, <code>{"haq-1":"..."}</code>, or plain text/JSON string.
+        </p>
+        <div style="display:flex;gap:8px;">
+          <button type="button" class="pill-btn primary" id="qJsonUploadFileBtn">📂 Upload .json File</button>
+          <input type="file" id="qJsonFileInput" accept=".json,.txt" style="display:none">
+        </div>
+        <textarea id="qJsonTextarea" class="sync-input" rows="7" style="font-family:monospace;font-size:12px;margin-bottom:0;" placeholder='Paste JSON here e.g. {"crisp": "## Key Points\n- Point 1..."} or raw answer text'></textarea>
+        <div style="display:flex;gap:8px;justify-content:flex-end;">
+          <button type="button" class="pill-btn" id="cancelQJsonBtn">Cancel</button>
+          <button type="button" class="pill-btn primary" id="applyQJsonBtn">✓ Replace Answer</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <button type="button" class="rev-push-pill" id="pushToRevisionBtn">📌 Push to Revision</button>
+
   <div class="lightbox" id="lightbox">
     <button type="button" class="lightbox-close" id="closeLightboxBtn">× Close</button>
     <img id="lightboxImg" alt="Zoomed visual">
@@ -1149,6 +1219,19 @@
       { id: "glow",       name: "✨ Glow Wave" },
       { id: "lyrics",     name: "🎵 Lyrics Sweep" },
       { id: "laser",      name: "🖋️ Laser Scan" }
+    ];
+
+    const ANSWER_FONT_STYLES = [
+      { id: "default",   name: "1. Default Sans (System)",   css: '-apple-system, BlinkMacSystemFont, "SF Pro Text", "Inter", "Segoe UI", Roboto, sans-serif' },
+      { id: "georgia",   name: "2. Textbook Georgia Serif",  css: 'Georgia, "Times New Roman", Times, serif' },
+      { id: "palatino",  name: "3. Harrison Palatino",       css: '"Palatino Linotype", "Book Antiqua", Palatino, serif' },
+      { id: "garamond",  name: "4. Editorial Garamond",      css: 'Garamond, Baskerville, "Times New Roman", serif' },
+      { id: "mono",      name: "5. Clinical Monospace",      css: 'ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace' },
+      { id: "humanist",  name: "6. Humanist Verdana",        css: 'Verdana, Geneva, Tahoma, sans-serif' },
+      { id: "trebuchet", name: "7. Clean Trebuchet",         css: '"Trebuchet MS", "Lucida Grande", sans-serif' },
+      { id: "courier",   name: "8. Typewriter Courier",      css: '"Courier New", Courier, monospace' },
+      { id: "arial",     name: "9. High-Contrast Arial",     css: 'Arial, Helvetica, sans-serif' },
+      { id: "didot",     name: "10. Academic Didot",         css: 'Didot, "Bodoni MT", "Times New Roman", serif' }
     ];
 
     const HAQS = [
@@ -1565,15 +1648,6 @@
       {"id": "haq-411", "chapter": "NUTRITION AND AGEING", "subsection": "Paper 2", "tier": "SAQ & VSAQ", "qNum": "11", "text": "Geriatric Abuse / Abuse of Elderly.", "page": 32}
     ];
 
-    const DEFAULT_COMPANION_SVG = "data:image/svg+xml;charset=utf-8," + encodeURIComponent(
-      `<svg xmlns="http://www.w3.org/2000/svg" width="320" height="240" viewBox="0 0 320 240">
-        <rect width="320" height="240" fill="#0f172a"/>
-        <text x="160" y="115" fill="#38bdf8" font-family="Arial" font-size="16" font-weight="bold" text-anchor="middle">HAQ COMPANION</text>
-        <text x="160" y="140" fill="#94a3b8" font-family="Arial" font-size="12" text-anchor="middle">Tap Change Photo to set custom image</text>
-      </svg>`
-    );
-
-    // Empty structure: no demo answers or demo images
     const INITIAL_STATE = {};
     const INITIAL_IMAGES = {};
     const EMBEDDED_BACKUP = null;
@@ -1594,10 +1668,11 @@
       streamTheme: "st-amber",
       streamEffect: "typewriter",
       typingSpeed: 1.0,
+      fontStyle: "default",
+      defaultFontStyle: "default",
       fontSize: 16.5,
       lineHeight: 1.68,
       narrowWidth: false,
-      companionSrc: DEFAULT_COMPANION_SVG,
       ttsEngine: "device",
       ttsSpeed: 1.0,
       ttsVoiceURI: "",
@@ -1696,6 +1771,7 @@
         imgMap = {};
       }
       prefs.theme = prefs.defaultTheme || "paper";
+      prefs.fontStyle = prefs.defaultFontStyle || "default";
     }
 
     function saveState() {
@@ -2614,7 +2690,30 @@
     document.getElementById("moreActionsBtn").addEventListener("click", () => togglePopover("morePopover"));
     document.getElementById("dockAudioOptsBtn").addEventListener("click", () => togglePopover("audioPopover"));
 
+    function applyAnswerFontStyle(styleId) {
+      const st = ANSWER_FONT_STYLES.find(x => x.id === styleId) || ANSWER_FONT_STYLES[0];
+      prefs.fontStyle = st.id;
+      document.documentElement.style.setProperty("--font-read", st.css);
+      const sel = document.getElementById("answerFontStyleSelect");
+      if (sel) sel.value = st.id;
+      const defBtn = document.getElementById("defaultFontStyleBtn");
+      if (defBtn) {
+        const isDef = prefs.fontStyle === prefs.defaultFontStyle;
+        defBtn.textContent = isDef ? "★ Default" : "☆ Set Default";
+      }
+      savePrefs();
+    }
+
+    document.getElementById("answerFontStyleSelect").innerHTML = ANSWER_FONT_STYLES.map(f => `<option value="${f.id}">${f.name}</option>`).join("");
+    document.getElementById("answerFontStyleSelect").addEventListener("change", e => applyAnswerFontStyle(e.target.value));
+    document.getElementById("defaultFontStyleBtn").addEventListener("click", () => {
+      prefs.defaultFontStyle = prefs.fontStyle;
+      applyAnswerFontStyle(prefs.fontStyle);
+      showToast("Saved as Default Answer Text Style!");
+    });
+
     function applyTypography() {
+      applyAnswerFontStyle(prefs.fontStyle);
       document.documentElement.style.setProperty("--read-size", prefs.fontSize + "px");
       document.documentElement.style.setProperty("--read-lh", String(prefs.lineHeight));
       document.documentElement.style.setProperty("--read-maxw", prefs.narrowWidth ? "65ch" : "100%");
@@ -2624,7 +2723,6 @@
       document.getElementById("lhRelaxedBtn").classList.toggle("active", prefs.lineHeight > 1.45);
       document.getElementById("widthFullBtn").classList.toggle("active", !prefs.narrowWidth);
       document.getElementById("widthNarrowBtn").classList.toggle("active", prefs.narrowWidth);
-      document.getElementById("companionImg").src = prefs.companionSrc || DEFAULT_COMPANION_SVG;
     }
 
     document.getElementById("fontSizeSlider").addEventListener("input", e => { prefs.fontSize = parseFloat(e.target.value); applyTypography(); savePrefs(); });
@@ -2633,26 +2731,33 @@
     document.getElementById("widthFullBtn").addEventListener("click", () => { prefs.narrowWidth = false; applyTypography(); savePrefs(); });
     document.getElementById("widthNarrowBtn").addEventListener("click", () => { prefs.narrowWidth = true; applyTypography(); savePrefs(); });
 
-    document.getElementById("companionImg").addEventListener("click", () => {
-      document.getElementById("lightboxImg").src = document.getElementById("companionImg").src;
-      document.getElementById("lightbox").classList.add("open");
-    });
-    document.getElementById("changeCompanionBtn").addEventListener("click", () => document.getElementById("companionFileInput").click());
-    document.getElementById("companionFileInput").addEventListener("change", e => {
-      const f = e.target.files[0]; if (!f) return;
-      const r = new FileReader();
-      r.onload = ev => { prefs.companionSrc = ev.target.result; applyTypography(); savePrefs(); showToast("Companion photo updated!"); };
-      r.readAsDataURL(f); e.target.value = "";
-    });
-    document.getElementById("resetCompanionBtn").addEventListener("click", () => {
-      prefs.companionSrc = DEFAULT_COMPANION_SVG; applyTypography(); savePrefs(); showToast("Companion image reset");
-    });
-
     function renderDiagrams(qid) {
       const targetQid = qid;
       if (!Array.isArray(imgMap[targetQid])) imgMap[targetQid] = [];
       const imgs = imgMap[targetQid];
       document.getElementById("diagramsAccTitle").textContent = `🖼️ Attached Diagrams (${imgs.length})`;
+
+      const compCard = document.getElementById("companionCard");
+      const compList = document.getElementById("companionMultiList");
+      if (compCard && compList) {
+        if (!imgs.length) {
+          compCard.classList.remove("has-images");
+          compList.innerHTML = "";
+        } else {
+          compCard.classList.add("has-images");
+          compList.innerHTML = imgs.map((src, i) => `
+            <div class="companion-multi-item">
+              <span class="companion-multi-badge">#${i + 1}</span>
+              <img src="${src}" alt="Uploaded Image ${i + 1}">
+            </div>
+          `).join("");
+          compList.querySelectorAll("img").forEach(im => im.addEventListener("click", () => {
+            document.getElementById("lightboxImg").src = im.src;
+            document.getElementById("lightbox").classList.add("open");
+          }));
+        }
+      }
+
       const grid = document.getElementById("imgGrid");
       if (!imgs.length) { grid.innerHTML = `<div style="font-size:12px;color:var(--mm);padding:6px 0;">No diagrams attached yet.</div>`; return; }
       grid.innerHTML = imgs.map((src, i) => `
@@ -3155,7 +3260,236 @@
     document.getElementById("closeLightboxBtn").addEventListener("click", () => document.getElementById("lightbox").classList.remove("open"));
     document.getElementById("lightbox").addEventListener("click", e => { if (e.target.id === "lightbox") e.target.classList.remove("open"); });
 
+    // === WORKING MP3 PICKER & INDEXEDDB PERSISTENCE ===
+    const MP3_DB_NAME = "haq_med_mp3_db";
+    function openMp3Db() {
+      return new Promise((resolve, reject) => {
+        const req = indexedDB.open(MP3_DB_NAME, 1);
+        req.onupgradeneeded = e => e.target.result.createObjectStore("tracks", { keyPath: "qid" });
+        req.onsuccess = e => resolve(e.target.result);
+        req.onerror = e => reject(e.target.error);
+      });
+    }
+
+    function extractQidFromAudioFilename(filename) {
+      const base = filename.replace(/\.[^.]+$/, "").toLowerCase();
+      const m = base.match(/(?:haq[-_\s]*|q[-_\s]*)?(\d{1,3})\b/);
+      if (!m) return null;
+      const num = parseInt(m[1], 10);
+      const qObj = HAQS[num - 1];
+      return qObj ? qObj.id : null;
+    }
+
+    function updateMp3StatusUi() {
+      const count = Object.keys(localMp3Map).length;
+      const el = document.getElementById("localMp3Status");
+      if (el) el.textContent = `${count} local MP3 track${count === 1 ? "" : "s"} loaded.`;
+    }
+
+    async function loadSavedMp3s() {
+      try {
+        const db = await openMp3Db();
+        const tx = db.transaction("tracks", "readonly");
+        const store = tx.objectStore("tracks");
+        const all = await new Promise(res => {
+          const r = store.getAll();
+          r.onsuccess = () => res(r.result || []);
+          r.onerror = () => res([]);
+        });
+        all.forEach(item => { localMp3Map[item.qid] = { name: item.name, blob: item.blob }; });
+        updateMp3StatusUi();
+        renderSheet();
+      } catch (e) {}
+    }
+
+    async function handleMp3FileList(fileList) {
+      const files = Array.from(fileList || []).filter(f => /\.(mp3|m4a|wav|ogg|aac)$/i.test(f.name) || (f.type && f.type.startsWith("audio/")));
+      if (!files.length) { showToast("No audio/MP3 files found in selection"); return; }
+      let matched = 0;
+      let db = null;
+      try { db = await openMp3Db(); } catch (e) {}
+
+      for (const f of files) {
+        let qid = extractQidFromAudioFilename(f.name);
+        if (!qid && files.length === 1 && currentIdx >= 0) qid = HAQS[currentIdx].id;
+        if (qid) {
+          localMp3Map[qid] = { name: f.name, blob: f };
+          matched++;
+          if (db) {
+            try {
+              const tx = db.transaction("tracks", "readwrite");
+              tx.objectStore("tracks").put({ qid, name: f.name, blob: f });
+            } catch (e) {}
+          }
+        }
+      }
+
+      if (matched > 0) {
+        prefs.ttsEngine = "mp3";
+        document.getElementById("engMp3Btn").classList.add("active");
+        document.getElementById("engDeviceBtn").classList.remove("active");
+        document.getElementById("engElevenBtn").classList.remove("active");
+        savePrefs();
+        updatePlaybackUI();
+      }
+      updateMp3StatusUi();
+      renderSheet();
+      showToast(matched > 0 ? `Loaded ${matched} MP3 track(s) & switched to MP3 Engine!` : "Rename files like haq-1.mp3 or 1.mp3 to auto-match");
+    }
+
+    document.getElementById("pickLocalMp3Btn").addEventListener("click", () => document.getElementById("localMp3FileInput").click());
+    document.getElementById("pickLocalMp3FolderBtn").addEventListener("click", () => document.getElementById("localMp3FolderInput").click());
+    document.getElementById("localMp3FileInput").addEventListener("change", e => { handleMp3FileList(e.target.files); e.target.value = ""; });
+    document.getElementById("localMp3FolderInput").addEventListener("change", e => { handleMp3FileList(e.target.files); e.target.value = ""; });
+    document.getElementById("clearLocalMp3Btn").addEventListener("click", async () => {
+      localMp3Map = {};
+      try {
+        const db = await openMp3Db();
+        const tx = db.transaction("tracks", "readwrite");
+        tx.objectStore("tracks").clear();
+      } catch (e) {}
+      updateMp3StatusUi();
+      renderSheet();
+      showToast("Cleared local MP3 library");
+    });
+
+    // === PER-QUESTION CUSTOM JSON IMPORT / REPLACE ===
+    function openPerQuestionJsonModal() {
+      closeAllPopovers();
+      if (currentIdx < 0) return;
+      const q = HAQS[currentIdx];
+      const tabLabel = currentNoteTab === "crisp" ? "⚡ Crisp" : (currentNoteTab === "revision" ? "📝 Revision" : "📖 Detailed");
+      document.getElementById("qJsonModalTitle").textContent = `📥 Import JSON • Q${q.qNum}`;
+      document.getElementById("qJsonTargetLabel").textContent = tabLabel;
+      document.getElementById("qJsonTextarea").value = "";
+      document.getElementById("qJsonModal").classList.add("open");
+    }
+
+    function applyPerQuestionJsonRaw(rawStr) {
+      if (currentIdx < 0) return;
+      const q = HAQS[currentIdx];
+      const trimmed = String(rawStr || "").trim();
+      if (!trimmed) { showToast("Paste JSON or upload a file first"); return; }
+
+      try {
+        const parsed = JSON.parse(trimmed);
+        if (typeof parsed === "string") {
+          setActiveNoteText(q.id, parsed);
+        } else if (parsed && typeof parsed === "object") {
+          const entry = parsed[q.id] || parsed;
+          if (typeof entry === "string") {
+            setActiveNoteText(q.id, entry);
+          } else if (entry && typeof entry === "object") {
+            if (!stateMap[q.id]) stateMap[q.id] = { text: "", crisp: "", revision: "", done: true, importedAt: Date.now(), updatedAt: Date.now() };
+            let updatedMulti = false;
+            if (typeof entry.detailed === "string" || typeof entry.text === "string") {
+              stateMap[q.id].text = entry.detailed ?? entry.text; updatedMulti = true;
+            }
+            if (typeof entry.crisp === "string") {
+              stateMap[q.id].crisp = entry.crisp; updatedMulti = true;
+            }
+            if (typeof entry.revision === "string") {
+              stateMap[q.id].revision = entry.revision; updatedMulti = true;
+            }
+            if (!updatedMulti) {
+              const firstVal = Object.values(entry).find(v => typeof v === "string");
+              if (firstVal) setActiveNoteText(q.id, firstVal);
+            } else {
+              stateMap[q.id].done = true;
+              stateMap[q.id].importedAt = Date.now();
+              stateMap[q.id].updatedAt = Date.now();
+              saveState(); renderTimestamps(q.id); syncHeaderState(q.id);
+            }
+          }
+        }
+      } catch (e) {
+        setActiveNoteText(q.id, trimmed);
+      }
+
+      isEditMode = false;
+      renderClassicContent();
+      renderSheet();
+      document.getElementById("qJsonModal").classList.remove("open");
+      showToast("Replaced answer & synced to Firestore ✓");
+    }
+
+    document.getElementById("qJsonImportOpenBtn").addEventListener("click", openPerQuestionJsonModal);
+    document.getElementById("closeQJsonBtn").addEventListener("click", () => document.getElementById("qJsonModal").classList.remove("open"));
+    document.getElementById("cancelQJsonBtn").addEventListener("click", () => document.getElementById("qJsonModal").classList.remove("open"));
+    document.getElementById("qJsonUploadFileBtn").addEventListener("click", () => document.getElementById("qJsonFileInput").click());
+    document.getElementById("qJsonFileInput").addEventListener("change", async e => {
+      const f = e.target.files[0]; if (!f) return;
+      document.getElementById("qJsonTextarea").value = await f.text();
+      e.target.value = "";
+    });
+    document.getElementById("applyQJsonBtn").addEventListener("click", () => applyPerQuestionJsonRaw(document.getElementById("qJsonTextarea").value));
+
+    // === SELECT KEYWORD / SENTENCE IN CLASSIC READ MODE -> "PUSH TO REVISION" ===
+    const revPushBtn = document.getElementById("pushToRevisionBtn");
+    let pendingRevisionText = "";
+
+    function hideRevPushBtn() {
+      revPushBtn.classList.remove("show");
+      pendingRevisionText = "";
+    }
+
+    function checkClassicSelectionForRevision() {
+      if (currentIdx < 0 || currentStudyTab !== "classic" || isEditMode) {
+        hideRevPushBtn();
+        return;
+      }
+      const sel = window.getSelection();
+      if (!sel || sel.isCollapsed || !sel.rangeCount) {
+        hideRevPushBtn();
+        return;
+      }
+      const text = sel.toString().replace(/\s+/g, " ").trim();
+      const ansEl = document.getElementById("answerRead");
+      if (!text || !ansEl || !ansEl.contains(sel.anchorNode)) {
+        hideRevPushBtn();
+        return;
+      }
+      const rect = sel.getRangeAt(0).getBoundingClientRect();
+      if (!rect || (rect.width === 0 && rect.height === 0)) {
+        hideRevPushBtn();
+        return;
+      }
+      pendingRevisionText = text;
+      const left = Math.max(95, Math.min(window.innerWidth - 95, rect.left + rect.width / 2));
+      const top = Math.max(60, rect.top - 44);
+      revPushBtn.style.left = left + "px";
+      revPushBtn.style.top = top + "px";
+      revPushBtn.classList.add("show");
+    }
+
+    document.addEventListener("selectionchange", () => {
+      clearTimeout(revPushBtn._selTimer);
+      revPushBtn._selTimer = setTimeout(checkClassicSelectionForRevision, 140);
+    });
+
+    revPushBtn.addEventListener("mousedown", e => e.preventDefault());
+    revPushBtn.addEventListener("click", e => {
+      e.stopPropagation();
+      if (!pendingRevisionText || currentIdx < 0) return;
+      const qid = HAQS[currentIdx].id;
+      if (!stateMap[qid]) stateMap[qid] = { text: "", crisp: "", revision: "", done: true, importedAt: Date.now(), updatedAt: Date.now() };
+      const existing = (stateMap[qid].revision || "").trim();
+      const bulletLine = `- **${pendingRevisionText}**`;
+      stateMap[qid].revision = existing ? `${existing}\n${bulletLine}` : `## High-Yield Revision Keywords\n${bulletLine}`;
+      stateMap[qid].done = true;
+      stateMap[qid].updatedAt = Date.now();
+      saveState();
+      renderTimestamps(qid);
+      syncHeaderState(qid);
+      renderSheet();
+      const pushedPreview = pendingRevisionText.slice(0, 32);
+      hideRevPushBtn();
+      try { window.getSelection().removeAllRanges(); } catch (err) {}
+      showToast(`📌 Pushed to Revision: "${pushedPreview}${pushedPreview.length >= 32 ? "..." : ""}"`);
+    });
+
     loadAll();
+    loadSavedMp3s();
     initThemeAndEffectControls();
     applyTypography();
     updatePlaybackUI();
